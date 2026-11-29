@@ -1,6 +1,6 @@
-# 本地 MCP 接入
+# 本地 MCP 与桌面工作台接入
 
-按首页安装后，在宿主控制的绝对路径保存 JSON 配置。以下 PowerShell 命令在当前目录创建独立测试配置和新的数据库路径。
+按 [发行说明](release.md) 完成安装后，在宿主控制的绝对路径保存 JSON 配置。以下 PowerShell 示例在当前目录创建独立测试配置与 SQLite 账本路径：
 
 ```powershell
 $config = @{
@@ -14,12 +14,16 @@ $config = @{
 [System.IO.File]::WriteAllText((Join-Path $PWD 'host.json'), ($config | ConvertTo-Json))
 ```
 
-在支持 stdio 的 MCP 客户端配置中，将 command 设为虚拟环境中 python.exe 的绝对路径。args 依次为 `-B`、`-m`、`project_kernel.interfaces.headless.mcp`、`--config` 和 host.json 的绝对路径。连接后执行 MCP initialize 和 tools/list。实际工具随所授能力与配置变化。由可信宿主管理配置与 stdio 管道访问权；人类确认操作需要相应的人类入口。
+## MCP stdio 接入
 
-工具写入前读取目标版本。发生过期冲突时重新读取记录并核对最新依据。写入结果未知时根据原幂等键核对回执。冻结 v1 信封与示例在 contracts/v1 目录。
+在支持 stdio 的 MCP 客户端配置中，将 `command` 设为已安装 `project-kernel[mcp]` 的虚拟环境 `python.exe` 绝对路径，`args` 设为：
 
-## DSH 桌面工作台
+- 默认紧凑模式：`["-B", "-m", "project_kernel.interfaces.headless.mcp", "--config", "C:/abs/path/to/host.json"]`
+- 轻量作用域交接模式（`ordinary-light`）：追加 `"--scoped-ordinary", "--handoff-scope", "work:demo"`（需赋予 `knowledge.write` 权限以写入交接）。
 
-保留 ZIP 解压后的目录结构。在 DSH 的 Cordis 插件配置中，将项目原生工具指向 `project-package/extensions/dsh-kernel-frontend/native-tools.mjs`，工作台指向 `project-package/extensions/dsh-kernel-frontend/workbench/index.mjs`。两个插件的入口均使用解压后的绝对文件 URI。两个配置使用相同的 `repoRoot`（解压根目录）、`pythonExecutable`（已安装 wheel 的虚拟环境解释器）和 `projectDataRoot`（宿主控制且可写的项目数据目录），并设置 `enabled: true`。
+工具写入前需读取目标版本；遇到过期冲突时重新读取并核对最新依据；写入结果未知时按原幂等键对账。冻结 v1 信封与示例位于 `contracts/v1` 目录。
 
-重载宿主后，从 DSH 原生项目入口登记或打开项目，再从工作台首页打开版本管理。桌面插件会经已认证资源路由加载 Hannes 共享客户端。Hannes 独立宿主使用 `project-package/extensions/hannes-workbench/package.json` 的导出入口，需要 Node 24.10 或更新版本。
+## DSH 与 Hannes 工作台
+
+- **DSH Desktop**：推荐使用随包脚本 `.\project-package\extensions\dsh-kernel-frontend\install-dsh-plugin.ps1` 自动配置。手动配置 Cordis 插件时，保留解压根目录结构，将 `native-tools.mjs` 与 `workbench/index.mjs` 指向解压后的绝对文件 URI，并配置相同的 `repoRoot`、`pythonExecutable` 与可写的 `projectDataRoot`（也可在 `cordis.patch.yml` 中启用 `autoConfigure: true` 自动解析同包根目录的 `xiaobai-bundle.json`）。
+- **Hannes 独立宿主**：插件导出入口为 `project-package/extensions/hannes-workbench/package.json`（客户端描述符 `client/agnes.client.json`），要求 Node.js >= 24.10。

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use xiaobai or reference its problem definitions, dual-layer engineering collaboration design, or semantic process concepts in academic work, please cite this project."
+title: "xiaobai: Human-Led Multi-Module Collaboration and Provenance-Backed Engineering Kernel"
+version: "0.51.0"
+date-released: "2026-11-29"
+license: "MIT"
+repository-code: "https://github.com/LGZX2233/xiaobai2233"
+authors:
+  - alias: "LGZX2233 / xiaobai contributors"
