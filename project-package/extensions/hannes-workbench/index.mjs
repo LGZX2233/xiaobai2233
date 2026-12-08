@@ -39,7 +39,8 @@ export function validateRead(input) {
   return input;
 }
 
-export function createWorkbenchPlugin({ connect, projects, resolvePolicy, conversationGatesConfigured = Boolean(resolvePolicy), authorizeTool, observeResult, catalog, readWorkspace, readLibrary, readRecords, readLifecycle, hostHooks = {}, authorizeProjectRead, authorizeHookProjectRead, readHandoffSession, workflow, inbox } = {}) {
+export function createWorkbenchPlugin({ connect, projects, resolvePolicy, conversationGatesConfigured = Boolean(resolvePolicy), authorizeTool, observeResult, catalog, readWorkspace, trustedWorkspaceRuntime = false, readLibrary, readRecords, readLifecycle, hostHooks = {}, authorizeProjectRead, authorizeHookProjectRead, readHandoffSession, workflow, inbox } = {}) {
+  if (typeof trustedWorkspaceRuntime !== 'boolean') throw new TypeError('trustedWorkspaceRuntime must be a boolean');
   if (authorizeProjectRead !== undefined && typeof authorizeProjectRead !== 'function') throw new TypeError('trusted project read authorizer must be a function');
   if (authorizeHookProjectRead !== undefined && typeof authorizeHookProjectRead !== 'function') throw new TypeError('trusted hook project read authorizer must be a function');
   if (readRecords !== undefined && typeof readRecords !== 'function') throw new TypeError('trusted records reader must be a function');
@@ -135,7 +136,7 @@ export function createWorkbenchPlugin({ connect, projects, resolvePolicy, conver
         if (result.status !== 'available') return {...result, reason: '本机 Store 暂不可读，可打开已选工程的资料。'};
         return {status: 'available', data: validateWorkspace(result.data, selected)};
       }
-      const value=validateWorkspace(await readWorkspace(selected,invocation),selected);
+      const value=validateWorkspace(await readWorkspace(selected,invocation),selected,{trustedRuntime:trustedWorkspaceRuntime});
       return {status:value?'available':'unavailable',data:value};
     }));
     if (importProjects.size) {

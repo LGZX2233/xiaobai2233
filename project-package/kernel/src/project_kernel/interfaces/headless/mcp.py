@@ -1150,6 +1150,7 @@ def create_server(
     registered_ordinary=False,
     workspace_root=None,
     handoff_scope=None,
+    handoff_mirror=False,
 ):
     try:
         import mcp_types as types
@@ -1159,6 +1160,7 @@ def create_server(
 
     resolved_workspace_root = Path(workspace_root) if workspace_root is not None else None
     resolved_handoff_scope = normalize_handoff_scope(handoff_scope)
+    resolved_handoff_mirror = bool(handoff_mirror)
 
     if tool_names not in {None, "legacy", "short"}:
         raise ValueError("tool_names must be 'legacy' or 'short'")
@@ -1604,6 +1606,11 @@ def create_server(
                 def dispatch(session_client, descriptor=descriptor, arguments=arguments):
                     handoff_kind = descriptor["kind"] if descriptor.get("handoff") else None
                     handoff_input = arguments if handoff_kind == "command" else None
+                    handoff_allow_mirror_sync = (
+                        resolved_handoff_mirror
+                        and handoff_kind == "query"
+                        and "query" not in arguments
+                    )
                     light_mod_ctx = module_exposure if light else None
                     session_read_docs = (
                         dict(module_exposure.read_digests)
@@ -1619,6 +1626,7 @@ def create_server(
                             handoff_scope=resolved_handoff_scope,
                             module_context=light_mod_ctx,
                             read_docs=session_read_docs,
+                            handoff_mirror=resolved_handoff_mirror,
                         )
                         if descriptor is None:
                             return arguments
@@ -1742,7 +1750,9 @@ def create_server(
                                 result,
                                 handoff_input,
                                 arguments,
+                                workspace_root=resolved_workspace_root,
                                 handoff_scope=resolved_handoff_scope,
+                                handoff_mirror=resolved_handoff_mirror,
                             )
                         return result
                     if descriptor.get("protocol") == "1.1.0":
@@ -1771,6 +1781,9 @@ def create_server(
                             workspace_root=resolved_workspace_root,
                             handoff_scope=resolved_handoff_scope,
                             module_context=light_mod_ctx,
+                            operations=operations,
+                            handoff_mirror=resolved_handoff_mirror,
+                            allow_mirror_sync=handoff_allow_mirror_sync,
                         )
                     return query_result
 
@@ -1854,7 +1867,14 @@ def create_server(
     )
 
 
-async def serve(config, *, native_project_experience=False, registered_ordinary=False, handoff_scope=None):
+async def serve(
+    config,
+    *,
+    native_project_experience=False,
+    registered_ordinary=False,
+    handoff_scope=None,
+    handoff_mirror=None,
+):
     from mcp.server.stdio import stdio_server
 
     config = dict(config)
@@ -1902,6 +1922,10 @@ async def serve(config, *, native_project_experience=False, registered_ordinary=
     resolved_handoff_scope = normalize_handoff_scope(
         handoff_scope if handoff_scope is not None else config_handoff_scope
     )
+    config_handoff_mirror = config.pop("handoff_mirror", False)
+    if not isinstance(config_handoff_mirror, bool):
+        raise ValueError("handoff_mirror must be a boolean")
+    resolved_handoff_mirror = config_handoff_mirror if handoff_mirror is None else bool(handoff_mirror)
     if tool_profile not in (None, "full", "queries", "none", "compact"):
         raise ValueError("tool_profile must be one of None, 'full', 'queries', 'none', 'compact'")
     if asset_manifest_value is not None:
@@ -1963,6 +1987,7 @@ async def serve(config, *, native_project_experience=False, registered_ordinary=
             registered_ordinary=registered_ordinary,
             workspace_root=workspace_root,
             handoff_scope=resolved_handoff_scope,
+            handoff_mirror=resolved_handoff_mirror,
         )
         async with stdio_server() as streams:
             await server.run(*streams, server.create_initialization_options())
@@ -2078,13 +2103,16 @@ def main(argv=None):
                         help="narrow a compact session config in memory to scoped design tools")
     parser.add_argument("--handoff-scope", default=None,
                         help="optional launcher handoff scope (e.g. work:<id> or module:<id>)")
+    parser.add_argument("--handoff-mirror", action="store_true", default=None,
+                        help="project active handoff to readable .xiaobai Markdown mirror and ingest edits")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8"))
     _apply_scoped_flags(config, args, parser)
     asyncio.run(serve(config,
                       native_project_experience=args.native_project_experience,
                       registered_ordinary=args.registered_ordinary or args.scoped_ordinary,
-                      handoff_scope=args.handoff_scope))
+                      handoff_scope=args.handoff_scope,
+                      handoff_mirror=args.handoff_mirror))
 
 
 if __name__ == "__main__":

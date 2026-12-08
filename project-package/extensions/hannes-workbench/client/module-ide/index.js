@@ -3176,6 +3176,30 @@ export function createModuleIde(ctx = {}) {
     const existingCount = allPackages.filter(item =>
       (item.moduleRef?.object_id ?? item.modulePackage?.moduleRef?.object_id) === moduleId).length;
     const defaultVersion = `1.0.${existingCount}`;
+    const seenParentKeys = new Set();
+    const existingParents = [];
+    for (const entry of [...list(data.modulePackages?.(moduleId)?.items), ...allPackages]) {
+      const pkg = entry?.modulePackage ?? entry;
+      const pkgModuleId = pkg?.moduleRef?.object_id ?? entry?.moduleRef?.object_id;
+      const pkgRef = pkg?.ref ?? entry?.ref;
+      if (pkgModuleId !== moduleId || !isPinned(pkgRef, 'project_module_package')) continue;
+      const key = `${pkgRef.object_id}@${pkgRef.revision_id}:${pkgRef.digest}`;
+      if (seenParentKeys.has(key)) continue;
+      seenParentKeys.add(key);
+      existingParents.push({
+        ref: pkgRef,
+        version: pkg?.version ?? entry?.version ?? pkgRef.revision_id,
+      });
+    }
+    const parentFieldsHtml = existingParents.length >= 2 ? `
+      <label class="ide-field"><span class="ide-field-label">父候选包 A（可选，A+B→C 整合时选两项）</span>
+        <select name="parentPackageA"><option value="">不关联（单候选封包）</option>${existingParents.map((entry, idx) =>
+          `<option value="${idx}">${escape(`${entry.version} · ${entry.ref.object_id}@${entry.ref.revision_id}`)}</option>`).join('')}</select>
+      </label>
+      <label class="ide-field"><span class="ide-field-label">父候选包 B（可选，须不同于父包 A）</span>
+        <select name="parentPackageB"><option value="">不关联（单候选封包）</option>${existingParents.map((entry, idx) =>
+          `<option value="${idx}">${escape(`${entry.version} · ${entry.ref.object_id}@${entry.ref.revision_id}`)}</option>`).join('')}</select>
+      </label>` : '';
     ctx.dialog?.('封为模块候选包', `<div class="ide-dialog">
       <p>模块：<strong>${escape(module.name || '当前模块')}</strong></p>
       <label class="ide-field"><span class="ide-field-label">已核验候选产出</span>
@@ -3184,7 +3208,7 @@ export function createModuleIde(ctx = {}) {
       </label>
       <label class="ide-field"><span class="ide-field-label">候选包版本（major.minor.patch）</span>
         <input name="version" type="text" value="${escape(defaultVersion)}" placeholder="1.0.0">
-      </label>
+      </label>${parentFieldsHtml}
       <p data-ide-error role="alert" class="ide-field-error"></p>
       <div class="modal-actions"><button type="button" class="btn primary" data-dialog-apply>封为模块候选包</button></div>
     </div>`, async panel => {
@@ -3199,6 +3223,22 @@ export function createModuleIde(ctx = {}) {
         if (errorEl) errorEl.textContent = '请选择已核验的候选产出。';
         return false;
       }
+      const rawParentA = panel.querySelector('[name="parentPackageA"]')?.value?.trim() ?? '';
+      const rawParentB = panel.querySelector('[name="parentPackageB"]')?.value?.trim() ?? '';
+      let parentPackageRefs = null;
+      if (rawParentA !== '' || rawParentB !== '') {
+        if (rawParentA === '' || rawParentB === '') {
+          if (errorEl) errorEl.textContent = 'A+B→C 整合封包须同时选择父候选包 A 与父候选包 B，或均保持不关联。';
+          return false;
+        }
+        const parentA = existingParents[Number(rawParentA)];
+        const parentB = existingParents[Number(rawParentB)];
+        if (!parentA || !parentB || rawParentA === rawParentB || sameRef(parentA.ref, parentB.ref)) {
+          if (errorEl) errorEl.textContent = '请选择两个不同的历史父候选包（A 与 B 不能相同）。';
+          return false;
+        }
+        parentPackageRefs = [parentA.ref, parentB.ref];
+      }
       try {
         await commitContinuity('seal-combination-package', {
           moduleRef,
@@ -3206,6 +3246,7 @@ export function createModuleIde(ctx = {}) {
           version,
           dependencyRefs,
           ...(chosen.formalModuleRef ? { formalModuleRef: chosen.formalModuleRef } : {}),
+          ...(parentPackageRefs ? { parentPackageRefs } : {}),
         }, {
           successToast: '模块候选包已封包。',
           onSuccess: () => { ctx.closeDialog?.(panel); ctx.render?.(); },

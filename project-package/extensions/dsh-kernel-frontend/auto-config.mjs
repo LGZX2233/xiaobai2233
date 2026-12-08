@@ -26,7 +26,8 @@ export function applyLocalBundleDefaults(input) {
   const dshHome = resolve(process.env.DSH_HOME || join(homedir(), '.dsh'))
   const projectDataRoot = config.projectDataRoot ?? join(dshHome, 'xiaobai-data')
   const pythonExecutable = config.pythonExecutable ?? compatiblePython(repoRoot, dshHome)
-  return { ...config, repoRoot, projectDataRoot, pythonExecutable }
+  const decisionRouting = config.decisionRouting ?? true
+  return { ...config, repoRoot, projectDataRoot, pythonExecutable, decisionRouting }
 }
 
 function compatiblePython(repoRoot, dshHome) {

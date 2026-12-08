@@ -136,6 +136,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Tool surface preset (default: ordinary-light).",
     )
     parser.add_argument(
+        "--no-mirror",
+        action="store_false",
+        dest="handoff_mirror",
+        default=True,
+        help="Disable writing/reading the readable .xiaobai/HANDOFF.md mirror.",
+    )
+    parser.add_argument(
         "--expose-assets",
         action="store_true",
         help="Expose read-only workspace markdown/skill assets via MCP resources.",
@@ -192,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
             config,
             registered_ordinary=(args.preset == "ordinary-light"),
             handoff_scope=config.get("handoff_scope"),
+            handoff_mirror=bool(args.handoff_mirror and args.preset == "ordinary-light"),
         )
     )
     return 0
