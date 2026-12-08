@@ -1,12 +1,12 @@
 # Runtime bridge（Node 协议客户端）
 
-`protocol/client.mjs`（`ProtocolClient`）负责无状态 Node JSON-RPC 分帧、乱序请求匹配、超时与原键回执读取；`protocol/canonicalize.mjs` 负责严格 JSON 边界校验与 RFC 8785 JCS SHA-256 `inputHash`（与 Python 服务端逐字节一致）。完整节点规格与关系归属 [K-BRIDGE](../../docs/modules/nodes/bridge.md)，测试与共享严格 JSON 向量位于[桥接测试目录](../../../kernel-management/executions/legacy-migration/designs/existing-implementation/flows/original-validation/tests/bridge/)。
+`protocol/client.mjs`（`ProtocolClient`）负责无状态 Node JSON-RPC 分帧、乱序请求匹配、超时与原键回执读取；`protocol/canonicalize.mjs` 负责严格 JSON 边界校验与 RFC 8785 JCS SHA-256 `inputHash`（与 Python 服务端逐字节一致）。完整节点规格与关系归属 [架构概览](../../../docs/architecture.md)，测试与共享严格 JSON 向量位于[桥接测试目录](../../../tests/bridge/)。
 
 ## 直接接入与恢复约定
 
-- **私有宿主管道**：宿主启动 `python -B -m project_kernel.interfaces.headless.host --config HOST.json`（见[本机进程宿主接入](../../docs/integration/local-headless-host.md)），向 `ProtocolClient` 注入 `write` 回调并绑定宿主签发的可信 `machineContextId`。所有 pending/orphan 状态仅驻留内存，不持独立数据库。
+- **私有宿主管道**：宿主启动 `python -B -m project_kernel.interfaces.headless.host --config HOST.json`（见[MCP 与本地接入](../../../docs/integration.md)），向 `ProtocolClient` 注入 `write` 回调并绑定宿主签发的可信 `machineContextId`。所有 pending/orphan 状态仅驻留内存，不持独立数据库。
 - **默认参数与逐请求选版**：默认入站帧上限 **1 MiB**、默认超时 **30 秒**。`initialize()` 默认仅 offer `1.0.0`，可显式 offer `1.1.0`/`2.0.0` 并核对选中版本与 64 位小写 hex 摘要形状；**后续 typed `query`/`command` helper 仍默认 `1.0.0`**，调用方必须按具体动作显式传协议版本（v1.1 写/读传 `1.1.0`，仅 v2 查询传 `2.0.0`），并显式传入服务端要求的 `selector`。
-- **错误与原键回执恢复**：服务端错误沿用 `error.data.code`（无应用码时映射 `RPC_<number>`）；超时统一抛出本地 `COMMIT_OUTCOME_UNKNOWN` 且不发取消信号，写操作超时后禁止自动重放，须按原 `idempotency_key` 查 `command.receipt`（项目域回执形状为 `data={input_hash, receipt}`，见 [K-RPC](../../docs/modules/nodes/rpc.md)）。
+- **错误与原键回执恢复**：服务端错误沿用 `error.data.code`（无应用码时映射 `RPC_<number>`）；超时统一抛出本地 `COMMIT_OUTCOME_UNKNOWN` 且不发取消信号，写操作超时后禁止自动重放，须按原 `idempotency_key` 查 `command.receipt`（项目域回执形状为 `data={input_hash, receipt}`，见 [架构概览](../../../docs/architecture.md)）。
 
 ## 三态与边界摘要
 

@@ -43,7 +43,7 @@
 
 - `context.sync`/`records.changed_since`/`records.get` 增量同步、`task.complete_scoped` 轻收尾、`skills.relevant` 与 `execution_flow.*` 契约为上下文压缩、多 Agent 分支编排与技能成长实验提供稳定接口。
 
-> 历史检查点（旧 67/68 口径、旧 matrix 2.4/2.5 与历史摘要 `a514b44f…`/`d89fc68d…`/`d81de10c…`）已归档至[历史变更日志](../../../docs/architecture/history-changelog.md)及各执行包：[20261019-call-amplification-fix](../../../../kernel-management/executions/20261019-call-amplification-fix/README.md)、[20261101-kernel-defect-remediation](../../../../kernel-management/executions/20261101-kernel-defect-remediation/README.md)、[20261102-ci-green-and-digest-canonicalization](../../../../kernel-management/executions/20261102-ci-green-and-digest-canonicalization/README.md)、[20261105-runtime-application-integration](../../../../kernel-management/executions/20261105-runtime-application-integration/README.md)、[20261105-comparability](../../../../kernel-management/executions/20261105-natural-dialogue-full-flow/docs/comparability-decisions.md)、[20261115-aggregation](../../../../kernel-management/executions/20261115-kernel-design-and-workbench-audit/docs/aggregation-continuation.md#续作中发现的协议拦截)。
+> 架构说明与公开测试复现见 [架构概览](../../../../docs/architecture.md) 与 [复现指南](../../../../docs/reproducibility.md)。
 
 ## 边界与待验项
 

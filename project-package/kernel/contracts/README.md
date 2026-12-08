@@ -1,6 +1,6 @@
 # Runtime contracts（版本化协议契约）
 
-本目录保存内核源树全部 **31 个** JSON 协议契约文件与生成类型（`generated/ts/types.ts`）。wheel 构建将 `contracts/**/*.json` 原字节打入 `project_kernel/_resources/contracts/`，运行时（`contracts/resources.py`）优先读取包内资源，开发态读取本源树。完整节点归属与演进见 [K-CONTRACTS](../../docs/modules/nodes/contracts.md)。
+本目录保存内核源树全部 **31 个** JSON 协议契约文件与生成类型（`generated/ts/types.ts`）。wheel 构建将 `contracts/**/*.json` 原字节打入 `project_kernel/_resources/contracts/`，运行时（`contracts/resources.py`）优先读取包内资源，开发态读取本源树。完整节点归属与演进见 [架构概览](../../../docs/architecture.md)。
 
 ## 目录、协议版本与权威摘要锁
 
@@ -10,7 +10,7 @@
 | [`v1_1/`](v1_1/README.md) | 6 | `1.1.0` | **增量共部署**（信封 69 命令 / 27 查询，含 `branch-task-form.schema.json`）；协商闭包 digest（19 JSON）`37a4e02866da4fee72195f05b516a5ee5c9d14e585d4a91c290ffccf095a21dd` |
 | [`v2/`](v2/README.md) | 7（6 入闭包） | `2.0.0` | **显式 opt-in、仅查询**（`enable_context_render_v2=True` 启用，默认关闭；0 命令 / 15 查询）；线上协商闭包 digest（19 JSON）`bbe2a696e5728dbd615f81889edcf924ae4625eb320a865fbb938dbe5cb9320a`（区别于 `v2/bundle-manifest.json` 独立 P3 资产摘要 `d6ba1ce9d704239db1e9ade1f6495adb33f0a81b8a09c4663630f5e8158d1423`） |
 | `negotiation_v1/` | 1 | — | 共享版本协商结果 schema（`initialize-result.schema.json`），供 v1.1 与 v2 `kernel.initialize` 共用，含 `authorized_*`/`unavailable_*` 及 `*_details` |
-| `execution_flow_v1/` | 2 | — | [K-ORCHESTRATION](../../docs/modules/nodes/orchestration.md) 使用的独立强校验 schema（`execution-flow.schema.json`、`execution-flow-dispatch.schema.json`） |
+| `execution_flow_v1/` | 2 | — | `execution_flow_v1` 编排层 使用的独立强校验 schema（`execution-flow.schema.json`、`execution-flow-dispatch.schema.json`） |
 | `headless/` | 2 | — | `capability-matrix.v2.json` 为 **matrix `2.6.0` / protocol `1.1.0`**（**9** skill、**52** 去重命令、**22** 去重查询）；`capability-matrix.v1.json` 已标记 `deprecated`，客户端仅加载 v2 |
 
 ## 能力 ↔ 命令映射（单一真源）
@@ -50,7 +50,7 @@
 
 - 版本化增量扩展机制、`context.render` 受保护段落 schema 与精确摘要闭环为多宿主协议演进和可复算科研数据契约提供基础设施。
 
-> 历次契约与矩阵演进记录归档见[历史变更日志](../../docs/architecture/history-changelog.md)。
+> 复现与契约摘要校验命令见 [复现指南](../../../docs/reproducibility.md)。
 
 ## 边界与待验项
 

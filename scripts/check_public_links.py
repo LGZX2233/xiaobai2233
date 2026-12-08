@@ -20,10 +20,13 @@ FORBIDDEN_PATTERNS = (
 def main() -> int:
     broken: list[str] = []
     leaks: list[str] = []
+    checked_md = 0
 
     for md in sorted(ROOT.rglob("*.md")):
-        if ".git" in md.parts or ".validation-tmp" in md.parts:
+        rel_parts = md.relative_to(ROOT).parts
+        if ".git" in rel_parts or ".validation-tmp" in rel_parts:
             continue
+        checked_md += 1
         text = md.read_text(encoding="utf-8", errors="replace")
         for line_no, line in enumerate(text.splitlines(), start=1):
             for match in LINK_RE.finditer(line):
@@ -40,9 +43,10 @@ def main() -> int:
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file():
             continue
-        if ".git" in path.parts or ".validation-tmp" in path.parts:
+        rel_path = path.relative_to(ROOT)
+        if ".git" in rel_path.parts or ".validation-tmp" in rel_path.parts:
             continue
-        rel = path.relative_to(ROOT).as_posix()
+        rel = rel_path.as_posix()
         if any(bad in rel for bad in ("__pycache__/", "node_modules/", ".pytest_cache/")):
             leaks.append(f"forbidden_cache:{rel}")
             continue
@@ -64,14 +68,14 @@ def main() -> int:
                 leaks.append(f"{label}:{rel}")
 
     if broken or leaks:
-        print(json.dumps({"ok": False, "broken_links": broken, "leaks": leaks}, ensure_ascii=True, indent=2))
+        print(json.dumps({"ok": False, "checked_markdown_files": checked_md, "broken_links": broken, "leaks": leaks}, ensure_ascii=True, indent=2))
         return 1
 
     print(
         json.dumps(
             {
                 "ok": True,
-                "checked_markdown_files": sum(1 for p in ROOT.rglob("*.md") if ".git" not in p.parts),
+                "checked_markdown_files": checked_md,
                 "broken_links": 0,
                 "leaks": 0,
             },

@@ -46,9 +46,9 @@
 
 ### 态 C：远期架构与科研演进锚点
 
-- **方向 ③ 上下文管理与压缩机制探索**（[科研演进路线](../../../../kernel-management/executions/20261119-backend-repair-and-desktop-ide/docs/research-roadmap-20261119.md)）：`context.render` 固定 1,200 估算 token 上限、9 节受保护结构、`stable_prefix` 缓存锚点与 `freshness` 追踪，为真实模型提供商上下文压缩、前缀缓存与质量/成本同条件对照实验提供核心契约。
+- **方向 ③ 上下文管理与压缩机制探索**（[架构概览](../../../../docs/architecture.md)）：`context.render` 固定 1,200 估算 token 上限、9 节受保护结构、`stable_prefix` 缓存锚点与 `freshness` 追踪，为真实模型提供商上下文压缩、前缀缓存与质量/成本同条件对照实验提供核心契约。
 
-> P3/P4a 原始阶段记录与延迟证据见 [20261019-context-render-hard-gates](../../../../kernel-management/executions/20261019-context-render-hard-gates/README.md)、[K-CONTRACTS](../../../docs/modules/nodes/contracts.md) 及[历史变更日志](../../../docs/architecture/history-changelog.md)。
+> 公开复现与契约验证命令见 [复现指南](../../../../docs/reproducibility.md) 与 [架构概览](../../../../docs/architecture.md)。
 
 ## 边界与待验项
 
