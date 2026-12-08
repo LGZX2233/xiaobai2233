@@ -1,0 +1,11 @@
+{
+  "name": "@project-kernel/dsh-kernel-frontend",
+  "version": "0.52.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH integration for xiaobai, a human-led open-source skill project for multi-module collaboration, knowledge retention, and handoffs",
+  "engines": { "node": ">=22" },
+  "exports": "./index.mjs",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

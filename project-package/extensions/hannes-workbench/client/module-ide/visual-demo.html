@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-motion="on" data-density="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>模块 IDE · 视觉自检 · xiaobai</title>
+  <link rel="stylesheet" href="./visual.css">
+  <style>
+    /* 只属于本自检页的版式補丁；产品样式全部在 visual.css。 */
+    html, body { margin: 0; }
+    .demo-node { text-align: start; }
+    .demo-node--root { left: 5%; top: 12%; width: 24%; }
+    .demo-node--report { left: 38%; top: 43%; width: 25%; }
+    .demo-node--capture { left: 73%; top: 12%; width: 23%; }
+    .demo-node--finance { left: 5%; top: 74%; width: 22%; }
+    .demo-node--archive { left: 73%; top: 74%; width: 23%; }
+    @media (min-width: 951px) { .demo-diagram { min-height: 380px; } }
+    @media (max-width: 950px) {
+      .demo-node { left: auto !important; top: auto !important; width: auto !important; }
+    }
+    .demo-type-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 6px 18px;
+      align-items: baseline;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--ide-rule-faint);
+    }
+    .demo-type-row:last-child { border-bottom: 0; }
+    .demo-type-row > .ide-source { padding-top: 2px; }
+    .demo-type { min-width: 0; overflow-wrap: anywhere; }
+    .demo-type-body { font-size: var(--ide-type-body); line-height: var(--ide-leading-body); }
+    .demo-type-action { font-size: var(--ide-type-action); line-height: 1.4; font-weight: 650; }
+    .demo-type-section { font-family: var(--ide-font-display); font-size: var(--ide-type-section); font-weight: 680; letter-spacing: -0.03em; line-height: 1.25; }
+    .demo-type-object { font-family: var(--ide-font-display); font-size: var(--ide-type-object); font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; }
+    .demo-type-page { font-family: var(--ide-font-display); font-size: var(--ide-type-page); font-weight: 750; letter-spacing: var(--ide-tracking-display); line-height: 1.06; }
+    .demo-type-source { font-family: var(--ide-font-mono); font-size: var(--ide-type-source); letter-spacing: 0.01em; }
+    .demo-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 700px) { .demo-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .demo-type-row { grid-template-columns: minmax(0, 1fr); gap: 3px; } }
+    .demo-swatch { display: grid; gap: 4px; padding: 10px 11px; border: 1px solid var(--ide-rule); }
+    .demo-swatch i { display: block; height: 26px; border: 1px solid var(--ide-rule-faint); }
+    .demo-swatch code { font-family: var(--ide-font-mono); font-size: 10.5px; color: var(--ide-ink-2); }
+    .demo-swatch span { font-size: 11.5px; color: var(--ide-ink); }
+    .demo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ide-gap-wide); }
+    @media (max-width: 900px) { .demo-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+    .demo-foot { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 18px 0 6px; border-top: 1px solid var(--ide-rule); margin-top: 34px; }
+    .demo-note { font-size: 11.5px; line-height: 1.65; color: var(--ide-ink-3); }
+    .demo-token-list { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  </style>
+</head>
+<body class="ide-demo">
+  <a class="ide-skip" href="#mainView">跳到当前工作面</a>
+
+  <div class="ide-shell" id="shell">
+    <div class="ide-shell__rail-slot">
+      <aside class="ide-rail" aria-label="工作台导航">
+        <div class="ide-rail__brand">
+          <span class="ide-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none">
+              <path d="M1 15 18 5v10L9.5 20z" fill="#79d5ae"></path>
+              <path d="m21 3 19 11-8.5 5L21 13z" fill="#d1efcf"></path>
+              <path d="M2 19 18 28v11L2 30z" fill="#d1efcf"></path>
+              <path d="m21 27 19-11v13L21 40z" fill="#8cdab9"></path>
+              <path d="m13 21 7-4 8 4-8 5z" fill="#ffb47a"></path>
+            </svg>
+          </span>
+          <div>
+            <strong class="ide-brand-word" lang="en">xiaobai</strong>
+            <span class="ide-brand-sub">模块 IDE · 视觉自检</span>
+          </div>
+        </div>
+
+        <nav class="ide-rail__section" aria-label="工作面">
+          <h2 class="ide-rail__heading">工作面</h2>
+          <div class="ide-nav">
+            <button type="button" class="ide-nav__item" data-nav="home" aria-label="项目首页">
+              <span class="ide-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7 12 3l9 4-9 4-9-4Zm0 3v7l9 4 9-4v-7"></path></svg></span>
+              <span>项目首页</span>
+            </button>
+            <button type="button" class="ide-nav__item" data-nav="map" aria-current="page" aria-label="模块架构">
+              <span class="ide-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Zm-8 9 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"></path></svg></span>
+              <span>模块架构</span>
+              <span class="ide-nav__meta">01</span>
+            </button>
+            <button type="button" class="ide-nav__item" data-nav="chat" aria-label="独立对话">
+              <span class="ide-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h13v11H9l-5 4V4Zm15 4h2v13l-5-3h-4"></path></svg></span>
+              <span>独立对话</span>
+              <span class="ide-nav__meta">02</span>
+            </button>
+            <button type="button" class="ide-nav__item" data-nav="flow" aria-label="执行流">
+              <span class="ide-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v10q0 3 3 3h6m-9-8h6q3 0 3-3V5"></path><circle cx="6" cy="4" r="2"></circle><circle cx="16" cy="4" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
+              <span>执行流</span>
+              <span class="ide-nav__meta">03</span>
+            </button>
+            <button type="button" class="ide-nav__item" data-nav="versions" aria-label="版本管理">
+              <span class="ide-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 4v15m0-9 7-1q3-.5 3-3"></path><circle cx="7" cy="4" r="2"></circle><circle cx="7" cy="20" r="2"></circle><circle cx="17" cy="4" r="2"></circle></svg></span>
+              <span>版本管理</span>
+              <span class="ide-nav__meta">04</span>
+            </button>
+          </div>
+        </nav>
+
+        <section class="ide-rail__section" aria-labelledby="directoryTitle">
+          <h2 class="ide-rail__heading" id="directoryTitle">模块目录</h2>
+          <div class="ide-tree">
+            <div class="ide-tree__group">
+              <div class="ide-tree__row">
+                <button type="button" class="ide-tree__toggle" aria-expanded="true" aria-label="折叠项目资料">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <button type="button" class="ide-tree__item" aria-current="true" aria-label="项目资料">
+                  <span class="ide-tree__node" aria-hidden="true"></span>
+                  <span>项目资料</span>
+                </button>
+              </div>
+              <ul class="ide-tree__children">
+                <li><button type="button" class="ide-tree__item" aria-current="true" aria-label="在图中查看项目资料 › 资料复核"><span class="ide-tree__node" aria-hidden="true"></span><span>资料复核</span></button></li>
+                <li><button type="button" class="ide-tree__item" aria-label="在图中查看项目资料 › 资料整理"><span class="ide-tree__node" aria-hidden="true"></span><span>资料整理</span></button></li>
+              </ul>
+            </div>
+            <div class="ide-tree__group">
+              <div class="ide-tree__row">
+                <button type="button" class="ide-tree__toggle" aria-expanded="true" aria-label="折叠历史归档">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <button type="button" class="ide-tree__item" aria-label="历史归档">
+                  <span class="ide-tree__node" aria-hidden="true"></span>
+                  <span>历史归档</span>
+                </button>
+              </div>
+              <ul class="ide-tree__children">
+                <li><button type="button" class="ide-tree__item" aria-label="在图中查看历史归档 › 资料复核"><span class="ide-tree__node" aria-hidden="true"></span><span>资料复核</span></button></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="ide-rail__footer">
+          <span class="ide-rail__status-dot" aria-hidden="true"></span>
+          <div><strong>本地视觉样例</strong><small>离线 · 不发起网络请求</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ide-shell__stage">
+      <header class="ide-topbar">
+        <button type="button" class="ide-menu-button" data-open-drawer aria-label="打开工作台导航" aria-haspopup="dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h13M3 18h18"></path></svg>
+        </button>
+        <div class="ide-topbar__path">
+          <span class="ide-topbar__prefix">工作空间</span>
+          <span class="ide-topbar__separator" aria-hidden="true">/</span>
+          <span class="ide-topbar__current">项目资料复核</span>
+          <span class="ide-topbar__separator" aria-hidden="true">/</span>
+          <span class="ide-nowrap">模块架构</span>
+        </div>
+        <div class="ide-topbar__actions">
+          <button type="button" class="ide-toggle" id="motionToggle" aria-pressed="true" aria-label="背景动效开关" title="暂停或开启背景动效">
+            <span class="ide-toggle__track" aria-hidden="true"></span>
+            <span class="ide-toggle__label">背景动效</span>
+          </button>
+          <span class="ide-topbar__divider" aria-hidden="true"></span>
+          <button type="button" class="ide-toggle" id="themeToggle" aria-pressed="false" aria-label="切换浅色或暗色" title="切换浅色/暗色">
+            <span class="ide-toggle__track" aria-hidden="true"></span>
+            <span class="ide-toggle__label">暗色</span>
+          </button>
+          <span class="ide-topbar__divider" aria-hidden="true"></span>
+          <button type="button" class="ide-topbar__action" data-action="snapshot" aria-label="查看读取水位 #42 的项目版本">
+            <span>读取水位</span>
+            <b class="ide-topbar__meta" data-test="snapshot">#42</b>
+          </button>
+        </div>
+      </header>
+
+      <main class="ide-main" id="mainView" tabindex="-1" data-test="main">
+        <div class="ide-page-head">
+          <div class="ide-page-head__main">
+            <p class="ide-overline">模块架构 · OPS-01 · 稳定 ID module-report</p>
+            <h1 class="ide-page-title" data-ide-title data-test="page-title" tabindex="-1">模块架构</h1>
+            <p class="ide-page-lead">沿业务归属和依赖，找到每个小组的职责、对话与下一步。当前中心是“项目资料 › 资料复核”，它的同名组在历史归档下另有一套讨论。</p>
+            <div class="ide-cluster" style="margin-top:14px">
+              <span class="ide-chip" data-tone="pass">已读</span>
+              <span class="ide-chip" data-tone="pending">待核</span>
+              <span class="ide-chip" data-tone="review">待人审</span>
+              <span class="ide-chip" data-tone="blocked">阻断</span>
+              <span class="ide-chip" data-tone="adopted">已采用</span>
+              <span class="ide-chip" data-tone="fail">失败</span>
+              <span class="ide-chip" data-tone="unknown">未知</span>
+            </div>
+          </div>
+          <div class="ide-page-head__aside">
+            <button type="button" class="ide-revision-pair" data-action="versions" aria-label="对照工作固定版 rev-1 与项目现行版 rev-2">
+              <span class="ide-revision-pair__cell">
+                <small>工作固定</small>
+                <b>rev-1</b>
+              </span>
+              <span class="ide-revision-pair__slash" aria-hidden="true">/</span>
+              <span class="ide-revision-pair__cell ide-revision-pair__cell--current">
+                <small>项目现行</small>
+                <b>rev-2</b>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 工程画布：三层动态背景 + 等距节点 + 定向依赖 -->
+        <section class="ide-canvas ide-canvas--tall ide-reveal" aria-labelledby="graphTitle">
+          <div class="ide-backdrop" data-test="bg-host" aria-hidden="true"></div>
+          <div class="ide-canvas__ticks" aria-hidden="true"></div>
+          <span class="ide-canvas__coord ide-canvas__coord--tl" aria-hidden="true">ISO-30 · GRID 96</span>
+          <span class="ide-canvas__coord ide-canvas__coord--tr" data-test="particle-count">粒子 —</span>
+          
+          <div class="ide-canvas__head">
+            <div class="ide-canvas__id">
+              <span>图 01</span><i aria-hidden="true"></i><span>有向依赖</span><i aria-hidden="true"></i><span>等距层片</span>
+            </div>
+            <span class="ide-canvas__count">当前中心 · 项目资料 › 资料复核</span>
+          </div>
+
+          <div class="ide-graph">
+            <h2 id="graphTitle" class="ide-visually-hidden">模块关系图示例</h2>
+            <div class="ide-diagram demo-diagram">
+              <svg class="ide-diagram__wires" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+                <path class="ide-edge ide-edge--dependency" data-edge-path="root-report" d="M250 160 C 340 190, 420 250, 500 300"></path>
+                <path class="ide-edge__flow" d="M250 160 C 340 190, 420 250, 500 300"></path>
+                <path class="ide-edge ide-edge--dependency" data-edge-path="capture-report" d="M820 160 C 720 200, 620 260, 560 300"></path>
+                <path class="ide-edge__flow" d="M820 160 C 720 200, 620 260, 560 300"></path>
+                <path class="ide-edge" data-edge-path="finance-archive" d="M240 470 C 430 520, 640 520, 810 470"></path>
+                <circle cx="500" cy="300" r="3" fill="#8ee0bd" opacity="0.7"></circle>
+                <path class="ide-edge__hit" data-edge="root-report" d="M250 160 C 340 190, 420 250, 500 300"></path>
+                <path class="ide-edge__hit" data-edge="capture-report" d="M820 160 C 720 200, 620 260, 560 300"></path>
+                <path class="ide-edge__hit" data-edge="finance-archive" d="M240 470 C 430 520, 640 520, 810 470"></path>
+                <text x="352" y="216" fill="#a9bec1" font-size="12" opacity="0.9">包含</text>
+                <text x="698" y="246" fill="#b6f3dc" font-size="12">依赖 · 来源</text>
+                <text x="500" y="540" fill="#a9bec1" font-size="12" opacity="0.9">同名组 · 独立讨论</text>
+              </svg>
+
+              <button type="button" class="ide-node ide-node--root demo-node demo-node--root" aria-pressed="false" data-node="module-business">
+                <span class="ide-node__code">OPS · 稳定 ID module-business</span>
+                <span class="ide-node__name">项目资料</span>
+                <span class="ide-node__meta">负责项目资料的整理与复核</span>
+                <span class="ide-chip" data-tone="pass" data-surface="canvas">已登记</span>
+              </button>
+
+              <button type="button" class="ide-node demo-node demo-node--report" aria-pressed="true" data-node="module-report">
+                <span class="ide-node__corner ide-node__corner--tl" aria-hidden="true"></span>
+                <span class="ide-node__corner ide-node__corner--tr" aria-hidden="true"></span>
+                <span class="ide-node__corner ide-node__corner--bl" aria-hidden="true"></span>
+                <span class="ide-node__corner ide-node__corner--br" aria-hidden="true"></span>
+                <span class="ide-node__code">OPS-01 · module-report</span>
+                <span class="ide-node__name">资料复核</span>
+                <span class="ide-node__meta">主责 · 来源复核示例</span>
+                <span class="ide-chip" data-tone="pending" data-surface="canvas">待核来源</span>
+              </button>
+
+              <button type="button" class="ide-node demo-node demo-node--capture" aria-pressed="false" data-node="module-capture">
+                <span class="ide-node__code">OPS-02 · module-capture</span>
+                <span class="ide-node__name">资料整理</span>
+                <span class="ide-node__meta">维护原始资料与登记来源</span>
+                <span class="ide-chip" data-tone="review" data-surface="canvas">待认领</span>
+              </button>
+
+              <button type="button" class="ide-node ide-node--quiet demo-node demo-node--finance" aria-pressed="false" data-node="module-finance">
+                <span class="ide-node__code">FIN</span>
+                <span class="ide-node__name">历史归档</span>
+                <span class="ide-node__meta">保管归档资料与历史凭据</span>
+              </button>
+
+              <button type="button" class="ide-node ide-node--ghost demo-node demo-node--archive" aria-pressed="false" data-node="module-archive-report">
+                <span class="ide-node__code">FIN-01 · 同名组</span>
+                <span class="ide-node__name">资料复核</span>
+                <span class="ide-node__meta">固定 rev-1，另有一套讨论</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ide-canvas__foot">
+            <div class="ide-legend">
+              <span class="ide-legend__item"><i class="ide-legend__line ide-legend__line--dep" aria-hidden="true"></i>业务依赖</span>
+              <span class="ide-legend__item"><i class="ide-legend__line" aria-hidden="true"></i>一般关系</span>
+              <span class="ide-legend__item"><i class="ide-legend__node ide-legend__node--select" aria-hidden="true"></i>当前选择</span>
+              <span class="ide-legend__item"><i class="ide-legend__line ide-legend__line--dash" aria-hidden="true"></i>待证/未知</span>
+            </div>
+            <span>CTX module-report · <span data-test="motion-indicator">动效开</span> · 点节点看职责 · 点边查依据</span>
+          </div>
+        </section>
+
+        <!-- 三栏：目录 / 阅读面 / 检查栏 -->
+        <section class="ide-columns" data-layout="three" aria-label="模块工作区三栏布局" style="margin-top: var(--ide-gap-wide)">
+          <div class="ide-panel ide-reveal" data-tone="muted">
+            <div class="ide-panel__head">
+              <div>
+                <p class="ide-panel__kicker">目录 / 01</p>
+                <h2 class="ide-panel__title">本组工作</h2>
+              </div>
+              <span class="ide-panel__meta">3 项</span>
+            </div>
+            <div class="ide-panel__body">
+              <div class="ide-list ide-list--ruled ide-stagger">
+                <button type="button" class="ide-row is-selected" aria-current="true">
+                  <span class="ide-row__main">
+                    <span class="ide-row__title">来源复核示例</span>
+                    <span class="ide-row__meta">主责 · 固定 rev-1 · 现行 rev-2</span>
+                  </span>
+                  <span class="ide-row__aside"><span class="ide-chip" data-tone="pending">待核</span></span>
+                </button>
+                <button type="button" class="ide-row">
+                  <span class="ide-row__main">
+                    <span class="ide-row__title">归档样本复核</span>
+                    <span class="ide-row__meta">复验 · 待资料整理答复</span>
+                  </span>
+                  <span class="ide-row__aside"><span class="ide-chip" data-tone="review">待人审</span></span>
+                </button>
+                <button type="button" class="ide-row">
+                  <span class="ide-row__main">
+                    <span class="ide-row__title">归档资料抽样回查</span>
+                    <span class="ide-row__meta">历史 · 固定 rev-1</span>
+                  </span>
+                  <span class="ide-row__aside"><span class="ide-chip" data-tone="adopted">已采用</span></span>
+                </button>
+              </div>
+            </div>
+            <div class="ide-panel__foot">
+              <button type="button" class="ide-btn" data-kind="secondary">新建模块对话</button>
+              <button type="button" class="ide-btn" data-kind="tertiary">查看已结束工作</button>
+            </div>
+          </div>
+
+          <article class="ide-paper ide-reveal" aria-labelledby="paperTitle">
+            <div class="ide-paper__head">
+              <p class="ide-paper__kicker">讨论稿 · 口径设计</p>
+              <span class="ide-source">rev-1 · 快照 #42</span>
+            </div>
+            <div class="ide-prose">
+              <h2 class="ide-object-title" id="paperTitle">来源复核示例</h2>
+              <p class="ide-lead">资料复核主责，等资料整理认领两份资料的来源核对。工作固定 rev-1，项目现行 rev-2。</p>
+              <p data-test="prose">资料汇总应引用已登记的来源。这个规则目前只在项目资料组内讨论过，还没有写进正式验收条件。</p>
+              <div class="ide-quote" data-quote="claim">
+                <span class="ide-quote__label">主张</span>
+                <p class="ide-quote__body">资料汇总按已登记的来源分组，并保留原始记录。</p>
+                <p class="ide-quote__meta">来源 · 口径设计第 6 回合 · 引用可回原句</p>
+              </div>
+              <div class="ide-quote" data-quote="exception">
+                <span class="ide-quote__label">例外</span>
+                <p class="ide-quote__body">缺少来源时标记为未知，由资料整理组补充登记。</p>
+                <p class="ide-quote__meta">来源 · 样本 REF-07 · 来源缺失</p>
+              </div>
+              <div class="ide-quote" data-quote="dispute">
+                <span class="ide-quote__label">未决异议</span>
+                <p class="ide-quote__body">归档样本的归属尚未核验，本次不据此判定策略优劣。</p>
+                <p class="ide-quote__meta">状态 · 待核 · 保留反例与原回合</p>
+              </div>
+              <div class="ide-annotation">
+                <strong>批注 · rev-2</strong> 新增“缺少来源标未知”的例外，工作仍固定 rev-1；确认同步前旧尝试继续按旧版读。
+              </div>
+              <hr class="ide-paper__rule">
+              <p>两个同名组各自保存路径、职责与版本：<code>项目资料 › 资料复核</code> 固定 rev-2，<code>历史归档 › 资料复核</code> 固定 rev-1。选择器必须同时给出父路径与职责，避免选错对象。</p>
+            </div>
+          </article>
+
+          <aside class="ide-inspector ide-reveal" data-tone="teal" aria-labelledby="inspectorTitle">
+            <div class="ide-inspector__head">
+              <span class="ide-inspector__kicker">检查栏 / INSPECTOR</span>
+              <span class="ide-inspector__meta">module-report</span>
+            </div>
+            <h2 class="ide-inspector__title" id="inspectorTitle" data-test="inspector-title">资料复核</h2>
+            <p class="ide-inspector__meta">项目资料 › 资料复核 · 主责工作 1 项</p>
+            <div class="ide-inspector__section">
+              <h3 class="ide-inspector__section-title">职责</h3>
+              <p class="ide-body">按已登记的来源核对资料，指出缺少来源的条目，保留各次复验使用的依据。</p>
+            </div>
+            <dl class="ide-kv ide-kv--tight ide-inspector__section">
+              <dt>直接上级</dt><dd>项目资料</dd>
+              <dt>子组</dt><dd>无</dd>
+              <dt>业务依赖</dt><dd>资料整理 → 登记来源</dd>
+              <dt>当前等待</dt><dd><span class="ide-status ide-status--pending">等资料整理认领</span></dd>
+              <dt>固定依据</dt><dd><button type="button" class="ide-rev ide-rev--work">rev-1</button></dd>
+            </dl>
+            <div class="ide-inspector__actions">
+              <button type="button" class="ide-btn" data-kind="primary">进入模块对话 <span aria-hidden="true">→</span></button>
+              <button type="button" class="ide-btn" data-kind="secondary">排列我的视图</button>
+              <button type="button" class="ide-btn" data-kind="tertiary">查看架构原文</button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 字阶与色板 -->
+        <section class="ide-surface ide-reveal" aria-labelledby="typeTitle" style="margin-top: var(--ide-gap-wide)">
+          <div class="ide-split-head">
+            <div>
+              <p class="ide-overline">字体与字阶</p>
+              <h2 class="ide-section-title" id="typeTitle">标题更紧，正文更松，中文仍按中文呼吸</h2>
+            </div>
+            <span class="ide-source">Barlow Semi Condensed → Bahnschrift · Source Sans 3 → 微软雅黑</span>
+          </div>
+          <div class="demo-type-row"><span class="ide-source">页面标题 31–50 / 手机 34</span><span class="demo-type demo-type-page">模块架构</span></div>
+          <div class="demo-type-row"><span class="ide-source">当前对象 27–42</span><span class="demo-type demo-type-object">来源复核示例</span></div>
+          <div class="demo-type-row"><span class="ide-source">区域 17–24</span><span class="demo-type demo-type-section">逐项对照 · 模块职责 · 组内会话</span></div>
+          <div class="demo-type-row"><span class="ide-source">操作 13–16</span><span class="demo-type demo-type-action">认领两份资料的来源核对</span></div>
+          <div class="demo-type-row"><span class="ide-source">正文 15–16 / 行高 1.55–1.7</span><span class="demo-type demo-type-body">正文铺纸白，来源标注贴近对应段落；长句不靠浅灰埋掉风险，而是用主次墨色与缩进组织。</span></div>
+          <div class="demo-type-row"><span class="ide-source">来源 11–13 等宽</span><span class="demo-type demo-type-source">rev-1 · #42 · A1 · module-report · REF-07</span></div>
+          <hr class="ide-divider">
+          <div class="demo-swatches" aria-label="色板">
+            <span class="demo-swatch"><i style="background:#101f31"></i><span>深靛工程画布</span><code>#101F31</code></span>
+            <span class="demo-swatch"><i style="background:#f5f3eb"></i><span>纸白阅读面</span><code>#F5F3EB</code></span>
+            <span class="demo-swatch"><i style="background:#fffdf6"></i><span>原文面</span><code>#FFFDF6</code></span>
+            <span class="demo-swatch"><i style="background:#172c34"></i><span>主墨</span><code>#172C34</code></span>
+            <span class="demo-swatch"><i style="background:#4e6064"></i><span>次墨</span><code>#4E6064</code></span>
+            <span class="demo-swatch"><i style="background:#cbd0c5"></i><span>细则</span><code>#CBD0C5</code></span>
+            <span class="demo-swatch"><i style="background:#006c61"></i><span>青绿</span><code>#006C61</code></span>
+            <span class="demo-swatch"><i style="background:#8ee0bd"></i><span>深图亮青</span><code>#8EE0BD</code></span>
+            <span class="demo-swatch"><i style="background:#a4411c"></i><span>铜色</span><code>#A4411C</code></span>
+            <span class="demo-swatch"><i style="background:#ffac70"></i><span>深图橙</span><code>#FFAC70</code></span>
+          </div>
+        </section>
+
+        <!-- 控件语言 -->
+        <section class="ide-columns" data-layout="split" aria-label="控件语言" style="margin-top: var(--ide-gap-wide)">
+          <div class="ide-panel ide-reveal">
+            <div class="ide-panel__head">
+              <div><p class="ide-panel__kicker">操作 / 三级</p><h2 class="ide-panel__title">主操作实底，其余退到线或文字</h2></div>
+              <span class="ide-panel__meta">BUTTONS</span>
+            </div>
+            <div class="ide-panel__body">
+              <div class="ide-cluster">
+                <button type="button" class="ide-btn" data-kind="primary">进入模块对话 <span aria-hidden="true">→</span></button>
+                <button type="button" class="ide-btn" data-kind="danger">结束验收</button>
+                <button type="button" class="ide-btn" data-kind="outline">对照要求</button>
+              </div>
+              <div class="ide-cluster">
+                <button type="button" class="ide-btn" data-kind="secondary">查看来源交接</button>
+                <button type="button" class="ide-btn" data-kind="secondary">打开原句</button>
+                <button type="button" class="ide-btn" data-kind="tertiary">关闭</button>
+                <button type="button" class="ide-btn" data-kind="tertiary">保留旧版</button>
+              </div>
+              <div class="ide-cluster">
+                <button type="button" class="ide-btn" data-kind="primary" disabled>不可用主操作</button>
+                <button type="button" class="ide-btn" data-kind="outline" aria-pressed="true">已选视图</button>
+                <button type="button" class="ide-btn" data-kind="icon" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg></button>
+              </div>
+              <div class="ide-cluster ide-toolbar" role="group" aria-label="示例工具栏">
+                <span class="ide-toolbar__label">筛选</span>
+                <button type="button" class="ide-btn" data-kind="tertiary" aria-pressed="true">全部</button>
+                <button type="button" class="ide-btn" data-kind="tertiary">待我处理</button>
+                <button type="button" class="ide-btn" data-kind="tertiary">已归档</button>
+                <span class="ide-toolbar__spacer"></span>
+                <span class="ide-toolbar__hint">按最后有来源的活动排序</span>
+              </div>
+              <p class="ide-note">状态写出责任方与动词；主操作不因悬停才出现，窄窗用显式按钮。</p>
+            </div>
+          </div>
+
+          <div class="ide-panel ide-reveal" data-tone="teal">
+            <div class="ide-panel__head">
+              <div><p class="ide-panel__kicker">状态 / 形状 + 文字</p><h2 class="ide-panel__title">判断靠图形与词，不只看颜色</h2></div>
+              <span class="ide-panel__meta">STATUS</span>
+            </div>
+            <div class="ide-panel__body">
+              <div class="ide-cluster">
+                <span class="ide-chip" data-tone="pass">通过</span>
+                <span class="ide-chip" data-tone="fail">失败</span>
+                <span class="ide-chip" data-tone="pending">待核</span>
+                <span class="ide-chip" data-tone="unknown">未知</span>
+              </div>
+              <div class="ide-cluster">
+                <span class="ide-chip" data-tone="blocked">阻断</span>
+                <span class="ide-chip" data-tone="adopted">已采用</span>
+                <span class="ide-chip" data-tone="review">待评</span>
+                <span class="ide-chip" data-tone="info">信息</span>
+                <span class="ide-chip" data-tone="muted">未读</span>
+                <span class="ide-chip ide-chip--solid" data-tone="adopted">当前筛选</span>
+              </div>
+              <dl class="ide-kv">
+                <dt>检查结论</dt><dd><span class="ide-status ide-status--pass">通过 · 检查人 A</span></dd>
+                <dt>观察</dt><dd><span class="ide-status ide-status--fail">失败 · 预期未知，实得具体日期</span></dd>
+                <dt>回执</dt><dd><span class="ide-status ide-status--unknown">送达与读入未知</span></dd>
+                <dt>回程</dt><dd><span class="ide-status ide-status--adopted">已采用在 A1 · 可回查</span></dd>
+              </dl>
+              <div class="ide-rev-group">
+                <span class="ide-rev-group__label">版本短标</span>
+                <button type="button" class="ide-rev ide-rev--work">rev-1</button>
+                <button type="button" class="ide-rev ide-rev--current">rev-2</button>
+                <button type="button" class="ide-rev ide-rev--future">rev-3 待同步</button>
+                <button type="button" class="ide-rev ide-rev--stable">#42 快照</button>
+              </div>
+              <div class="ide-cluster" style="margin-top:8px">
+                <button type="button" class="ide-btn ide-btn--sm" data-kind="outline" data-test="focus-target">Tab 聚焦我</button>
+                <span class="ide-note">焦点使用独立铜色轮廓，与 hover 分开。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 表格与空态 -->
+        <section class="ide-columns" data-layout="split" aria-label="表格与空态" style="margin-top: var(--ide-gap-wide)">
+          <div class="ide-panel ide-reveal">
+            <div class="ide-panel__head">
+              <div><p class="ide-panel__kicker">逐项对照 / 02</p><h2 class="ide-panel__title">同一 REF-07 的两份检查</h2></div>
+              <span class="ide-panel__meta">TABLE</span>
+            </div>
+            <div class="ide-panel__body">
+              <div class="ide-table-wrap">
+                <table class="ide-table">
+                  <caption>样本 REF-07 · 来源缺失</caption>
+                  <thead>
+                    <tr><th scope="col">字段</th><th scope="col">策略 A · rev-1</th><th scope="col">策略 B · rev-2</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="is-label">预期</td><td data-test="table-cell">来源未知</td><td>来源未知</td></tr>
+                    <tr><td class="is-label">观察</td><td>来源未知 <span class="ide-chip" data-tone="pass"></span></td><td>默认来源 <span class="ide-chip" data-tone="fail"></span></td></tr>
+                    <tr><td class="is-label">检查器</td><td class="is-num">chk-1</td><td class="is-num">chk-2</td></tr>
+                    <tr><td class="is-label">来源</td><td><span class="ide-source-ref">rev-1 · #42</span></td><td><span class="ide-source-ref">rev-2 · #43</span></td></tr>
+                  </tbody>
+                  <tfoot><tr><td class="is-label">结论</td><td colspan="2">检查器版本不同，暂不能据此判定策略优劣；可分别阅读每次观察。</td></tr></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ide-panel ide-reveal" data-tone="muted">
+            <div class="ide-panel__head">
+              <div><p class="ide-panel__kicker">空态 / 读取范围</p><h2 class="ide-panel__title">还没读到，也可以先做</h2></div>
+              <span class="ide-panel__meta">EMPTY</span>
+            </div>
+            <div class="ide-panel__body">
+              <div class="ide-empty">
+                <span class="ide-empty__code">READ 0 / 40 · MODULE-REPORT</span>
+                <span class="ide-empty__title">本组还没有工作</span>
+                <p class="ide-empty__text">可以先新建一条模块对话，讨论口径与例外；也可以从项目目标开始整理范围。已读部分仍可操作。</p>
+                <div class="ide-empty__actions">
+                  <button type="button" class="ide-btn" data-kind="primary">新建模块对话</button>
+                  <button type="button" class="ide-btn" data-kind="secondary">继续读取</button>
+                </div>
+              </div>
+              <div class="ide-meter" style="margin-top:16px">
+                <div class="ide-meter__label"><span>已读范围</span><span class="ide-meter__value">20 / 40</span></div>
+                <div class="ide-meter__track"><span class="ide-meter__fill" style="--ide-meter-value:50%"></span></div>
+              </div>
+              <div class="ide-cluster" style="margin-top:14px">
+                <span class="ide-skeleton" style="width:70%" aria-hidden="true"></span>
+                <span class="ide-skeleton ide-skeleton--short" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 修订对照 -->
+        <section class="ide-paper ide-reveal" style="margin-top: var(--ide-gap-wide)" aria-labelledby="diffTitle">
+          <div class="ide-paper__head">
+            <div>
+              <p class="ide-paper__kicker">版本管理 · 校样式对照</p>
+              <h2 class="ide-section-title" id="diffTitle">工作固定 rev-1 → 项目现行 rev-2</h2>
+            </div>
+            <div class="ide-rev-group">
+              <button type="button" class="ide-rev ide-rev--work">rev-1</button>
+              <span class="ide-rev-group__label" aria-hidden="true">→</span>
+              <button type="button" class="ide-rev ide-rev--current">rev-2</button>
+              <button type="button" class="ide-rev ide-rev--future">rev-3</button>
+            </div>
+          </div>
+          <div class="ide-diff">
+            <div class="ide-diff__head" role="row">
+              <span class="ide-diff__rev">条款</span>
+              <span class="ide-diff__rev ide-diff__rev--old">工作固定 rev-1<small>当时实际使用的输入</small></span>
+              <span class="ide-diff__rev ide-diff__rev--new">项目现行 rev-2<small>确认同步后整页切换</small></span>
+            </div>
+            <div class="ide-diff__row" data-change="add">
+              <div class="ide-diff__gutter">A1 来源分类</div>
+              <div class="ide-diff__cell ide-diff__cell--old"><span class="ide-diff__cell-label">rev-1</span>按<del class="ide-diff-del">默认来源</del>分组。</div>
+              <div class="ide-diff__cell ide-diff__cell--new"><span class="ide-diff__cell-label">rev-2</span>按<ins class="ide-diff-ins">登记来源</ins>分组。</div>
+            </div>
+            <div class="ide-diff__row" data-change="add">
+              <div class="ide-diff__gutter">A2 缺少来源</div>
+              <div class="ide-diff__cell ide-diff__cell--old"><span class="ide-diff__cell-label">rev-1</span>未写明缺少来源时的输出。</div>
+              <div class="ide-diff__cell ide-diff__cell--new"><span class="ide-diff__cell-label">rev-2</span><ins class="ide-diff-ins">缺少来源时保留未知状态。</ins></div>
+            </div>
+            <div class="ide-diff__row" data-change="same">
+              <div class="ide-diff__gutter">A3 历史样本</div>
+              <div class="ide-diff__cell ide-diff__cell--old"><span class="ide-diff__cell-label">rev-1</span>归档样本待复核，保留为反例。</div>
+              <div class="ide-diff__cell ide-diff__cell--new"><span class="ide-diff__cell-label">rev-2</span>归档样本待复核，保留为反例。</div>
+            </div>
+          </div>
+          <div class="ide-impact" style="margin-top:18px">
+            <div>
+              <p class="ide-paper__kicker">影响区</p>
+              <ul class="ide-list" style="margin-top:6px">
+                <li class="ide-row ide-row--flat"><span class="ide-row__main"><span class="ide-row__title">A1 尝试</span><span class="ide-row__meta">固定 rev-1 · #42 · 2026-11-17 21:40</span></span><span class="ide-row__aside"><span class="ide-chip" data-tone="adopted">已采用</span></span></li>
+                <li class="ide-row ide-row--flat"><span class="ide-row__main"><span class="ide-row__title">B2 尝试</span><span class="ide-row__meta">固定 rev-2 · #43 · 尚未运行</span></span><span class="ide-row__aside"><span class="ide-chip" data-tone="unknown">未运行</span></span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="ide-paper__kicker">返回规则</p>
+              <p class="ide-body" style="margin-top:6px">收到新修订时可继续查旧版；明确同步后整页切换水位。关闭原文回到触发点，选择与滚动保持原状。</p>
+              <div class="ide-cluster" style="margin-top:12px">
+                <button type="button" class="ide-btn" data-kind="primary">确认同步到 rev-2</button>
+                <button type="button" class="ide-btn" data-kind="secondary">保留旧版继续查</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 动效与焦点 -->
+        <section class="ide-surface ide-reveal" aria-labelledby="motionTitle" style="margin-top: var(--ide-gap-wide)">
+          <div class="ide-split-head">
+            <div>
+              <p class="ide-overline">动效与焦点</p>
+              <h2 class="ide-section-title" id="motionTitle">短反馈：描边、脉冲、数字滚动</h2>
+            </div>
+            <span class="ide-source">页面 180ms · 反馈 420ms · 描线 900ms</span>
+          </div>
+          <div class="ide-cluster">
+            <button type="button" class="ide-btn" data-kind="outline" data-demo="flash">边线流光</button>
+            <button type="button" class="ide-btn" data-kind="outline" data-demo="pulse">节点脉冲</button>
+            <button type="button" class="ide-btn" data-kind="outline" data-demo="number">数字滚动</button>
+            <button type="button" class="ide-btn" data-kind="outline" data-demo="enter">页面入场 + 标题焦点</button>
+            <button type="button" class="ide-btn" data-kind="secondary" data-demo="announce">播报一次结果</button>
+          </div>
+          <div class="ide-cluster" style="margin-top:16px">
+            <span class="ide-source">已验证 12 条 · 待核 <b class="ide-version-num" id="demoCounter" data-test="counter">12</b> 条 · 阻断 0 条</span>
+            <span class="ide-kbd">Tab</span><span class="ide-source">切换焦点</span>
+            <span class="ide-kbd">Enter</span><span class="ide-source">打开明细</span>
+            <span class="ide-kbd">Esc</span><span class="ide-source">关闭详情</span>
+          </div>
+          <p class="ide-note" style="margin-top:14px">系统减弱动态、<code>data-motion="off"</code> 或页面隐藏时，背景与所有过渡都直接落终态；信息顺序与对比关系不变。</p>
+        </section>
+
+        <footer class="demo-foot">
+          <div class="demo-note">视觉自检页 · 1440×900 / 1280×800 / 390×844 / 320×700 · 浅色与暗色 · reduced-motion · 不依赖产品代码、fixture 或网络。</div>
+          <div class="demo-note" data-test="state-readout">主题 light · 动效 on · 密度 normal</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="ide-mobile-tabs" aria-label="移动工作区视图">
+    <button type="button" class="ide-mobile-tabs__item" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7 12 3l9 4-9 4-9-4Zm0 3v7l9 4 9-4v-7"></path></svg><span>首页</span></button>
+    <button type="button" class="ide-mobile-tabs__item" data-nav="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path></svg><span>模块</span></button>
+    <button type="button" class="ide-mobile-tabs__item" data-nav="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h13v11H9l-5 4V4Z"></path></svg><span>对话</span></button>
+    <button type="button" class="ide-mobile-tabs__item" data-nav="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 5v10q0 3 3 3h6"></path><circle cx="6" cy="4" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span>执行</span></button>
+  </nav>
+
+  <dialog class="ide-drawer" id="navDrawer" aria-label="工作台导航">
+    <div class="ide-drawer__inner">
+      <div class="ide-drawer__head">
+        <span class="ide-drawer__title">工作台导航</span>
+        <button type="button" class="ide-drawer__close" data-close-drawer aria-label="关闭导航">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"></path></svg>
+        </button>
+      </div>
+      <div class="ide-drawer__body">
+        <div class="ide-rail">
+          <nav class="ide-rail__section" aria-label="工作面">
+            <h2 class="ide-rail__heading">工作面</h2>
+            <div class="ide-nav">
+              <button type="button" class="ide-nav__item" data-nav="home"><span>项目首页</span></button>
+              <button type="button" class="ide-nav__item" data-nav="map" aria-current="page"><span>模块架构</span></button>
+              <button type="button" class="ide-nav__item" data-nav="chat"><span>独立对话</span></button>
+              <button type="button" class="ide-nav__item" data-nav="flow"><span>执行流</span></button>
+              <button type="button" class="ide-nav__item" data-nav="versions"><span>版本管理</span></button>
+            </div>
+          </nav>
+          <div class="ide-rail__footer"><span class="ide-rail__status-dot" aria-hidden="true"></span><div><strong>本地视觉样例</strong><small>离线 · 无网络请求</small></div></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="ide-announce" role="status" aria-live="polite" id="announce"></div>
+  <noscript>此自检页需要 JavaScript 才能演示动态背景与入场动效；静态样式仍可查看。</noscript>
+
+  <script type="module">
+    import { createDynamicBackground } from './background.js';
+    import {
+      prefersReducedMotion,
+      motionEnabled,
+      enterView,
+      revealOnScroll,
+      animateNumber,
+      flashEdge,
+      pulseNode,
+      stagger,
+      captureFocus,
+      restoreFocus,
+    } from './motion.js';
+
+    const errors = [];
+    window.__ideErrors = errors;
+    window.addEventListener('error', (event) => {
+      errors.push(String(event.message || event.error || 'error'));
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      errors.push(String(event.reason || 'unhandledrejection'));
+    });
+
+    const html = document.documentElement;
+    const announceNode = document.getElementById('announce');
+    const stateReadout = document.querySelector('[data-test="state-readout"]');
+    const particleReadout = document.querySelector('[data-test="particle-count"]');
+    const motionReadout = document.querySelector('[data-test="motion-indicator"]');
+    const motionToggle = document.getElementById('motionToggle');
+    const themeToggle = document.getElementById('themeToggle');
+    const motionLabel = motionToggle.querySelector('.ide-toggle__label');
+    const themeLabel = themeToggle.querySelector('.ide-toggle__label');
+    const reduced = prefersReducedMotion();
+    let announceTimer = 0;
+    let motionOn = !reduced;
+
+    function announce(message) {
+      window.clearTimeout(announceTimer);
+      announceNode.textContent = message;
+      announceTimer = window.setTimeout(() => { announceNode.textContent = ''; }, 4200);
+    }
+
+    function syncReadout() {
+      const theme = html.dataset.theme === 'dark' ? 'dark' : 'light';
+      const density = html.dataset.density === 'compact' ? 'compact' : 'normal';
+      stateReadout.textContent = `主题 ${theme} · 动效 ${motionOn ? 'on' : 'off'} · 密度 ${density}`;
+      motionReadout.textContent = motionOn ? '动效开' : '动效关';
+    }
+
+    // ---- 三层动态背景 ----
+    let background = null;
+    try {
+      background = createDynamicBackground(document.querySelector('[data-test="bg-host"]'), {
+        intensity: 0.92,
+        fps: 40,
+        particles: { density: 0.00016, min: 120, max: 300, linkDistance: 136 },
+        reducedMotion: reduced,
+        paused: reduced,
+      });
+    } catch (error) {
+      errors.push('background: ' + String(error));
+    }
+    const debug = background && background._debug;
+    if (particleReadout && debug) particleReadout.textContent = `粒子 ${debug.particleCount}`;
+
+    // ---- 主题与动效开关 ----
+    function applyTheme(theme) {
+      html.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeLabel.textContent = theme === 'dark' ? '浅色' : '暗色';
+      if (background) background.refresh();
+      syncReadout();
+    }
+
+    function applyMotion(on, { silent = false } = {}) {
+      motionOn = Boolean(on) && !prefersReducedMotion();
+      html.dataset.motion = motionOn ? 'on' : 'off';
+      motionToggle.setAttribute('aria-pressed', String(motionOn));
+      motionLabel.textContent = motionOn ? '背景动效' : '动效已关';
+      if (background) {
+        background.setMotion(motionOn ? 'auto' : 'off');
+        if (motionOn) background.resume();
+        else background.pause();
+      }
+      syncReadout();
+      if (!silent) announce(motionOn ? '背景和过渡动效已开启' : '背景和过渡动效已暂停');
+    }
+
+    if (reduced) {
+      motionToggle.disabled = true;
+      motionLabel.textContent = '系统减弱动效';
+      motionOn = false;
+      html.dataset.motion = 'off';
+      motionToggle.setAttribute('aria-pressed', 'false');
+    }
+    syncReadout();
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+      announce(html.dataset.theme === 'dark' ? '已切换到暗色' : '已切换到浅色');
+    });
+
+    motionToggle.addEventListener('click', () => {
+      if (motionToggle.disabled) return;
+      applyMotion(!motionOn);
+    });
+
+    // ---- 导航与抽屉 ----
+    let drawerFocus = null;
+    const drawer = document.getElementById('navDrawer');
+    document.querySelectorAll('[data-open-drawer]').forEach((button) => {
+      button.addEventListener('click', () => {
+        drawerFocus = captureFocus(button);
+        drawer.classList.add('ide-drawer--open');
+        if (typeof drawer.showModal === 'function') drawer.showModal();
+        announce('已打开导航抽屉；关闭后焦点回到原按钮');
+      });
+    });
+    document.querySelectorAll('[data-close-drawer]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (typeof drawer.close === 'function') drawer.close();
+        else drawer.classList.remove('ide-drawer--open');
+        restoreFocus(drawerFocus);
+        drawerFocus = null;
+      });
+    });
+    if (drawer) {
+      drawer.addEventListener('close', () => {
+        restoreFocus(drawerFocus);
+        drawerFocus = null;
+      });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const labelNode = button.querySelector('span:not([class])') || button.querySelector('span');
+        const label = (labelNode ? labelNode.textContent : button.textContent).trim() || '工作面';
+        document.querySelectorAll('[data-nav]').forEach((item) => {
+          item.removeAttribute('aria-current');
+          if (item.dataset.nav === button.dataset.nav) item.setAttribute('aria-current', 'page');
+        });
+        announce('已切换到「' + label + '」；工作视图切换不产生创建、发送或采用记录');
+      });
+    });
+
+    // ---- 图：节点选择 / 边依据 ----
+    const edgePaths = new Map();
+    document.querySelectorAll('[data-edge-path]').forEach((path) => {
+      edgePaths.set(path.dataset.edgePath, path);
+    });
+
+    document.querySelectorAll('[data-node]').forEach((node) => {
+      node.addEventListener('click', () => {
+        const selected = node.getAttribute('aria-pressed') === 'true';
+        document.querySelectorAll('[data-node]').forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        node.setAttribute('aria-pressed', String(!selected));
+        pulseNode(node);
+        if (!selected) {
+          announce('已选中「' + node.querySelector('.ide-node__name').textContent.trim() + '」；右侧检查栏显示职责与依赖');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-edge]').forEach((hit) => {
+      hit.addEventListener('click', () => {
+        const path = edgePaths.get(hit.dataset.edge);
+        document.querySelectorAll('.ide-edge').forEach((item) => item.classList.remove('is-selected'));
+        if (path) {
+          path.classList.add('is-selected');
+          flashEdge(path);
+        }
+        announce('已选中这条边；线的两端、方向、原句和来源可回查，关闭后回到刚点的边');
+      });
+    });
+
+    // ---- 动效演示 ----
+    document.querySelectorAll('[data-demo]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const kind = button.dataset.demo;
+        if (kind === 'flash') {
+          const path = edgePaths.get('capture-report');
+          if (path) { path.classList.add('is-selected'); flashEdge(path); }
+          announce('边线流光：资料整理 → 资料复核（依赖 · 登记来源）');
+        } else if (kind === 'pulse') {
+          const node = document.querySelector('[data-node="module-report"]');
+          if (node) pulseNode(node);
+          announce('节点脉冲：资料复核 · 当前选择的定位角亮起');
+        } else if (kind === 'number') {
+          const counter = document.getElementById('demoCounter');
+          animateNumber(counter, 27);
+          announce('数字滚动：待核从 12 变为 27 条（reduced-motion 下直接显示终值）');
+        } else if (kind === 'enter') {
+          enterView(document.getElementById('mainView'), { focus: true });
+          announce('页面入场 180ms，标题获得焦点；连续切换只保留最后一次选择');
+        } else if (kind === 'announce') {
+          announce('已登记，等待资料整理认领两份资料的来源核对；送达与读入分别有回执');
+        }
+      });
+    });
+
+    // ---- 滚动揭示与错峰 ----
+    const reveal = revealOnScroll(document, '.ide-reveal');
+    const staggerCleanup = stagger(document, '.ide-stagger > *');
+    window.addEventListener('resize', () => { if (background) background.refresh(); }, { passive: true });
+
+    // ---- 测试钩子（仅自检页使用）----
+    window.__ideDemo = {
+      errors,
+      ready: false,
+      background,
+      frames: () => (background ? background.frames : -1),
+      running: () => Boolean(background && background.running),
+      particles: () => (debug ? debug.particleCount : -1),
+      theme: () => html.dataset.theme || 'light',
+      motion: () => html.dataset.motion || 'on',
+      motionEnabled: () => motionEnabled(document.body),
+      setTheme: applyTheme,
+      setMotion: (on) => applyMotion(on, { silent: true }),
+      revealAll: () => reveal.revealAll(),
+      staggerCleanup,
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        window.__ideDemo.ready = true;
+        html.dataset.ready = 'true';
+      });
+    } else {
+      window.__ideDemo.ready = true;
+      html.dataset.ready = 'true';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Preserve frozen contract byte digests across platforms.
+.gitattributes text eol=lf
+.gitignore text eol=lf
+project-package/kernel/contracts/** text eol=lf
+project-package/kernel/contracts/generated/ts/types.ts text eol=crlf
+project-package/kernel/contracts/v1/bundle-manifest.json text eol=crlf
+project-package/kernel/contracts/v1_1/** -text whitespace=cr-at-eol
+project-package/kernel/contracts/v2/** -text whitespace=cr-at-eol
+project-package/kernel/contracts/execution_flow_v1/** -text whitespace=cr-at-eol
+project-package/kernel/pyproject.toml text eol=lf
+project-package/kernel/src/** text eol=lf
+project-package/kernel/bridge/** text eol=lf
+tests/fixtures/contracts/** text eol=lf
+tests/fixtures/legacy/README.md text eol=crlf
+tests/fixtures/legacy/records.jsonl text eol=crlf

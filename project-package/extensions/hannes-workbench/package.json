@@ -1,0 +1,54 @@
+{
+  "name": "@project-kernel/hannes-workbench",
+  "version": "0.52.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Hannes workbench for xiaobai, a human-led open-source skill project for multi-module collaboration, knowledge retention, and handoffs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "server",
+    "client",
+    "host-config.example.json",
+    "cost-compaction.config.example.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.10"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "kernelWorkbench",
+        "id": "ext:project-kernel/workbench",
+        "inject": [
+          "extension"
+        ],
+        "services": [
+          "kernel.workbench.query",
+          "kernel.workbench.catalog",
+          "kernel.workbench.workspace",
+          "kernel.workbench.project.import",
+          "kernel.workbench.project.import.write",
+          "kernel.workbench.project.details",
+          "kernel.workbench.project.handoff.write",
+          "kernel.workbench.library",
+          "kernel.workbench.lifecycle",
+          "kernel.workbench.records",
+          "kernel.workbench.inbox",
+          "kernel.workbench.workflow"
+        ]
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:project-kernel/workbench",
+        "path": "./client/agnes.client.json"
+      }
+    ]
+  }
+}

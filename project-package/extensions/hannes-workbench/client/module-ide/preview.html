@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>模块 IDE 预览 · 示例数据</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./visual.css">
+  <link rel="stylesheet" href="./ide.css">
+  <link rel="stylesheet" href="./frame.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./map.css">
+  <link rel="stylesheet" href="./conversations.css">
+  <link rel="stylesheet" href="./execution.css">
+  <link rel="stylesheet" href="./versions.css">
+  <link rel="stylesheet" href="./desktop.css">
+  <link rel="stylesheet" href="../workbench-design.css">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { background: #0b1624; }
+    #app { height: 100%; }
+    .preview-native {
+      min-height: 100%; box-sizing: border-box; padding: clamp(32px, 11vw, 140px);
+      background: #0b1624; color: #dfebf5; font: 16px/1.5 "Microsoft YaHei UI", sans-serif;
+    }
+    .preview-native h1 { margin: 0; color: inherit; font-size: clamp(24px, 5vw, 42px); }
+    .preview-banner {
+      position: fixed; pointer-events:none; z-index: 40; bottom: 4px; left: 10px;
+      padding: 6px 14px; background: #a4411c; color: #fff8ee; font: 12px/1.4 "Microsoft YaHei UI", sans-serif;
+      letter-spacing: .06em; border-radius: 2px; box-shadow: 0 8px 24px rgb(0 0 0 / 30%); white-space: nowrap;
+    }
+    .preview-controls { display: flex; gap: 6px; align-items: center; }
+    .preview-controls button {
+      border: 1px solid rgb(197 214 203 / 35%); background: transparent; color: #e4efe6;
+      font: inherit; font-size: 12px; padding: 5px 9px; border-radius: 2px; cursor: pointer;
+    }
+    .preview-controls button:hover { border-color: #8ee0bd; }
+    dialog#ide-dialog {
+      width: min(760px, calc(100vw - 28px)); max-height: 82vh; padding: 0; border: 1px solid #b9b5a4;
+      background: #fffdf6; color: #172c34; border-radius: 2px;
+      font: 14px/1.6 "Source Sans 3", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    }
+    dialog#ide-dialog::backdrop { background: rgb(8 18 29 / 56%); }
+    .ide-dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #d5d2c4; }
+    .ide-dialog-head h2 { margin: 0; font-family: Bahnschrift, "Microsoft YaHei UI", sans-serif; font-size: 19px; }
+    .ide-dialog-body { padding: 18px 20px; overflow: auto; max-height: 62vh; }
+    .ide-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid #d5d2c4; }
+    .toast {
+      position: fixed; z-index: 50; left: 50%; bottom: 46px; transform: translateX(-50%);
+      background: #101f31; color: #e6f0e7; padding: 9px 16px; border-left: 3px solid #8ee0bd;
+      font: 13px/1.5 "Microsoft YaHei UI", sans-serif; max-width: min(560px, 86vw); box-shadow: 0 16px 44px rgb(0 0 0 / 30%);
+    }
+    .toast[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .studio-chrome { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+      .studio-chrome .studio-identity strong { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .studio-chrome-controls { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+      .preview-watermark { display: none; }
+      .kw-workspace-switcher { padding-inline: 6px; }
+      .kw-facet { padding: 10px 8px; font-size: 12.5px; }
+      .studio-body { padding: 8px; }
+      .studio-main { padding: 16px 12px 40px; }
+      .ide-page-head { flex-direction: column; gap: 12px; }
+      .ide-page-head__aside { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+      .ide-object-tabs { overflow-x: auto; }
+    }
+  </style>
+  <script src="./fixtures.js"></script>
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="studio-product ide-shell desk-product" data-theme="light" data-motion="on" role="region" aria-label="xiaobai 模块 IDE 预览">
+      <canvas class="ide-dynamic-bg" aria-hidden="true"></canvas>
+      <main class="main studio-main" id="kw-main" tabindex="-1"><div class="page-enter" id="view"></div></main>
+      <div class="preview-banner">示例数据 · 本地预览</div>
+    </div>
+  </div>
+  <section class="preview-native" hidden>
+    <h1>原生对话演练</h1>
+    <p>使用大肥鱼接入示例项目，或重新打开模块 IDE。</p>
+  </section>
+  <dialog id="ide-dialog" aria-labelledby="ide-dialog-title">
+    <header class="ide-dialog-head">
+      <h2 id="ide-dialog-title">项目对话框</h2>
+      <button type="button" class="ide-btn" data-kind="tertiary" data-ide-dialog-close>关闭</button>
+    </header>
+    <div class="ide-dialog-body" id="ide-dialog-body"></div>
+    <footer class="ide-dialog-foot" id="ide-dialog-footer"></footer>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

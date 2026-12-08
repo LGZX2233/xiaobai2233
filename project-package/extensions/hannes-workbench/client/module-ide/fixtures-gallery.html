@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 IDE 夹具说明页 · 项目资料复核（示例数据）</title>
+<style>
+  :root {
+    --paper: #f5f3eb;
+    --sheet: #fffdf6;
+    --ink: #172c34;
+    --muted: #4e6064;
+    --rule: #cbd0c5;
+    --teal: #006c61;
+    --teal-soft: #e2efe9;
+    --teal-bright: #8ee0bd;
+    --copper: #a4411c;
+    --copper-soft: #f6e8df;
+    --navy: #101f31;
+    --navy-2: #1b3149;
+    --warn-soft: #fbeedf;
+    --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    --sans: "Source Sans 3", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  code, .mono { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 64px; }
+  h1, h2, h3, h4 { font-family: Bahnschrift, "Barlow Semi Condensed", "Microsoft YaHei", sans-serif; line-height: 1.25; margin: 0; }
+
+  /* 顶部：醒目的“示例数据”横幅 */
+  .example-banner {
+    background: var(--copper);
+    color: #fff7ef;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 8px 28px;
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    align-items: center;
+  }
+  .example-banner .dot { width: 9px; height: 9px; border-radius: 50%; background: #ffd9bd; display: inline-block; }
+  .example-banner small { font-weight: 400; letter-spacing: 0; opacity: 0.92; }
+
+  .masthead { background: var(--navy); color: #eef5f1; }
+  .masthead .wrap { padding-top: 26px; padding-bottom: 26px; }
+  .masthead h1 { font-size: clamp(24px, 3.4vw, 36px); color: #fff8ee; }
+  .masthead .subtitle { color: #b9cbc6; margin-top: 8px; max-width: 900px; }
+  .identity {
+    display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 16px;
+  }
+  .identity span {
+    border: 1px solid rgba(142, 224, 189, 0.4);
+    border-radius: 999px; padding: 3px 12px; font-size: 12.5px; color: var(--teal-bright);
+  }
+  .identity span.plain { color: #cfe0da; border-color: rgba(207, 224, 218, 0.3); }
+  .caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .cap { font-size: 12px; border-radius: 6px; padding: 3px 9px; background: rgba(255,255,255,0.08); }
+  .cap b { font-weight: 600; }
+  .cap.available b { color: var(--teal-bright); }
+  .cap.unavailable b { color: #ffb68f; }
+  .cap.unknown b { color: #ffd479; }
+
+  .toc {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc .wrap { padding: 9px 28px; display: flex; gap: 8px 16px; flex-wrap: wrap; }
+  .toc a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+  .toc a:hover, .toc a:focus-visible { color: var(--teal); text-decoration: underline; }
+
+  section { margin-top: 42px; scroll-margin-top: 56px; }
+  section > .section-head { border-bottom: 2px solid var(--ink); padding-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  section > .section-head h2 { font-size: clamp(20px, 2.6vw, 27px); }
+  .section-num { font-family: var(--mono); color: var(--copper); font-size: 13px; letter-spacing: 0.08em; }
+  .section-lead { color: var(--muted); margin: 10px 0 18px; max-width: 980px; }
+
+  .grid { display: grid; gap: 14px; }
+  .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal);
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .card.plain { border-left-color: var(--rule); }
+  .card.warn { border-left-color: var(--copper); background: #fff8f1; }
+  .card h3 { font-size: 17px; }
+  .card h4 { font-size: 14.5px; margin-top: 4px; }
+  .card small, .hint { color: var(--muted); }
+  .card p { margin: 8px 0; }
+  .card ul, .card ol { margin: 6px 0; padding-left: 20px; }
+  .card li { margin: 3px 0; }
+
+  .badge {
+    display: inline-block; font-size: 11.5px; line-height: 1.5;
+    border: 1px solid var(--rule); border-radius: 4px;
+    padding: 0 6px; margin: 1px 4px 1px 0; vertical-align: 1px;
+    color: var(--muted); background: #f2f1e9;
+  }
+  .badge.teal { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+  .badge.copper { border-color: var(--copper); color: var(--copper); background: var(--copper-soft); }
+  .badge.navy { border-color: var(--navy-2); color: var(--navy-2); }
+  .status { font-weight: 600; }
+  .status.ok { color: var(--teal); }
+  .status.bad { color: var(--copper); }
+  .status.wait { color: #8a5a00; }
+  .unknown { color: #7a5a00; background: var(--warn-soft); border-bottom: 1px dashed #c99b3f; padding: 0 2px; }
+  .absent { color: var(--muted); font-style: italic; }
+  .muted { color: var(--muted); }
+  .kv { margin: 8px 0 0; }
+  .kv div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 10px; padding: 3px 0; border-top: 1px dotted #dcded4; }
+  .kv dt { color: var(--muted); font-size: 13px; }
+  .kv dd { margin: 0; min-width: 0; }
+
+  /* 模块树 */
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { margin-left: 18px; border-left: 1px dashed var(--rule); padding-left: 12px; }
+  .tree > li { margin: 10px 0; }
+  .tree-row { padding: 6px 0 8px; }
+  .tree-row .name { font-weight: 700; font-size: 16px; }
+  .tree-row .path { font-size: 12.5px; color: var(--muted); }
+  .tree-row .duty { margin-top: 3px; font-size: 14px; }
+  .tree-row .deps { margin-top: 5px; font-size: 13px; }
+  .dep { display: block; color: var(--muted); }
+  .dep b { color: var(--ink); font-weight: 600; }
+
+  /* 工作卡 */
+  .work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .work > .work-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+  .work > .work-head h3 { font-size: 19px; }
+  .work .basis { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; background: #eef2ea; border: 1px solid var(--rule); padding: 7px 10px; font-size: 13.5px; }
+  .deliverables, .participants { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .deliverables th, .deliverables td, .participants th, .participants td { text-align: left; padding: 5px 8px; border-top: 1px solid #e2e2d8; vertical-align: top; }
+  .deliverables th, .participants th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  .table-scroll { overflow-x: auto; }
+
+  /* 对话 */
+  .turn { border-left: 2px solid var(--teal-bright); padding: 8px 0 8px 12px; margin: 10px 0; }
+  .turn .turn-head { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .turn .request { margin: 4px 0 6px; }
+  .quote { border: 1px solid var(--rule); border-left: 3px solid var(--copper); background: #faf7ee; padding: 6px 9px; margin: 5px 0; font-size: 14px; }
+  .quote .kind { margin-right: 8px; }
+  .artifact { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
+  .handoff { border: 1px dashed var(--copper); background: var(--copper-soft); padding: 10px 12px; margin-top: 10px; }
+  .handoff h4 { color: var(--copper); }
+
+  /* 执行状态层级 */
+  .rungs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .rung { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--teal); padding: 12px 14px; }
+  .rung.copper { border-top-color: var(--copper); }
+  .rung h3 { font-size: 15.5px; }
+  .rung .chain { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .rung .chain b { color: var(--ink); }
+  .lane { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .node { border: 1px solid var(--rule); background: #fbfaf3; padding: 8px 9px; min-width: 0; font-size: 13px; }
+  .node .label { font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .node .title { font-weight: 700; margin-top: 2px; }
+  .node .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .node.ok { border-color: var(--teal); background: var(--teal-soft); }
+  .node.bad { border-color: var(--copper); background: var(--copper-soft); }
+  .node.pending { border-style: dashed; }
+
+  /* 版本对照 */
+  .rev-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .rev { border: 1px solid var(--rule); background: var(--sheet); padding: 12px 14px; }
+  .rev.current { border-color: var(--teal); border-width: 2px; }
+  .rev.incoming { border-style: dashed; border-color: var(--copper); }
+  .rev h4 { font-family: var(--mono); font-size: 14px; }
+  .clause-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+  .clause-table th, .clause-table td { text-align: left; padding: 8px 10px; border: 1px solid var(--rule); vertical-align: top; min-width: 0; }
+  .clause-table th { background: #edf0e7; font-size: 12.5px; color: var(--muted); }
+  .clause-table td.label { font-weight: 700; width: 128px; }
+  .clause-table td.rev3 { background: #fbf6e8; }
+
+  details { margin: 6px 0; }
+  summary { cursor: pointer; color: var(--teal); font-size: 13.5px; }
+  details > div { margin-top: 6px; }
+
+  .selfcheck { border: 2px solid var(--teal); background: #eef6f1; padding: 16px 18px; }
+  .selfcheck.failed { border-color: var(--copper); background: #fdf0e8; }
+  .check-pass { color: var(--teal); }
+  .check-fail { color: var(--copper); font-weight: 700; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: var(--navy); color: #e9f2ee; padding: 12px; }
+  .stat b { display: block; font-size: 24px; color: var(--teal-bright); }
+  .stat span { font-size: 12.5px; }
+
+  footer { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 16px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 14px 48px; }
+    .toc .wrap { padding: 8px 14px; }
+    .example-banner { padding: 8px 14px; }
+    .masthead .wrap { padding-top: 20px; padding-bottom: 20px; }
+    .kv div { grid-template-columns: 1fr; gap: 0; }
+    .lane { grid-template-columns: minmax(0, 1fr); }
+    .clause-table, .clause-table tbody, .clause-table tr, .clause-table th, .clause-table td { display: block; width: 100%; }
+    .clause-table thead { display: none; }
+    .clause-table tr { border: 1px solid var(--rule); margin-bottom: 10px; padding: 4px 8px; background: var(--sheet); }
+    .clause-table td { border: 0; border-top: 1px dotted #dcded4; padding: 6px 2px; }
+    .clause-table td.label { width: auto; }
+    .clause-table td[data-rev]::before { content: attr(data-rev) " · "; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="example-banner" role="note">
+  <span><span class="dot"></span> 示例数据 · 非真实项目</span>
+  <small>本页只用于人工核对夹具的完整性与语义；不代表任何真实 Store、批准、送达、采用或外部效果。</small>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1 id="project-name">项目资料复核</h1>
+    <p class="subtitle" id="project-subtitle">模块 IDE 夹具说明页 · 项目 → 模块小组 → 组内工作 → 对话/协作 → 执行与证据 → 精确回程</p>
+    <div class="identity" id="project-identity"></div>
+    <div class="caps" id="project-capabilities" aria-label="宿主能力标记"></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="页内导航">
+  <div class="wrap">
+    <a href="#project">01 项目与需求</a>
+    <a href="#modules">02 模块树</a>
+    <a href="#works">03 工作与等待</a>
+    <a href="#conversations">04 对话与引用</a>
+    <a href="#execution">05 执行状态层级</a>
+    <a href="#versions">06 版本对照</a>
+    <a href="#learning">07 错误与技能</a>
+    <a href="#attention">08 待我处理</a>
+    <a href="#coverage">09 覆盖与未知</a>
+    <a href="#selfcheck">10 自检</a>
+  </div>
+</nav>
+
+<main class="wrap" id="gallery">
+  <noscript><p class="card warn">需要启用 JavaScript 才能读取 fixtures.js 并渲染夹具。</p></noscript>
+</main>
+
+<footer class="wrap">
+  <p><strong>示例数据</strong>：fixtures.js 是按模块 IDE 规范构造的合成示例，字段映射见同目录 fixtures.md。</p>
+  <p>页面不加载外部资源、不发网络请求、不读写存储；所有时间均为固定的 2026-11-18 前后 ISO 字符串。</p>
+</footer>
+
+<script src="./fixtures.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var fixture = null;
+  var loadError = null;
+  try {
+    fixture = (typeof createIdeFixture === 'function') ? createIdeFixture() : null;
+    if (!fixture) loadError = '缺少全局 createIdeFixture（fixtures.js 未加载或未导出）';
+  } catch (error) {
+    loadError = '创建夹具失败：' + (error && error.message ? error.message : String(error));
+  }
+
+  var gallery = document.getElementById('gallery');
+  if (loadError) {
+    gallery.innerHTML = '<section class="card warn" role="alert"><h2>夹具加载失败</h2><p>' + esc(loadError) + '</p></section>';
+    window.__galleryReady = true;
+    window.__galleryError = loadError;
+    return;
+  }
+
+  var moduleById = {};
+  fixture.businessModules.forEach(function (module) { moduleById[module.id] = module; });
+  var workById = {};
+  fixture.works.forEach(function (work) { workById[work.id] = work; });
+  var conversationById = {};
+  fixture.conversations.forEach(function (conversation) { conversationById[conversation.sessionId] = conversation; });
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function hasRef(value) {
+    return Boolean(value) && typeof value === 'object' && typeof value.object_type === 'string' && typeof value.object_id === 'string';
+  }
+  function refText(ref) {
+    if (hasRef(ref)) {
+      return '<code title="digest ' + esc(ref.digest) + '">' + esc(ref.object_type) + ':' + esc(ref.object_id) + '@' + esc(ref.revision_id) + '</code>';
+    }
+    return valueText(ref);
+  }
+  function valueText(value) {
+    if (value == null) return '<span class="absent">未登记</span>';
+    if (typeof value === 'object') {
+      if (value.state === 'unknown') return '<span class="unknown">未知 · ' + esc(value.reason || '未给出原因') + '</span>';
+      if (value.state === 'absent') return '<span class="absent">' + esc(value.note || '此版本无该项') + '</span>';
+      if (hasRef(value) && value.state == null) return refText(value);
+      if (value.state) {
+        var extras = [];
+        if (value.ref) extras.push('引用 ' + refText(value.ref));
+        if (value.attemptId) extras.push('尝试 ' + esc(value.attemptId));
+        if (value.note) extras.push(esc(value.note));
+        if (value.reason) extras.push(esc(value.reason));
+        return status(value.state) + (extras.length ? '<br><small class="muted">' + extras.join(' · ') + '</small>' : '');
+      }
+      return '<code>' + esc(JSON.stringify(value)) + '</code>';
+    }
+    return esc(value);
+  }
+  function badge(text, tone) {
+    return '<span class="badge' + (tone ? ' ' + tone : '') + '">' + esc(text) + '</span>';
+  }
+  function statusTone(text) {
+    if (!text) return '';
+    if (/通过|已登记|已交付|已采用|已采用|进行中|available/.test(text)) return 'ok';
+    if (/失败|受阻|报错|不可比|unavailable/.test(text)) return 'bad';
+    if (/待|等|未回|未知|已暂停|unknown/.test(text)) return 'wait';
+    return '';
+  }
+  function status(text) {
+    return '<span class="status ' + statusTone(text) + '">' + esc(text) + '</span>';
+  }
+  function modulePath(moduleId) {
+    var names = [];
+    var cursor = moduleById[moduleId];
+    var guard = 0;
+    while (cursor && guard < 20) {
+      names.unshift(cursor.name);
+      cursor = cursor.parentId ? moduleById[cursor.parentId] : null;
+      guard += 1;
+    }
+    return names.join(' › ') || '（未找到模块 ' + moduleId + '）';
+  }
+  function uniqueNames(list) {
+    var seen = {};
+    return list.filter(function (item) {
+      if (seen[item.name]) return true;
+      seen[item.name] = true;
+      return false;
+    });
+  }
+  function sameNameModule(module) {
+    return fixture.businessModules.some(function (other) { return other.id !== module.id && other.name === module.name; });
+  }
+  function sameNameWork(work) {
+    return fixture.works.some(function (other) { return other.id !== work.id && other.title === work.title; });
+  }
+  function deps(module) {
+    if (!module.dependencies.length) return '<span class="muted">无登记依赖</span>';
+    return module.dependencies.map(function (dep) {
+      return '<span class="dep">' + esc(module.name) + ' <b>' + esc(dep.direction) + '</b> ' + esc(modulePath(dep.moduleId)) +
+        ' · 依据 ' + refText(dep.basisRef) + ' <small>' + esc(dep.note) + '</small></span>';
+    }).join('');
+  }
+
+  function renderProject() {
+    var project = fixture.project;
+    var goals = project.goal.criteria.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+    var exclusions = project.goal.exclusions.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+    var reqCriteria = project.requirement.criteria.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
+    return '<section id="project">' +
+      '<div class="section-head"><span class="section-num">01</span><h2>项目目标、完成条件与需求版本</h2></div>' +
+      '<p class="section-lead">首层先回答「谁在等谁做什么、用哪一版依据、下一步由谁做」。项目水位固定为 #' + esc(project.asOf) + '，工作固定版与项目现行版分列。</p>' +
+      '<div class="grid cols-2">' +
+        '<article class="card"><h3>项目目标</h3><p>' + esc(project.goal.text) + '</p>' +
+          '<h4>完成条件</h4><ul>' + goals + '</ul><h4>排除项</h4><ul>' + exclusions + '</ul></article>' +
+        '<article class="card"><h3>项目需求 · ' + refText(project.requirement.ref) + '</h3>' +
+          '<p><strong>' + esc(project.requirement.title) + '</strong> · ' + badge(project.requirement.state, 'teal') + '</p>' +
+          '<p>' + esc(project.requirement.goal) + '</p><h4>验收条件</h4><ul>' + reqCriteria + '</ul>' +
+          '<h4>修订通知</h4><p>' + esc(project.requirement.receivedRevision.revisionId) + ' · ' + status(project.requirement.receivedRevision.state) +
+          ' · <span class="muted">' + esc(project.requirement.receivedRevision.reason) + '</span></p></article>' +
+        '<article class="card plain"><h3>项目与宿主身份</h3><dl class="kv">' +
+          '<div><dt>项目</dt><dd>' + esc(project.name) + ' <code>' + esc(project.projectId) + '</code></dd></div>' +
+          '<div><dt>Store</dt><dd><code>' + esc(project.storeId) + '</code></dd></div>' +
+          '<div><dt>读取水位</dt><dd>#' + esc(project.asOf) + '</dd></div>' +
+          '<div><dt>宿主</dt><dd>' + esc(project.host.name) + ' · 目录 <code>' + esc(project.host.directory) + '</code></dd></div>' +
+          '<div><dt>资料</dt><dd>' + project.documents.map(function (doc) {
+            return badge(doc.kind, 'navy') + (doc.fixedRef ? '固定 ' + refText(doc.fixedRef) + ' / ' : '') + '现行 ' + refText(doc.currentRef || doc.ref);
+          }).join('<br>') + '</dd></div></dl></article>' +
+      '</div></section>';
+  }
+
+  function renderModules() {
+    var roots = fixture.businessModules.filter(function (module) { return !module.parentId; });
+    function node(module) {
+      var children = fixture.businessModules.filter(function (child) { return child.parentId === module.id; });
+      var empty = !fixture.works.some(function (work) { return work.moduleId === module.id; }) &&
+        !fixture.conversations.some(function (conversation) { return conversation.moduleId === module.id; });
+      var tags = [];
+      if (sameNameModule(module)) tags.push(badge('同名模块 · 看完整路径', 'copper'));
+      if (empty) tags.push(badge('空模块', 'copper'));
+      if (module.archived) tags.push(badge('已归档', 'navy'));
+      if (!module.ownerLabel) tags.push(badge('负责人未登记', 'copper'));
+      return '<li><div class="tree-row">' +
+        '<div><span class="name">' + esc(module.name) + '</span> ' +
+          badge(modulePath(module.id), 'plain') + badge('模块说明 ' + module.version, 'teal') +
+          badge('固定项目需求 ' + module.requirementRef.revision_id, 'navy') + tags.join('') + '</div>' +
+        '<div class="path mono">' + esc(module.id) + ' · 负责人 ' + (module.ownerLabel ? esc(module.ownerLabel) : '<span class="unknown">未知 · ' + esc(module.ownerNote || '未登记') + '</span>') + '</div>' +
+        '<div class="duty">' + esc(module.responsibility) + ' <small class="muted">目标：' + esc(module.goal) + '</small></div>' +
+        (module.emptyNote ? '<p class="hint">' + esc(module.emptyNote) + '</p>' : '') +
+        (module.archivedNote ? '<p class="hint">' + esc(module.archivedNote) + '</p>' : '') +
+        '<div class="deps">' + deps(module) + '</div>' +
+        (module.documentsRefs.length ? '<details><summary>模块资料固定版（' + module.documentsRefs.length + ' 份）</summary><div>' +
+          module.documentsRefs.map(function (doc) { return '<div>' + badge(doc.kind, 'navy') + esc(doc.label) + ' ' + refText(doc.ref) + '</div>'; }).join('') +
+          '</div></details>' : '') +
+        '</div>' +
+        (children.length ? '<ul>' + children.map(node).join('') + '</ul>' : '') +
+        '</li>';
+    }
+    return '<section id="modules">' +
+      '<div class="section-head"><span class="section-num">02</span><h2>模块树（' + fixture.businessModules.length + ' 个）</h2></div>' +
+      '<p class="section-lead">两层以上结构；「项目资料 › 资料复核」与「历史归档 › 资料复核」同名，各自带完整路径、职责、固定项目需求版本与模块说明版本。来源规则为空模块，数据平台为归档模块。</p>' +
+      '<ul class="tree">' + roots.map(node).join('') + '</ul></section>';
+  }
+
+  function renderWorks() {
+    function workCard(work) {
+      var participants = work.participants.map(function (item) {
+        return '<tr><td>' + esc(modulePath(item.moduleId)) + '</td><td>' + badge(item.role, item.role === '主责' ? 'teal' : 'plain') +
+          (item.historical ? badge('历史', 'navy') : '') + '</td><td>' + esc(item.deliveryItem) + '</td><td>' + status(item.state) +
+          '</td><td>' + valueText(item.evidence) + '</td></tr>';
+      }).join('');
+      var items = work.deliveryItems.map(function (item) {
+        return '<tr><td><code>' + esc(item.id) + '</code></td><td>' + esc(item.title) + '</td><td>' + esc(modulePath(item.ownerModuleId)) +
+          '</td><td>' + esc(item.acceptance) + '</td><td>' + status(item.state) + '<br><small class="muted">' + esc(item.stateReason || '') + '</small></td></tr>';
+      }).join('');
+      var conversations = work.conversations.length ? work.conversations.map(function (conversation) {
+        return '<li>' + badge(conversation.status) + '<strong>' + esc(conversation.sessionId) + '</strong> · ' + esc(conversation.purpose) +
+          ' · 最近回合 ' + (conversation.lastTurn == null ? '<span class="absent">尚无回合</span>' : esc(conversation.lastTurn)) +
+          ' · <span class="mono">' + esc(conversation.lastAt || '—') + '</span></li>';
+      }).join('') : '<li class="muted">没有关联会话</li>';
+      var sources = work.sources.length ? work.sources.map(function (source) {
+        return '<li><code>' + esc(source.sessionId) + '</code> 回合 ' + esc(source.startSeq) + '–' + esc(source.endSeq) +
+          ' · 宿主终态 ' + status(source.hostState) + ' · ' + esc(source.note) + '</li>';
+      }).join('') : '<li class="muted">没有已固定来源</li>';
+      var outcomes = work.outcomes.length ? work.outcomes.map(function (outcome) {
+        return '<li>' + status(outcome.state) + ' ' + esc(outcome.label) + ' · ' + refText(outcome.ref) + ' · <small>' + esc(outcome.note || '') + '</small></li>';
+      }).join('') : '<li class="muted">没有成果登记</li>';
+      var formal = work.formalBinding;
+      return '<article class="card work">' +
+        '<div class="work-head"><h3>' + esc(work.title) + '</h3>' +
+          (sameNameWork(work) ? badge('同名工作 · 按模块与工作 ID 区分', 'copper') : '') + badge(work.status, 'plain') +
+          badge(modulePath(work.moduleId), 'teal') + badge('工作 ID ' + work.id, 'navy') + '</div>' +
+        '<p>' + esc(work.goal) + '</p>' +
+        '<div class="basis"><span>工作固定 <b>' + refText(work.fixedRequirementRef) + '</b></span>' +
+          '<span>项目现行 <b>' + refText(work.currentRequirementRef) + '</b></span>' + badge(work.basisState, work.basisState === '一致' ? 'teal' : 'copper') +
+          '<span class="muted">' + esc(work.basisNote) + '</span></div>' +
+        '<div class="grid cols-2"><div><h4>交付项与等待</h4><dl class="kv">' +
+          '<div><dt>等谁</dt><dd>' + esc(work.waitingOn.label) + ' · ' + esc(modulePath(work.waitingOn.moduleId)) + '<br><small class="muted">' + esc(work.waitingOn.reason) + '</small></dd></div>' +
+          '<div><dt>下一步</dt><dd>' + esc(work.nextStep.owner) + ' · ' + esc(work.nextStep.label) + '</dd></div>' +
+          '<div><dt>正式任务</dt><dd>' + status(formal.state) + (formal.taskId ? ' · <code>' + esc(formal.taskId) + '</code> · ' + esc(formal.phaseLabel) : '') +
+          '<br><small class="muted">' + esc(formal.note || '') + '</small></dd></div>' +
+          '<div><dt>备注</dt><dd>' + esc(work.notes) + '</dd></div></dl></div>' +
+          '<div><h4>固定资料</h4><ul>' + work.fixedDocs.map(function (doc) {
+            return '<li>' + badge(doc.kind, 'navy') + esc(doc.label) + ' ' + refText(doc.ref) + '</li>';
+          }).join('') + '</ul></div></div>' +
+        '<div class="table-scroll"><table class="deliverables"><caption class="hint" style="text-align:left">交付项</caption>' +
+          '<thead><tr><th>ID</th><th>交付物</th><th>承接组</th><th>接受条件</th><th>状态</th></tr></thead><tbody>' + items + '</tbody></table></div>' +
+        '<div class="table-scroll"><table class="participants"><caption class="hint" style="text-align:left">参与方（主责 / 协作 / 历史贡献）</caption>' +
+          '<thead><tr><th>组</th><th>角色</th><th>交付物</th><th>状态</th><th>证据</th></tr></thead><tbody>' + participants + '</tbody></table></div>' +
+        '<div class="grid cols-3"><div><h4>关联会话</h4><ul>' + conversations + '</ul></div>' +
+          '<div><h4>已固定来源</h4><ul>' + sources + '</ul></div>' +
+          '<div><h4>成果登记</h4><ul>' + outcomes + '</ul></div></div>' +
+        '</article>';
+    }
+    return '<section id="works">' +
+      '<div class="section-head"><span class="section-num">03</span><h2>工作与等待（' + fixture.works.length + ' 项）</h2></div>' +
+      '<p class="section-lead">每一项工作第一层给出主责组、等待方、下一步、工作固定版与项目现行版。两个同名「REF-07 复核」分属主责组与归档组；「来源复核示例」包含跨组协作与历史贡献。</p>' +
+      '<div class="grid" style="grid-template-columns:minmax(0,1fr)">' + fixture.works.map(workCard).join('') + '</div></section>';
+  }
+
+  function renderConversations() {
+    function conversationCard(conversation) {
+      var turns = conversation.turns.length ? conversation.turns.map(function (turn) {
+        var quotes = turn.quotes.length ? turn.quotes.map(function (quote) {
+          return '<div class="quote"><span class="kind badge copper">' + esc(quote.kind) + '</span>' + esc(quote.text) +
+            '<br><small>依据 ' + refText(quote.ref) + '</small></div>';
+        }).join('') : '<p class="hint">本回合没有选中的原句。</p>';
+        var artifacts = turn.artifacts.length ? '<p class="artifact">产出/引用：' + turn.artifacts.map(function (artifact) {
+          return badge(artifact.kind, 'navy') + esc(artifact.label) + ' ' + refText(artifact.ref);
+        }).join(' ') + '</p>' : '';
+        return '<div class="turn"><div class="turn-head"><span>回合 ' + esc(turn.turn) + '</span><span class="mono">' + esc(turn.at) + '</span>' +
+          '<span>宿主终态 ' + status(turn.hostState) + '</span>' +
+          (turn.hostStateReason ? '<span class="unknown">未知 · ' + esc(turn.hostStateReason) + '</span>' : '') + '</div>' +
+          '<p class="request">' + esc(turn.requestText) + '</p>' + quotes + artifacts + '</div>';
+      }).join('') : '<p class="card warn" style="border-left-width:3px">这条会话已绑定但尚无回合；不能据此推断讨论内容。</p>';
+      var binding = conversation.bindingEvidence;
+      var handoff = conversation.handoff ? '<div class="handoff"><h4>交接登记 ' + esc(conversation.handoff.id) + '</h4>' +
+        '<p>' + esc(conversation.handoff.fromSession) + ' → ' + esc(conversation.handoff.toSession || ('小组收件箱：' + modulePath(conversation.handoff.toModule))) +
+        ' · 交接状态 ' + status(conversation.handoff.state) + '</p>' +
+        '<ul>' + conversation.handoff.items.map(function (item) {
+          return '<li>' + badge(item.kind, 'copper') + esc(item.text) + ' ' + refText(item.ref) + '</li>';
+        }).join('') + '</ul>' +
+        '<p class="hint">' + esc(conversation.handoff.receiptNote) + '</p></div>' : '';
+      return '<article class="card plain">' +
+        '<h3>' + esc(conversation.title) + ' ' + badge(conversation.sessionId, 'navy') + ' ' + status(conversation.status) + '</h3>' +
+        '<p>' + esc(conversation.purpose) + '</p>' +
+        '<dl class="kv"><div><dt>归属模块</dt><dd>' + esc(modulePath(conversation.moduleId)) + '</dd></div>' +
+        '<div><dt>关联工作</dt><dd>' + (conversation.workId ? esc(workById[conversation.workId].title) + ' <code>' + esc(conversation.workId) + '</code>' : '<span class="muted">长期模块讨论（无工作绑定）</span>') + '</dd></div>' +
+        '<div><dt>宿主状态</dt><dd>' + status(conversation.hostStatus) + (conversation.hostStatusReason ? ' <span class="unknown">未知 · ' + esc(conversation.hostStatusReason) + '</span>' : '') + '</dd></div>' +
+        '<div><dt>绑定证据</dt><dd>' + badge(binding.state, binding.state === '已登记绑定' ? 'teal' : 'copper') + ' ' + esc(binding.note) +
+          (binding.bindingRef ? '<br>绑定引用 ' + refText(binding.bindingRef) : '') + '</dd></div>' +
+        (conversation.contentState ? '<div><dt>内容状态</dt><dd>' + valueText(conversation.contentState) + '</dd></div>' : '') +
+        '</dl>' + turns + handoff + '</article>';
+    }
+    return '<section id="conversations">' +
+      '<div class="section-head"><span class="section-num">04</span><h2>对话与引用（' + fixture.conversations.length + ' 条 · ' + fixture.fixtureStats.turns + ' 个可见回合）</h2></div>' +
+      '<p class="section-lead">覆盖长期模块讨论、按工作的设计讨论、复验讨论、跨组请求、归档组同名讨论与空会话绑定；每个回合保留主张/例外/未决异议原句及其依据版本。</p>' +
+      '<div class="grid" style="grid-template-columns:minmax(0,1fr)">' + fixture.conversations.map(conversationCard).join('') + '</div></section>';
+  }
+
+  function renderExecution() {
+    function executionCard(execution) {
+      var lanes = Object.keys(execution.strategies).map(function (key) {
+        var strategy = execution.strategies[key];
+        var attempt = strategy.attempt;
+        var candidateTone = attempt.candidate.state === '候选已产出' ? 'ok' : 'pending';
+        var checkTone = attempt.check.state === '通过' ? 'ok' : (attempt.check.state === '失败' ? 'bad' : 'pending');
+        var retry = strategy.retry ? '<div class="node pending"><div class="label">重试尝试 ' + esc(strategy.retry.id) + '</div>' +
+          '<div class="title">' + esc(strategy.retry.status) + '</div><div class="meta">候选：' + status(strategy.retry.candidate.state) +
+          ' · 检查：' + status(strategy.retry.check.state) + '</div>' +
+          '<div class="meta">' + esc(strategy.retry.reason) + '</div></div>' : '';
+        return '<div class="card plain"><h4>策略 ' + esc(key) + ' · ' + esc(strategy.title) + ' · 采用 ' + status(strategy.adoption.state) + '</h4>' +
+          '<div class="lane">' +
+            '<div class="node"><div class="label">① 尝试</div><div class="title">' + esc(attempt.id) + '</div><div class="meta">' + status(attempt.status) + ' · ' + esc(attempt.fixedRequirementRef.revision_id) + ' · #' + esc(attempt.fixedAsOf) + '</div></div>' +
+            '<div class="node ' + candidateTone + '"><div class="label">② 候选</div><div class="title">' + status(attempt.candidate.state) + '</div><div class="meta">' + refText(attempt.candidate.ref) + '</div></div>' +
+            '<div class="node ' + checkTone + '"><div class="label">③ 独立检查</div><div class="title">' + status(attempt.check.state) + '</div>' +
+              '<div class="meta">期望 ' + esc(attempt.check.expected) + ' / 实得 ' + valueText(attempt.check.observed) + ' / 检查器 ' + valueText(attempt.check.checker) + '</div></div>' +
+            '<div class="node ' + (strategy.adoption.state === '已采用' ? 'ok' : 'pending') + '"><div class="label">④ 采用</div><div class="title">' + status(strategy.adoption.state) + '</div>' +
+              '<div class="meta">' + esc(strategy.adoption.note) + '</div></div>' +
+            '<div class="node"><div class="label">同号提示</div><div class="title" style="font-size:12.5px">' + esc(strategy.adoption.sameRev) + '</div></div>' +
+          '</div>' +
+          '<p class="hint">检查回执：' + refText(attempt.check.receiptRef) + ' · 分析注记：' + esc(attempt.check.analystNote) + '</p>' +
+          (retry ? '<h4>同一策略的重试</h4><div class="lane" style="grid-template-columns:minmax(0,1fr)">' + retry + '</div>' : '') +
+          '</div>';
+      }).join('');
+      return '<article class="card">' +
+        '<div class="work-head"><h3>' + esc(execution.workTitle) + '</h3>' + badge(execution.executionId, 'navy') + badge(execution.mode, 'teal') +
+          badge('正式任务 ' + execution.formalTask.taskId, 'plain') + badge('阶段 ' + execution.formalTask.phaseLabel, 'plain') + '</div>' +
+        '<dl class="kv"><div><dt>批次</dt><dd><code>' + esc(execution.batch.id) + '</code> · ' + esc(execution.batch.title) + ' · ' + esc(execution.batch.at) + ' · 批次水位 #' + esc(execution.batch.watermark) + '</dd></div>' +
+        '<div><dt>冻结范围</dt><dd>' + esc(execution.formalTask.scope) + ' · 冻结人 ' + esc(execution.formalTask.frozenBy) + '</dd></div>' +
+        '<div><dt>人工决定</dt><dd>' + status(execution.humanDecision.state) + ' · ' + esc(execution.humanDecision.owner) + ' · ' + esc(execution.humanDecision.at) + '<br><small class="muted">' + esc(execution.humanDecision.note) + '</small></dd></div>' +
+        '<div><dt>外部效果</dt><dd>' + valueText(execution.effect) + '</dd></div>' +
+        (execution.comparison ? '<div><dt>策略比较</dt><dd>' + status(execution.comparison.state) + ' · ' + esc(execution.comparison.reason) + '</dd></div>' : '') +
+        '</dl>' + lanes + '</article>';
+    }
+    var rungs = collectRungs();
+    return '<section id="execution">' +
+      '<div class="section-head"><span class="section-num">05</span><h2>执行状态层级（' + fixture.executions.length + ' 个正式执行对象）</h2></div>' +
+      '<p class="section-lead">候选、检查、采用、外部效果是四个独立事实。页面必须能同时表达「候选已产出但独立检查未回」「已通过但未采用」「已采用但外部效果未知」，以及失败样本的预期/实得/检查器版本差异。</p>' +
+      '<div class="rungs" id="state-rungs">' + rungs + '</div>' +
+      '<div class="grid" style="grid-template-columns:minmax(0,1fr);margin-top:18px">' + fixture.executions.map(executionCard).join('') + '</div></section>';
+  }
+
+  function collectRungs() {
+    var rungs = [];
+    var cascade = fixture.executions[0];
+    if (cascade) {
+      var a = cascade.strategies.A;
+      var b = cascade.strategies.B;
+      if (a && a.retry && a.retry.candidate.state === '候选已产出' && a.retry.check.state === '未回') {
+        rungs.push({
+          tone: '',
+          title: '候选已产出，独立检查未回',
+          chain: '尝试 <b>' + esc(a.retry.id) + '</b> → 候选 <b>' + esc(a.retry.candidate.state) + '</b> → 检查 <b>' + esc(a.retry.check.state) + '</b> · 不得据此判定通过或采用',
+          detail: a.retry.check.note
+        });
+      }
+      if (a && a.attempt.check.state === '通过' && a.adoption.state === '待评') {
+        rungs.push({
+          tone: '',
+          title: '已通过独立检查，尚未采用',
+          chain: '尝试 <b>' + esc(a.attempt.id) + '</b> → 检查 <b>' + esc(a.attempt.check.state) + '</b> → 采用 <b>' + esc(a.adoption.state) + '</b>',
+          detail: a.adoption.note
+        });
+      }
+      if (b && b.attempt.check.state === '失败') {
+        rungs.push({
+          tone: 'copper',
+          title: '检查失败：预期 / 实得 / 检查器版本',
+          chain: '预期 <b>' + esc(b.attempt.check.expected) + '</b> → 实得 <b>' + esc(b.attempt.check.observed) + '</b> · 检查器 ' +
+            esc(a.checker || a.attempt.check.checker) + ' / ' + esc(b.attempt.check.checker),
+          detail: b.attempt.check.analystNote
+        });
+      }
+    }
+    var adopted = fixture.executions.filter(function (execution) {
+      return Object.keys(execution.strategies).some(function (key) { return execution.strategies[key].adoption.state === '已采用'; });
+    })[0];
+    if (adopted) {
+      var adoptedLane = Object.keys(adopted.strategies).filter(function (key) { return adopted.strategies[key].adoption.state === '已采用'; })[0];
+      rungs.push({
+        tone: 'copper',
+        title: '已采用，外部效果未知',
+        chain: '采用 <b>已采用</b>（' + esc(adoptedLane) + ' 策略）→ 外部效果 <b>' + esc(adopted.effect.state) + '</b>',
+        detail: adopted.effect.reason
+      });
+    }
+    return rungs.map(function (rung) {
+      return '<article class="rung ' + rung.tone + '"><h3>' + rung.title + '</h3><p class="chain">' + rung.chain + '</p>' +
+        '<p class="hint">' + esc(rung.detail) + '</p></article>';
+    }).join('');
+  }
+
+  function renderVersions() {
+    var versions = fixture.versions;
+    var requirement = versions.projectRequirement;
+    var track = requirement.history.map(function (revision) {
+      var tone = revision.state === '项目现行' ? ' current' : (revision.state === '已收到通知未同步' ? ' incoming' : '');
+      return '<article class="rev' + tone + '"><h4>' + esc(revision.revisionId) + '</h4><p>' + status(revision.state) + '</p>' +
+        '<p><strong>' + esc(revision.title) + '</strong></p><p>' + valueText(revision.summary) + '</p>' +
+        '<p class="hint">发布 ' + esc(revision.publishedAt) + '<br>引用 ' + refText(revision.ref) + '</p></article>';
+    }).join('');
+    var clauses = versions.clauses.map(function (clause) {
+      return '<tr><th scope="row" class="label">' + esc(clause.label) + '<br><small class="mono">' + esc(clause.key) + '</small></th>' +
+        '<td data-rev="rev-1">' + valueText(clause.rev1) + (clause.absence && clause.absence.rev1 ? '<br><span class="absent">' + esc(clause.absence.rev1) + '</span>' : '') + '</td>' +
+        '<td data-rev="rev-2">' + valueText(clause.rev2) + (clause.absence && clause.absence.rev2 ? '<br><span class="absent">' + esc(clause.absence.rev2) + '</span>' : '') + '</td>' +
+        '<td data-rev="rev-3" class="rev3">' + valueText(clause.rev3) + '</td></tr>';
+    }).join('');
+    var moduleVersions = versions.moduleVersions.map(function (item) {
+      return '<li>' + badge(item.versionKind + ' ' + item.version, 'teal') + esc(modulePath(item.moduleId)) + ' · 固定项目需求 ' + refText(item.requirementRef) + '</li>';
+    }).join('');
+    var affectedWorks = versions.affectedWorks.map(function (item) {
+      return '<li><strong>' + esc(workById[item.workId] ? workById[item.workId].title : item.workId) + '</strong> <code>' + esc(item.workId) + '</code> · ' + esc(item.reason) + '<br><small class="muted">' + esc(item.action) + '</small></li>';
+    }).join('');
+    var affectedAttempts = versions.affectedAttempts.map(function (item) {
+      return '<li><code>' + esc(item.attemptId) + '</code> · 固定 ' + esc(item.fixedRevision) + ' · 当时水位 #' + esc(item.asOf) + ' · ' + status(item.state) + ' · ' + esc(item.note) + '</li>';
+    }).join('');
+    var combination = versions.combination;
+    var sameRev = versions.sameRev.items.map(function (item) {
+      return '<li><strong>' + esc(item.label) + '</strong><br>' + esc(item.left.label) + ' ' + refText(item.left.ref) + '<br>' +
+        esc(item.right.label) + ' ' + refText(item.right.ref) + '<br><small class="muted">' + esc(item.note) + '</small></li>';
+    }).join('');
+    return '<section id="versions">' +
+      '<div class="section-head"><span class="section-num">06</span><h2>版本对照与组合采用</h2></div>' +
+      '<p class="section-lead">项目需求 rev-1 → rev-2 → rev-3（rev-3 已收到通知未同步）；工作固定版与项目现行版分开读取；组合候选与已采用锁、同号异物各有身份。</p>' +
+      '<div class="rev-track">' + track + '</div>' +
+      '<div class="table-scroll"><table class="clause-table"><caption class="hint" style="text-align:left;padding:8px 0">条款对照（rev-3 正文未同步，保持未知）</caption>' +
+        '<thead><tr><th>条款</th><th>rev-1</th><th>rev-2</th><th>rev-3（未同步）</th></tr></thead><tbody>' + clauses + '</tbody></table></div>' +
+      '<div class="grid cols-2" style="margin-top:16px">' +
+        '<article class="card plain"><h3>受影响的工作</h3><ul>' + affectedWorks + '</ul></article>' +
+        '<article class="card plain"><h3>受影响的历史尝试</h3><ul>' + affectedAttempts + '</ul></article>' +
+        '<article class="card plain"><h3>模块说明版本（' + versions.moduleVersions.length + '）</h3><ul>' + moduleVersions + '</ul>' +
+          '<p class="hint">模块说明版本与固定项目需求版本是两份资料，各自有对象 ID 与修订号。</p></article>' +
+        '<article class="card plain"><h3>同号异物</h3><p class="hint">' + esc(versions.sameRev.note) + '</p><ul>' + sameRev + '</ul></article>' +
+        '<article class="card plain"><h3>组合候选（未采用）</h3><p>' + status(combination.candidate.state) + ' ' + refText(combination.candidate.ref) + '</p>' +
+          '<p>包含：' + combination.candidate.included.map(function (item) { return esc(modulePath(item.moduleId)) + ' ' + esc(item.version); }).join('、') + '</p>' +
+          '<p>未纳入：' + esc(combination.candidate.uncovered.join('、')) + '</p>' +
+          '<p>未采用原因：' + esc(combination.candidate.reason) + '</p><p>' + valueText(combination.candidate.evidence) + '</p></article>' +
+        '<article class="card plain"><h3>已采用组合锁</h3><p>' + status(combination.adopted.state) + ' ' + refText(combination.adopted.ref) + '</p>' +
+          '<p>采用人 ' + esc(combination.adopted.adoptedBy) + ' · ' + esc(combination.adopted.adoptedAt) + '</p>' +
+          '<p>包含：' + combination.adopted.included.map(function (item) { return esc(modulePath(item.moduleId)) + ' ' + esc(item.version); }).join('、') + '</p>' +
+          '<p>外部效果：' + valueText(combination.adopted.effect) + '</p></article>' +
+      '</div></section>';
+  }
+
+  function renderLearning() {
+    var errors = fixture.learning.errors.map(function (error) {
+      return '<article class="card warn"><h3>' + esc(error.title) + '</h3>' + badge(error.id, 'navy') +
+        '<dl class="kv"><div><dt>发生回合</dt><dd><code>' + esc(error.occurrence.sessionId) + '</code> · 回合 ' + esc(error.occurrence.turn) +
+          ' · ' + esc(error.occurrence.at) + '<br>来源范围：' + esc(error.occurrence.sourceRange) + '</dd></div>' +
+        '<div><dt>影响范围</dt><dd>' + esc(error.scope) + '</dd></div>' +
+        '<div><dt>发现</dt><dd>' + status(error.detection.state) + ' · ' + esc(error.detection.kind) + ' ' + refText(error.detection.ref) + '<br><small class="muted">' + esc(error.detection.note) + '</small></dd></div>' +
+        '<div><dt>修复</dt><dd>' + status(error.fix.state) + ' · ' + esc(error.fix.label) + ' ' + refText(error.fix.ref) + '</dd></div>' +
+        '<div><dt>独立复验</dt><dd>' + valueText(error.independentCheck) + '</dd></div>' +
+        '<div><dt>再次出现</dt><dd>' + valueText(error.recurrence) + '</dd></div></dl></article>';
+    }).join('');
+    var skills = fixture.learning.skills.map(function (skill) {
+      return '<article class="card plain"><h3>' + esc(skill.name) + '</h3>' + badge('v' + skill.version, 'teal') + badge(skill.id, 'navy') +
+        '<dl class="kv"><div><dt>发布</dt><dd>' + esc(skill.publishedAt) + ' · 修订 ' + esc(skill.revisions.join(' → ')) + '</dd></div>' +
+        '<div><dt>触发条件</dt><dd><ul>' + skill.triggers.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('') + '</ul></dd></div>' +
+        '<div><dt>实际使用</dt><dd>' + skill.usedIn.map(function (item) {
+          return '<code>' + esc(item.sessionId) + '</code> 回合 ' + esc(item.turn) + (item.attemptId ? ' · 尝试 ' + esc(item.attemptId) : '') + ' · ' + esc(item.at);
+        }).join('<br>') + '</dd></div>' +
+        '<div><dt>效果</dt><dd>' + valueText(skill.effect) + '</dd></div></dl></article>';
+    }).join('');
+    return '<section id="learning">' +
+      '<div class="section-head"><span class="section-num">07</span><h2>错误与技能</h2></div>' +
+      '<p class="section-lead">同名错误发生两次，用会话、回合与来源范围区分；技能的版本、触发条件与实际使用可查，效果一律保持未知。</p>' +
+      '<div class="grid cols-2">' + errors + skills + '</div></section>';
+  }
+
+  function renderAttention() {
+    var cards = fixture.attention.map(function (item) {
+      return '<article class="card"><h3>' + esc(item.title) + '</h3>' + badge(item.state, item.state === '待处理' ? 'copper' : 'plain') +
+        '<dl class="kv"><div><dt>谁在等</dt><dd>' + esc(item.waiting.who) + '</dd></div>' +
+        '<div><dt>等什么</dt><dd>' + esc(item.waiting.what) + '</dd></div>' +
+        '<div><dt>影响版本</dt><dd>' + esc(item.affects.version) + ' · #' + esc(item.affects.asOf) + '</dd></div>' +
+        '<div><dt>动作</dt><dd>' + badge(item.action.label, 'teal') + ' · <code>' + esc(item.action.type) + '</code> → <code>' + esc(item.action.target) + '</code></dd></div>' +
+        '<div><dt>原因</dt><dd>' + esc(item.reason) + '</dd></div>' +
+        (item.affects.workId ? '<div><dt>工作</dt><dd>' + esc(workById[item.affects.workId] ? workById[item.affects.workId].title : item.affects.workId) + ' <code>' + esc(item.affects.workId) + '</code></dd></div>' : '') +
+        '</dl></article>';
+    }).join('');
+    return '<section id="attention">' +
+      '<div class="section-head"><span class="section-num">08</span><h2>待我处理（' + fixture.attention.length + ' 项）</h2></div>' +
+      '<p class="section-lead">首页第一层回答「谁在等谁做什么、用哪一版依据、下一步由谁做」，每项都可落到具体对象与版本。</p>' +
+      '<div class="grid cols-2">' + cards + '</div></section>';
+  }
+
+  function renderCoverage() {
+    var notIncluded = fixture.coverage.notIncluded.map(function (item) {
+      return '<li>' + valueText(item) + '</li>';
+    }).join('');
+    var stats = Object.keys(fixture.fixtureStats).map(function (key) {
+      return '<div class="stat"><b>' + esc(fixture.fixtureStats[key]) + '</b><span>' + esc(key) + '</span></div>';
+    }).join('');
+    return '<section id="coverage">' +
+      '<div class="section-head"><span class="section-num">09</span><h2>覆盖与未知</h2></div>' +
+      '<p class="section-lead">未提供的内容一律标「未知」并给出原因；不伪造批准、送达、采用或外部效果。</p>' +
+      '<div class="grid cols-2"><article class="card plain"><h3>读取范围</h3>' +
+        '<p>状态 ' + status(fixture.coverage.state) + ' · 水位 #' + esc(fixture.coverage.asOf) + ' · ' + esc(fixture.coverage.readAt) + '</p>' +
+        '<ul>' + fixture.coverage.readScope.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('') + '</ul></article>' +
+        '<article class="card warn"><h3>未纳入 / 保持未知</h3><ul>' + notIncluded + '</ul></article></div>' +
+      '<div class="stats">' + stats + '</div></section>';
+  }
+
+  function runSelfCheck() {
+    var checks = [];
+    function check(label, fn) {
+      try {
+        var detail = fn();
+        checks.push({ label: label, ok: true, detail: detail || '' });
+      } catch (error) {
+        checks.push({ label: label, ok: false, detail: error && error.message ? error.message : String(error) });
+      }
+    }
+    check('模块父级无环、父级都存在', function () {
+      var seen = {};
+      fixture.businessModules.forEach(function (module) {
+        var cursor = module;
+        var guard = 0;
+        while (cursor && cursor.parentId) {
+          if (seen[module.id + '>' + cursor.parentId] && guard > 50) break;
+          if (!moduleById[cursor.parentId]) throw new Error(module.id + ' 的父级不存在：' + cursor.parentId);
+          cursor = moduleById[cursor.parentId];
+          guard += 1;
+          if (guard > 100) throw new Error('父级链过深：' + module.id);
+        }
+      });
+      return fixture.businessModules.length + ' 个模块';
+    });
+    check('工作的 moduleId 都存在', function () {
+      fixture.works.forEach(function (work) {
+        if (!moduleById[work.moduleId]) throw new Error(work.id + ' → ' + work.moduleId);
+      });
+      return fixture.works.length + ' 项工作';
+    });
+    check('对话的 moduleId / workId 都存在', function () {
+      fixture.conversations.forEach(function (conversation) {
+        if (!moduleById[conversation.moduleId]) throw new Error(conversation.sessionId + ' 模块不存在');
+        if (conversation.workId && !workById[conversation.workId]) throw new Error(conversation.sessionId + ' 工作不存在');
+      });
+      return fixture.conversations.length + ' 条对话';
+    });
+    check('同名模块与同名工作存在', function () {
+      var moduleNames = uniqueNames(fixture.businessModules);
+      var workNames = uniqueNames(fixture.works);
+      if (!moduleNames.length) throw new Error('没有同名模块');
+      if (!workNames.length) throw new Error('没有同名工作');
+      return '同名模块「' + moduleNames[0].name + '」、同名工作「' + workNames[0].title + '」';
+    });
+    check('空模块与归档模块存在', function () {
+      var empty = fixture.businessModules.filter(function (module) {
+        return !fixture.works.some(function (work) { return work.moduleId === module.id; }) &&
+          !fixture.conversations.some(function (conversation) { return conversation.moduleId === module.id; });
+      });
+      if (!empty.length) throw new Error('没有空模块');
+      if (!fixture.businessModules.some(function (module) { return module.archived; })) throw new Error('没有归档模块');
+      return '空模块 ' + empty.length + ' 个';
+    });
+    check('执行状态层级四类齐全', function () {
+      var rungCount = collectRungs().split('<article class="rung').length - 1;
+      if (rungCount < 4) throw new Error('状态层仅 ' + rungCount + ' 类');
+      return rungCount + ' 类状态层级';
+    });
+    check('所有未知都带原因', function () {
+      var missing = [];
+      (function walk(node, path) {
+        if (!node || typeof node !== 'object') return;
+        if (node.state === 'unknown' && (!node.reason || typeof node.reason !== 'string')) missing.push(path);
+        Object.keys(node).forEach(function (key) { walk(node[key], path + '.' + key); });
+      })(fixture, 'fixture');
+      if (missing.length) throw new Error('缺 reason：' + missing.slice(0, 3).join(', '));
+      return '未知均带 reason';
+    });
+    check('确定性（两次创建一致）', function () {
+      var again = createIdeFixture();
+      if (JSON.stringify(again) !== JSON.stringify(fixture)) throw new Error('两次创建结果不同');
+      return '两次创建 JSON 相同';
+    });
+    return checks;
+  }
+
+  function renderSelfCheck() {
+    var checks = runSelfCheck();
+    var failed = checks.filter(function (item) { return !item.ok; });
+    window.__gallerySelfCheck = { passed: checks.length - failed.length, failed: failed.length, checks: checks };
+    return '<section id="selfcheck">' +
+      '<div class="section-head"><span class="section-num">10</span><h2>夹具自检</h2></div>' +
+      '<p class="section-lead">页面内自检只覆盖引用完整性、状态层级与未知原因；完整断言见 .validation-tmp/module-ide-v3/fixtures/validate.mjs。</p>' +
+      '<div class="selfcheck' + (failed.length ? ' failed' : '') + '"><p><strong>自检：' + (checks.length - failed.length) + ' 项通过' +
+        (failed.length ? ' · ' + failed.length + ' 项失败' : '') + '</strong></p><ul>' +
+        checks.map(function (item) {
+          return '<li class="' + (item.ok ? 'check-pass' : 'check-fail') + '">' + (item.ok ? '✓' : '✗') + ' ' + esc(item.label) +
+            (item.detail ? ' <small class="muted">— ' + esc(item.detail) + '</small>' : '') + '</li>';
+        }).join('') + '</ul></div></section>';
+  }
+
+  function renderIdentity() {
+    var project = fixture.project;
+    document.getElementById('project-name').textContent = project.name;
+    document.title = project.name + ' · 模块 IDE 夹具说明页（示例数据）';
+    document.getElementById('project-subtitle').textContent = '模块 IDE 夹具说明页 · 项目 → 模块小组 → 组内工作 → 对话/协作 → 执行与证据 → 精确回程';
+    document.getElementById('project-identity').innerHTML =
+      '<span>示例数据 · fixture ' + esc(fixture.meta.fixtureVersion) + '</span>' +
+      '<span class="plain">projectId <code>' + esc(project.projectId) + '</code></span>' +
+      '<span class="plain">storeId <code>' + esc(project.storeId) + '</code></span>' +
+      '<span>读取水位 #' + esc(project.asOf) + '</span>' +
+      '<span class="plain">宿主 ' + esc(project.host.name) + '</span>' +
+      '<span class="plain">生成 ' + esc(fixture.meta.generatedAt) + '</span>';
+    document.getElementById('project-capabilities').innerHTML = Object.keys(project.capabilities).map(function (key) {
+      var value = project.capabilities[key];
+      return '<span class="cap ' + esc(value) + '" title="' + esc((project.capabilityNotes.filter(function (note) { return note.key === key; })[0] || {}).reason || '') + '">' +
+        esc(key) + ' <b>' + esc(value) + '</b></span>';
+    }).join('');
+  }
+
+  try {
+    renderIdentity();
+    gallery.innerHTML = renderProject() + renderModules() + renderWorks() + renderConversations() +
+      renderExecution() + renderVersions() + renderLearning() + renderAttention() + renderCoverage() + renderSelfCheck();
+    window.__galleryScale = {
+      modules: fixture.businessModules.length,
+      works: fixture.works.length,
+      conversations: fixture.conversations.length,
+      turns: fixture.fixtureStats.turns,
+      executions: fixture.executions.length,
+      attention: fixture.attention.length
+    };
+    window.__galleryReady = true;
+  } catch (error) {
+    gallery.innerHTML = '<section class="card warn" role="alert"><h2>渲染失败</h2><p>' + esc(error && error.stack ? error.stack : String(error)) + '</p></section>';
+    window.__galleryError = error && error.message ? error.message : String(error);
+    window.__galleryReady = true;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+- insert:
+    - id: xiaobai-native-tools
+      name: ./native-tools.mjs
+      config:
+        enabled: true
+        autoConfigure: true
+    - id: xiaobai-workbench
+      name: ./workbench/index.mjs
+      config:
+        enabled: true
+        autoConfigure: true

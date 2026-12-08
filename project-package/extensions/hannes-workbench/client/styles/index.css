@@ -1,0 +1,8 @@
+/* Single ordered style entry. */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './views/workspace.css';
+@import './views/task.css';
+@import './views/cognitive.css';
+@import './views/board.css';

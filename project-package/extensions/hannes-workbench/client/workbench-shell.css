@@ -1,0 +1,826 @@
+/* Project Workbench inside the DSH pane. */
+.studio-shell:has(> .kw-shell-v2) {
+  container: workbench-layout / size;
+}
+
+.studio-shell .kw-shell-v2 {
+  --studio-base-gutter: 40px;
+  --studio-navigation-width: 184px;
+  --studio-aux-width: 360px;
+  --studio-aux-gap: 24px;
+  --kw-muted: var(--studio-secondary);
+  --kw-soft: var(--studio-hover);
+  --kw-edge: var(--studio-control);
+  --studio-nav-border: #3d506d;
+  --studio-paper-ink: var(--kw-fg);
+  --studio-paper-secondary: var(--studio-secondary);
+  --studio-paper-action: var(--studio-accent);
+  --studio-paper-on-action: var(--studio-onaccent);
+  --studio-paper-focus: var(--studio-focus);
+  --studio-paper-hover: var(--studio-hover);
+  --studio-hero-ink: #f7f2e7;
+  --studio-hero-muted: #d0d8e5;
+  --studio-hero-action: #f3dab7;
+  --studio-hero-on-action: #2b211a;
+  --studio-hero-focus: #ffe0b2;
+  --studio-hero-near: #13253a;
+  --studio-hero-far: #28384b;
+  --studio-hero-edge: #9f8060;
+  --studio-contour: #dcb99232;
+  --studio-contour-wash: #92725923;
+  color-scheme: light;
+  grid-template-rows: minmax(56px, auto) minmax(0, 1fr);
+  background: var(--studio-page);
+}
+
+:host([data-theme="dark"]) .studio-shell .kw-shell-v2 {
+  --studio-hero-near: #101927;
+  --studio-hero-far: #253348;
+  --studio-hero-edge: #ba9872;
+  --studio-contour: #d9b68f34;
+  --studio-contour-wash: #9c75462d;
+  color-scheme: dark;
+}
+
+.studio-shell .kw-shell-v2 > .studio-chrome {
+  gap: 12px;
+  padding: 4px var(--studio-base-gutter);
+  border-block-end: 1px solid var(--studio-border);
+  background: var(--studio-raised);
+  backdrop-filter: none;
+}
+
+.kw-shell-v2 .studio-identity > strong {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kw-shell-v2 .studio-identity .mark {
+  color: var(--atlas-nav-selected);
+  background: var(--studio-nav);
+}
+
+.kw-shell-v2 .studio-project-identity-info {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: 5;
+  inline-size: min(360px, 73cqi);
+  padding: 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: 5px;
+  background: var(--studio-surface);
+  box-shadow: 0 8px 20px #101e1726;
+}
+
+.kw-shell-v2 .studio-identity .studio-project-identity-info code {
+  position: static;
+  inline-size: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.studio-shell .kw-shell-v2 .studio-chrome :is(button, summary) {
+  min-block-size: 40px;
+}
+
+.studio-shell .kw-shell-v2 .studio-chrome button {
+  min-inline-size: 40px;
+}
+
+.studio-shell .kw-shell-v2 :is(.studio-chrome button, .studio-nav-button, .studio-tabs button, .btn) {
+  border-radius: 5px;
+}
+
+.studio-shell .kw-shell-v2 .studio-chrome :is(.studio-search, .studio-refresh, .optional) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio-shell .kw-shell-v2 .studio-chrome :is(.studio-search, .host-fullscreen) {
+  border-color: var(--studio-control);
+  background: var(--studio-surface);
+  color: var(--kw-fg);
+}
+
+.kw-shell-v2 .studio-chrome .shell-controls {
+  flex-wrap: nowrap;
+}
+
+.studio-shell .kw-shell-v2 .studio-body {
+  --studio-grid: [navigation] var(--studio-navigation-width) [main] minmax(0, 1fr) [auxiliary];
+  grid-template-columns: var(--studio-grid);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.studio-shell .kw-shell-v2 .studio-navigation {
+  padding: 24px 12px 16px;
+  line-height: 20px;
+  border-inline-end-color: var(--studio-nav-border);
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.kw-shell-v2 .studio-navigation-main {
+  gap: 4px;
+}
+
+.kw-shell-v2 .studio-navigation .studio-nav-button {
+  min-block-size: 40px;
+  font-size: 14px;
+}
+
+.kw-shell-v2 .studio-navigation .studio-nav-button.active {
+  color: var(--atlas-nav-selected);
+  background: var(--atlas-nav-band);
+  box-shadow: inset 3px 0 var(--atlas-nav-line);
+}
+
+.kw-shell-v2 .studio-navigation-more {
+  margin-block-start: 16px;
+  padding-block-start: 8px;
+  border-color: var(--studio-nav-border);
+}
+
+.kw-shell-v2 .studio-navigation-more + .studio-navigation-more {
+  margin-block-start: 8px;
+}
+
+.kw-shell-v2 .studio-navigation-more > summary {
+  min-block-size: 40px;
+  padding: 10px 8px;
+  border-radius: 8px;
+}
+
+.kw-shell-v2 .studio-navigation-more > summary:hover {
+  color: var(--atlas-nav-selected);
+  background: var(--atlas-nav-band);
+}
+
+.kw-shell-v2 .studio-navigation-more .studio-nav-button {
+  padding-inline-start: 24px;
+  font-size: 13px;
+}
+
+.studio-shell .kw-shell-v2 .studio-main {
+  grid-column: main;
+  padding: 24px var(--studio-base-gutter) 40px;
+  background: var(--studio-surface);
+  scroll-padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.kw-shell-v2 .studio-location {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-block-end: 16px;
+  color: var(--studio-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.kw-shell-v2 .studio-location :is(.breadcrumbs, .studio-route-back) {
+  min-inline-size: 0;
+  margin: 0;
+  white-space: normal;
+}
+
+.kw-shell-v2 .studio-location .breadcrumbs button {
+  max-inline-size: none;
+  overflow: visible;
+}
+
+.studio-shell .kw-shell-v2 :is(.studio-main, .studio-aux) {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.studio-shell .kw-shell-v2 .studio-main h1 {
+  font: 600 32px/42px var(--atlas-serif);
+}
+
+.studio-shell .kw-shell-v2 :is(.studio-main, .studio-aux) h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.studio-shell .kw-shell-v2 :is(.studio-main, .studio-aux) h3 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.kw-shell-v2 :is(.studio-caption, .studio-fact-meta, .studio-state, .studio-exact dt) {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.kw-shell-v2 .studio-main :is(.studio-doc-body, .studio-long-text, .studio-page-head p) {
+  max-inline-size: min(76ch, 840px);
+}
+
+.studio-shell .kw-shell-v2 :is(.studio-main, .studio-aux) code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.studio-shell .kw-shell-v2 :is(button, summary, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 2px;
+}
+
+.studio-shell .kw-shell-v2 .studio-navigation :is(button, summary):focus-visible {
+  outline-color: var(--atlas-nav-line);
+}
+
+.studio-shell .kw-shell-v2 .btn:disabled {
+  opacity: 1;
+  color: var(--studio-secondary);
+  background: var(--studio-hover);
+  border-color: var(--studio-control);
+}
+
+.kw-shell-v2 .studio-masthead {
+  --kw-fg: var(--studio-hero-ink);
+  --kw-muted: var(--studio-hero-muted);
+  --kw-accent: var(--studio-hero-action);
+  --studio-secondary: var(--studio-hero-muted);
+  --studio-accent: var(--studio-hero-action);
+  --studio-onaccent: var(--studio-hero-on-action);
+  --studio-focus: var(--studio-hero-focus);
+  --studio-hover: #36475b;
+  position: relative;
+  isolation: isolate;
+  gap: 16px 32px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: calc(-1 * var(--studio-base-gutter));
+  padding: 32px var(--studio-base-gutter);
+  margin-block-end: 24px;
+  border-block: 1px solid var(--studio-hero-edge);
+  background: linear-gradient(118deg, var(--studio-hero-near), var(--studio-hero-far));
+  color: var(--studio-hero-ink);
+}
+
+.kw-shell-v2 .studio-masthead::before,
+.kw-shell-v2 .studio-masthead::after {
+  content: "";
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 0;
+  inline-size: min(58%, 670px);
+  pointer-events: none;
+}
+
+.kw-shell-v2 .studio-masthead::before {
+  z-index: -1;
+  opacity: .72;
+  background: repeating-radial-gradient(
+    ellipse at 86% -34%,
+    transparent 0 13px,
+    var(--studio-contour) 13px 14px,
+    transparent 14px 19px
+  );
+  mask-image: linear-gradient(138deg, transparent 4%, #000 45%, #000 64%, transparent 96%);
+}
+
+.kw-shell-v2 .studio-masthead::after {
+  z-index: -2;
+  background: radial-gradient(ellipse at 92% 6%, var(--studio-contour-wash), transparent 68%);
+}
+
+.studio-shell .kw-shell-v2 .studio-main .studio-project-goal {
+  display: block;
+  overflow: visible;
+  font: 600 40px/52px var(--atlas-serif);
+  color: var(--studio-hero-ink);
+}
+
+.kw-shell-v2 .studio-masthead :is(.atlas-basis-preview, .studio-start-form) {
+  --kw-fg: var(--studio-paper-ink);
+  --kw-muted: var(--studio-paper-secondary);
+  --kw-accent: var(--studio-paper-action);
+  --studio-secondary: var(--studio-paper-secondary);
+  --studio-accent: var(--studio-paper-action);
+  --studio-onaccent: var(--studio-paper-on-action);
+  --studio-focus: var(--studio-paper-focus);
+  --studio-hover: var(--studio-paper-hover);
+  color: var(--studio-paper-ink);
+}
+
+.kw-shell-v2 .studio-masthead .atlas-basis-preview {
+  align-self: start;
+  max-inline-size: none;
+  padding: 14px 16px 12px;
+  background: var(--studio-surface);
+  border: 0;
+}
+
+.kw-shell-v2 .atlas-basis-preview-head strong {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.kw-shell-v2 .atlas-basis-preview dl {
+  gap: 10px;
+  margin-block-start: 10px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.kw-shell-v2 .atlas-basis-preview dt {
+  color: var(--studio-paper-ink);
+}
+
+.kw-shell-v2 .atlas-basis-preview dd {
+  margin-block-start: 3px;
+}
+
+.kw-shell-v2 .atlas-basis-preview dl > div + div {
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--studio-border);
+}
+
+.kw-shell-v2 .studio-masthead .studio-start-form {
+  border-radius: 5px;
+}
+
+.kw-shell-v2 .studio-masthead .atlas-home-current-work {
+  border-inline-start-width: 1px;
+}
+
+.kw-shell-v2 .atlas-home-group-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  max-inline-size: 100%;
+  color: var(--studio-hero-muted);
+  font-size: 13px;
+}
+
+.kw-shell-v2 .atlas-home-group-links button {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  padding-inline: 0;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.studio-shell .kw-shell-v2 .atlas-home-actions .btn.primary {
+  transform: none;
+}
+
+.kw-shell-v2 .atlas-home-actions .btn.primary:not(:disabled):is(:focus-visible, :active) {
+  background: color-mix(in srgb, var(--studio-accent) 84%, var(--kw-fg));
+}
+
+.kw-shell-v2 .studio-home :is(.atlas-basis-preview .text-button, .atlas-home-module-list h3 button):focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.kw-shell-v2 .atlas-project-name {
+  line-height: 20px;
+}
+
+.kw-shell-v2 .atlas-home-workspace .studio-attention .studio-section {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--studio-surface);
+}
+
+.kw-shell-v2 .studio-impact-row {
+  align-items: start;
+  padding: 12px 16px;
+  border-inline-start: 3px solid transparent;
+  scroll-margin-block: 8px;
+}
+
+.kw-shell-v2 .studio-impact-row > div {
+  min-inline-size: 0;
+  flex: 1 1 28rem;
+}
+
+.kw-shell-v2 .studio-impact-row[data-current-impact] {
+  background: var(--studio-raised);
+  border-inline-start-color: var(--studio-accent);
+}
+
+.kw-shell-v2 .studio-impact-row:focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: -2px;
+}
+
+.kw-shell-v2 .studio-masthead .atlas-quick-intake textarea {
+  --studio-focus: var(--studio-paper-focus);
+  background: var(--studio-raised);
+  color: var(--studio-paper-ink);
+}
+
+.kw-shell-v2 .studio-masthead .atlas-quick-intake .btn:not(.primary) {
+  --kw-fg: var(--studio-paper-ink);
+  --studio-secondary: var(--studio-paper-secondary);
+  --studio-hover: var(--studio-paper-hover);
+  --studio-focus: var(--studio-paper-focus);
+}
+
+.kw-shell-v2 .studio-masthead :is(.atlas-quick-intake, .studio-start-form) textarea::placeholder {
+  color: var(--studio-paper-secondary);
+  opacity: 1;
+}
+
+.kw-shell-v2 :is(.studio-start-footer, .studio-sticky-actions) {
+  flex-wrap: wrap;
+}
+
+.studio-shell .kw-shell-v2 .studio-body.studio-with-aux:has(> .studio-aux-region:not([aria-modal="true"], [inert])) {
+  grid-template-columns: var(--studio-grid) calc(var(--studio-aux-width) + var(--studio-base-gutter));
+}
+
+.studio-shell .kw-shell-v2 .studio-body.studio-with-aux:has(> .studio-aux-region:not([aria-modal="true"], [inert])) > .studio-main {
+  padding-inline-end: var(--studio-aux-gap);
+}
+
+.kw-shell-v2 .studio-aux-region {
+  position: static;
+  grid-area: 1 / auxiliary;
+  inline-size: var(--studio-aux-width);
+  margin-block: 24px;
+  padding: 0;
+}
+
+.kw-shell-v2 .studio-aux-region[inert] {
+  display: none;
+}
+
+.kw-shell-v2 .studio-aux-region[aria-modal="true"] {
+  position: absolute;
+  grid-area: auto;
+  inset: 0 0 0 auto;
+  z-index: 5;
+  inline-size: min(420px, 100% - 32px);
+  padding: 0;
+  margin: 12px;
+}
+
+.studio-shell .kw-shell-v2 .studio-aux {
+  min-block-size: 0;
+  border-color: var(--studio-control);
+  background: var(--studio-raised);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.studio-shell .kw-shell-v2 .studio-aux-region[aria-modal="true"] .studio-aux {
+  box-shadow: var(--studio-shadow);
+}
+
+.kw-shell-v2 .studio-aux-content {
+  background: var(--studio-raised);
+  scroll-padding-block: 8px;
+}
+
+.kw-shell-v2 .studio-aux > header h2 {
+  min-inline-size: 0;
+}
+
+.kw-shell-v2 .studio-navigation-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--studio-scrim);
+  backdrop-filter: none;
+}
+
+.studio-shell .kw-shell-v2 .dialog-backdrop {
+  background: var(--studio-scrim);
+  backdrop-filter: none;
+}
+
+.studio-shell .kw-shell-v2 .dialog {
+  border: 1px solid var(--studio-control);
+  border-radius: 12px;
+  box-shadow: var(--studio-shadow);
+}
+
+.studio-shell .kw-shell-v2 .dialog-body {
+  scroll-padding-block: 8px;
+}
+
+.studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop {
+  --kw-paper: #fcfaf5;
+  --kw-fg: #172538;
+  --kw-muted: #455264;
+  --kw-fg-subtle: var(--kw-muted);
+  --kw-line: #667689;
+  --kw-soft: #e4e8ee;
+  --kw-accent: #245bdf;
+  --kw-accent-soft: #dee7fa;
+  --studio-scrim: #10192955;
+  --studio-focus: #254fbd;
+  position: absolute;
+  align-items: center;
+  padding: 12px;
+  background: var(--studio-scrim);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:host([data-theme="dark"]) .studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop {
+  --kw-paper: #192638;
+  --kw-fg: #edece6;
+  --kw-muted: #c0ccdf;
+  --kw-line: #8092ad;
+  --kw-soft: #253855;
+  --kw-accent: #91b2ff;
+  --kw-accent-soft: #294269;
+  --studio-scrim: #070d1a91;
+  --studio-focus: #b1c4fe;
+}
+
+.studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop .kw-palette {
+  max-block-size: min(100%, 620px);
+  border-color: var(--kw-line);
+  border-radius: 12px;
+  color: var(--kw-fg);
+  transform: none;
+  transition: opacity 140ms ease-out;
+}
+
+.studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop .kw-palette-head {
+  background: var(--kw-paper);
+}
+
+.studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop :focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 2px;
+}
+
+.studio-shell .kw-shell-v2 :is([data-motion], .dialog, .dialog-backdrop),
+.studio-shell .kw-shell-v2 .atlas-session-state[data-atlas-running]::after {
+  animation: none;
+}
+
+@container workbench-pane (width < 1200px) {
+  .studio-shell .kw-shell-v2 { --studio-base-gutter: 24px; }
+}
+
+@container workbench-pane (width < 1120px) {
+  .studio-shell .kw-shell-v2 .studio-body {
+    --studio-grid: [main] minmax(0, 1fr) [auxiliary];
+  }
+
+  .kw-shell-v2 .studio-nav-region:not([aria-modal="true"]) {
+    display: none;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-navigation {
+    padding-block-start: 12px;
+  }
+
+  .kw-shell-v2 .studio-nav-region[aria-modal="true"] > .studio-navigation {
+    display: block;
+  }
+}
+
+@container workbench-content (width >= 1000px) {
+  .kw-shell-v2 .studio-masthead.atlas-has-basis {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 392px);
+  }
+
+  .kw-shell-v2 .atlas-home-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 392px);
+    column-gap: 32px;
+  }
+
+  .kw-shell-v2 .atlas-home-workspace .studio-attention .studio-section {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--studio-border);
+  }
+}
+
+@container workbench-pane (width < 720px) {
+  .studio-shell .kw-shell-v2 {
+    --studio-base-gutter: 16px;
+    grid-template-rows: minmax(48px, auto) minmax(0, 1fr);
+  }
+
+  .studio-shell .kw-shell-v2 > .studio-chrome {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .kw-shell-v2 :is(.studio-identity, .studio-chrome-controls) {
+    gap: 4px;
+  }
+
+  .kw-shell-v2 .studio-identity .mark,
+  .kw-shell-v2 .studio-search > span {
+    display: none;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-chrome :is(.studio-search, .studio-refresh, .optional) {
+    padding-inline: 4px;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-main {
+    padding-block-start: 16px;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-main h1 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-main .studio-project-goal {
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  .kw-shell-v2 .studio-masthead {
+    padding-block: 20px;
+  }
+
+  .kw-shell-v2 .studio-masthead::before,
+  .kw-shell-v2 .studio-masthead::after {
+    inset-block-end: auto;
+    inline-size: min(42%, 144px);
+    block-size: 120px;
+  }
+
+  .kw-shell-v2 .studio-aux-region[aria-modal="true"] {
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-aux-region[aria-modal="true"] .studio-aux {
+    border-radius: 0;
+  }
+}
+
+@container workbench-pane (width < 360px) {
+  .studio-shell .kw-shell-v2 > .studio-chrome {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .kw-shell-v2 .studio-chrome-controls {
+    justify-self: end;
+  }
+}
+
+@container workbench-layout (height < 560px) {
+  .studio-shell .kw-shell-v2 {
+    grid-template-rows: minmax(48px, auto) minmax(0, 1fr);
+  }
+
+  .studio-shell .kw-shell-v2 .studio-close-nav {
+    position: static;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-main {
+    padding-block-start: 12px;
+  }
+
+  .kw-shell-v2 .studio-aux > header,
+  .studio-shell .kw-shell-v2 .modal-heading {
+    padding-block: 4px;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-sticky-actions {
+    position: static;
+  }
+}
+
+@container workbench-layout (height < 320px) {
+  .studio-shell .kw-shell-v2 .dialog {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .studio-shell .kw-shell-v2 .dialog-body {
+    overflow: visible;
+  }
+}
+
+@media (pointer: coarse) {
+  .studio-shell .kw-shell-v2 :is(.studio-chrome button, .studio-nav-button, summary, .studio-aux button) {
+    min-block-size: 44px;
+  }
+
+  .studio-shell .kw-shell-v2 .studio-chrome button {
+    min-inline-size: 44px;
+  }
+
+  .kw-shell-v2 .atlas-home-group-links button {
+    min-block-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .studio-shell .kw-shell-v2 :is(.studio-navigation button, .btn, .studio-tabs button) {
+    transition: background-color 80ms ease-out, color 80ms ease-out;
+  }
+
+  .studio-shell .kw-shell-v2 [data-motion="route"] {
+    animation: kw-shell-arrive 120ms ease-out both;
+  }
+
+  .studio-shell .kw-shell-v2 [data-motion="atlas-aux"] {
+    animation: kw-shell-arrive 180ms ease-out both;
+  }
+
+  .studio-shell .kw-shell-v2 .dialog-backdrop {
+    animation: kw-shell-arrive 140ms ease-out both;
+  }
+
+  .kw-shell-v2 .studio-masthead::before {
+    transition: opacity 150ms ease-out;
+  }
+
+  .kw-shell-v2 .studio-masthead:has(.atlas-home-actions .btn.primary:not(:disabled):focus-visible)::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kw-shell-v2 .studio-home :is(.atlas-basis-preview .text-button, .atlas-home-module-list h3 button):hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .kw-shell-v2 .studio-masthead:has(.atlas-home-actions .btn.primary:not(:disabled):hover)::before {
+    opacity: 1;
+  }
+
+  .studio-shell .kw-shell-v2 .atlas-home-actions .btn.primary {
+    transition: background-color 80ms ease-out, translate 120ms ease-out;
+  }
+
+  .kw-shell-v2 .atlas-home-actions .btn.primary:not(:disabled):hover {
+    translate: 0 -1px;
+  }
+
+  .kw-shell-v2 .atlas-home-actions .btn.primary:not(:disabled):active {
+    translate: 0 1px;
+  }
+}
+
+@keyframes kw-shell-arrive {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .studio-shell .kw-shell-v2 *,
+  .studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop .kw-palette {
+    transition: none;
+  }
+
+  .studio-shell .kw-shell-v2 :is(.btn, .studio-nav-button, .studio-tabs button) {
+    transform: none;
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kw-shell-v2 .studio-masthead::before,
+  .kw-shell-v2 .studio-masthead::after {
+    content: none;
+  }
+
+  .kw-shell-v2 .studio-masthead {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .studio-shell .kw-shell-v2 :is(button, summary, input, select, textarea, a, [tabindex]):focus-visible,
+  .studio-shell .kw-shell-v2 .studio-navigation :is(button, summary):focus-visible,
+  .studio-shell:has(> .kw-shell-v2) ~ .kw-palette-backdrop :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .kw-shell-v2 .studio-navigation .studio-nav-button.active {
+    border-inline-start: 3px solid Highlight;
+  }
+
+  .kw-shell-v2 .studio-tabs button[aria-selected="true"] {
+    border-block-end: 2px solid Highlight;
+  }
+}

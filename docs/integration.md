@@ -1,29 +1,22 @@
-# 本地 MCP 与桌面工作台接入
+# MCP & DSH / Workbench Integration
 
-按 [发行说明](release.md) 完成安装后，在宿主控制的绝对路径保存 JSON 配置。以下 PowerShell 示例在当前目录创建独立测试配置与 SQLite 账本路径：
+## 1. Zero-Config `xiaobai-mcp` (Recommended Entry Point)
 
-```powershell
-$config = @{
-  store_path = (Join-Path $PWD 'demo.sqlite')
-  project_id = 'local-project'
-  store_id = 'local-store'
-  principal = 'local-agent'
-  capabilities = @('project.read', 'design.write')
-  mode = 'test'
-}
-[System.IO.File]::WriteAllText((Join-Path $PWD 'host.json'), ($config | ConvertTo-Json))
+After installing `project-kernel[mcp]` (`pip install -e "project-package/kernel[mcp]"` or from the GitHub Release wheel), launch:
+
+```bash
+xiaobai-mcp --workspace /path/to/your/repo --scope work:auth
 ```
 
-## MCP stdio 接入
+Default mode exposes `handoff_read` and `handoff_write` (`ordinary-light`) backed by `.xiaobai/handoff.sqlite`. Pass `--preset read-only` for read-only inspection or `--print-config` to inspect the generated JSON host configuration.
 
-在支持 stdio 的 MCP 客户端配置中，将 `command` 设为已安装 `project-kernel[mcp]` 的虚拟环境 `python.exe` 绝对路径，`args` 设为：
+## 2. Custom `host.json` MCP Stdio Config
 
-- 默认紧凑模式：`["-B", "-m", "project_kernel.interfaces.headless.mcp", "--config", "C:/abs/path/to/host.json"]`
-- 轻量作用域交接模式（`ordinary-light`）：追加 `"--scoped-ordinary", "--handoff-scope", "work:demo"`（需赋予 `knowledge.write` 权限以写入交接）。
+Run `python -B -m project_kernel.interfaces.headless.mcp --config /abs/path/to/host.json` (pass `--scoped-ordinary --handoff-scope work:demo` with `knowledge.write` for lightweight handoffs).
 
-工具写入前需读取目标版本；遇到过期冲突时重新读取并核对最新依据；写入结果未知时按原幂等键对账。冻结 v1 信封与示例位于 `contracts/v1` 目录。
+## 3. DeepSeek Harness (DSH) Desktop / Web Plugin
 
-## DSH 与 Hannes 工作台
-
-- **DSH Desktop**：推荐使用随包脚本 `.\project-package\extensions\dsh-kernel-frontend\install-dsh-plugin.ps1` 自动配置。手动配置 Cordis 插件时，保留解压根目录结构，将 `native-tools.mjs` 与 `workbench/index.mjs` 指向解压后的绝对文件 URI，并配置相同的 `repoRoot`、`pythonExecutable` 与可写的 `projectDataRoot`（也可在 `cordis.patch.yml` 中启用 `autoConfigure: true` 自动解析同包根目录的 `xiaobai-bundle.json`）。
-- **Hannes 独立宿主**：插件导出入口为 `project-package/extensions/hannes-workbench/package.json`（客户端描述符 `client/agnes.client.json`），要求 Node.js >= 24.10。
+- Standalone plugin repository: <https://github.com/LGZX2233/dsh-xiaobai-ledger> ([dsh.so listing](https://www.dsh.so/zh/artifact/dsh-xiaobai-ledger-lgzx2233/)).
+- Install in DSH: `dsh plugin --profile web add github:LGZX2233/dsh-xiaobai-ledger`.
+- Configure backend via existing Python `3.12+` venv (`pip install` the `v0.52.0` Release wheel + `XIAOBAI_DSH_PYTHON`) or run `npx github:LGZX2233/dsh-xiaobai-ledger --wheel ./project_kernel-0.52.0-py3-none-any.whl`.
+- Without a configured Python runtime, the plugin safely degrades (`enabled: false`) without blocking DSH startup.

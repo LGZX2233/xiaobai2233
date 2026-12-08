@@ -1,0 +1,318 @@
+.studio-shell .project-brief {
+  --brief-ink: var(--kw-fg, #182426);
+  --brief-muted: var(--studio-secondary, #4b5858);
+  --brief-rule: var(--studio-border, #d5dcda);
+  --brief-paper: var(--studio-surface, #f8f8f5);
+  --brief-warning-ink: var(--studio-warning-ink, #67430a);
+  --brief-gap: 1.5rem;
+  color: var(--brief-ink);
+  max-inline-size: 68rem;
+  padding-block-end: 2rem;
+  container: project-brief / inline-size;
+}
+
+:host([data-theme="dark"]) .studio-shell .project-brief {
+  --brief-warning-ink: var(--studio-warning-ink, #ffe5ae);
+}
+
+.project-brief :is(p, li, dd, h3) { overflow-wrap: anywhere; }
+.project-brief p { margin-block: 0 .65rem; }
+.project-brief ul, .project-brief ol { margin-block: 0; }
+
+.studio-shell .project-brief .project-brief-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-block: 0 .65rem;
+  margin: 0;
+  border: 0;
+}
+
+.studio-shell .project-brief .project-brief-title h1 {
+  color: var(--brief-ink);
+  font-family: var(--atlas-sans, inherit);
+  font-size: 1.75rem;
+  line-height: 1.23;
+  font-weight: 720;
+  max-inline-size: 33em;
+  white-space: pre-wrap;
+}
+
+.studio-shell .project-brief > .studio-source-notice { margin-block: .7rem 0; }
+.project-brief-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brief-gap);
+  padding-block-start: 1rem;
+}
+.project-brief-layout > * { min-inline-size: 0; }
+.project-brief .project-brief-caption { color: var(--brief-muted); font-size: .82rem; line-height: 1.55; }
+.project-brief .project-brief-caution { color: var(--brief-muted); font-size: .83rem; }
+.project-brief-sources { border-block-start: 1px solid var(--brief-rule); padding-block-start: 1rem; }
+.project-brief-basis-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
+.project-brief-scope[data-open] { flex-basis: 100%; }
+.project-brief-pins { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-block: .45rem .25rem; }
+.project-brief-pins > div { min-inline-size: 0; }
+.project-brief-pins dt { color: var(--brief-muted); font-size: .78rem; line-height: 1.4; }
+.project-brief-pins dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .45rem; margin: 0; }
+.project-brief-source-pins { gap: .35rem 1.75rem; }
+.project-brief-revision {
+  display: inline-block;
+  padding: .08rem .38rem;
+  border-radius: .2rem;
+  background: var(--brief-revision-wash, var(--studio-select));
+  color: var(--brief-revision-ink, var(--studio-selected));
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.project-brief-adoption { margin-block: .35rem; }
+.project-brief-adoption-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .75rem; }
+.project-brief-adoption-row > span { font-size: .86rem; }
+.project-brief :is(.project-brief-scope, .project-brief-other-work, .project-brief-work-details) > button[aria-expanded] { padding-inline: 0; }
+.project-brief :is(.project-brief-scope, .project-brief-other-work, .project-brief-work-details) > button[aria-expanded]::before { content: "▸"; display: inline-block; margin-inline-end: .4rem; }
+.project-brief :is(.project-brief-scope, .project-brief-other-work, .project-brief-work-details) > button[aria-expanded="true"]::before { content: "▾"; }
+.project-brief-scope :is(p, ul) { white-space: pre-wrap; }
+.project-brief-scope h3 { margin-top: .3rem; }
+
+.project-brief-section > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+  margin-block-end: .55rem;
+}
+.studio-shell .project-brief :is(.project-brief-section, .project-brief-sources) h2 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.project-brief-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .75rem; }
+.project-brief .text-button {
+  max-inline-size: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.studio-shell .project-brief :is(.project-brief-actions, .project-brief-pins, .project-brief-adoption-row) > .text-button {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.project-brief-work-focus {
+  display: grid;
+  justify-items: start;
+  gap: .3rem;
+  max-inline-size: 64rem;
+}
+.studio-shell .project-brief .project-brief-current h2.project-brief-work-title {
+  font-size: 1.25rem;
+  line-height: 1.28;
+}
+.project-brief-work-decision, .project-brief-version-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .85rem;
+}
+.project-brief-work-decision { gap: .5rem 1rem; }
+.project-brief-version-pair { min-inline-size: 0; }
+.project-brief .project-brief-work-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .7rem;
+  color: var(--brief-muted);
+  font-size: .82rem;
+}
+.project-brief .project-brief-work-note p { margin: 0; }
+.project-brief .project-brief-risk-label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin: 0;
+  color: var(--brief-muted);
+  font-size: .8125rem;
+  line-height: 1.3;
+  font-weight: 780;
+}
+.project-brief .project-brief-risk-label[data-tone="review"] { color: var(--brief-warning-ink); }
+.project-brief-risk-label[data-tone="review"]::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-weight: 760;
+}
+.project-brief-work-path {
+  display: flex;
+  gap: 0 .95rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+.project-brief-work-path > li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  min-inline-size: 0;
+}
+.project-brief-work-path > li + li::before {
+  position: absolute;
+  inset-inline-start: -.67rem;
+  inset-block-start: 50%;
+  inline-size: .35rem;
+  border-block-start: 1px solid currentColor;
+  content: "";
+}
+.studio-shell .project-brief .project-brief-work-path .text-button { padding-inline: 0; }
+.project-brief-version-change {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  align-items: center;
+  justify-content: start;
+  gap: 0 1.7rem;
+  margin: 0;
+  min-inline-size: 0;
+  font-size: .8125rem;
+}
+.project-brief-version-change > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .07rem .35rem;
+  min-inline-size: 0;
+}
+.project-brief-version-change dt { color: var(--brief-muted); }
+.project-brief-version-change dd { margin: 0; }
+.project-brief-version-change > div + div::before,
+.project-brief-version-change > div + div::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  pointer-events: none;
+  color: var(--brief-muted);
+}
+.project-brief-version-change > div + div::before {
+  inset-inline-start: -1.36rem;
+  inline-size: .95rem;
+  border-block-start: 1px solid currentColor;
+}
+.project-brief-version-change > div + div::after {
+  inset-inline-start: -.84rem;
+  margin-block-start: -.15rem;
+  inline-size: .4rem;
+  block-size: .4rem;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.project-brief-work-navigation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.project-brief-work-details, .project-brief-source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.project-brief-work-details { padding-block-start: .32rem; }
+.project-brief-work-details > div[id] { flex-basis: 100%; }
+.project-brief-evidence { margin-block-start: .85rem; padding-block: .5rem .35rem; }
+.project-brief-evidence ul { list-style: none; padding-inline-start: 0; }
+.project-brief-evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem .75rem;
+  padding-block: .24rem;
+}
+.project-brief-evidence li .project-brief-caption { margin-inline-start: .4rem; }
+.project-brief-work-state { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; }
+.project-brief-work-details .project-brief-pins { margin-block: .25rem .55rem; }
+.project-brief-other-work ul { list-style: none; padding-inline-start: 0; }
+.project-brief-other-work li > span { margin-inline-start: .45rem; color: var(--brief-muted); font-size: .84rem; }
+
+.project-brief-review-list, .project-brief-module-list { list-style: none; padding-inline-start: 0; }
+.project-brief-review-list { display: grid; gap: .45rem; }
+.project-brief-review-list li { display: grid; align-items: center; gap: .35rem 1rem; padding: .65rem .8rem; background: var(--brief-paper); }
+.project-brief-review-list h3 { font-weight: 680; margin-block-end: .15rem; }
+.project-brief-review-list p { color: var(--brief-muted); margin-block-end: .3rem; }
+.project-brief-identity-evidence { min-inline-size: 0; color: var(--brief-muted); font-size: .8125rem; }
+.project-brief-identity-evidence summary, .project-brief-review-more summary { min-block-size: 2rem; padding-block: .2rem; cursor: pointer; }
+.project-brief-identity-evidence dl { margin: .1rem 0 .45rem; }
+.project-brief-identity-evidence dd { margin: 0 0 .15rem; }
+
+.project-brief-module-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1rem;
+  padding-block: .22rem .3rem;
+}
+.project-brief-module-list p { margin-inline-start: 6px; }
+.project-brief-module-list [data-nested] > div { border-inline-start: 1px solid var(--brief-rule); margin-inline-start: .4rem; padding-inline-start: .55rem; }
+.project-brief-module-list h3 > button { font-weight: 660; }
+.project-brief-module-list > li > .text-button { flex: none; }
+.project-brief-module-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .55rem; margin-inline-start: 6px; }
+
+.project-brief-intake {
+  align-self: start;
+  background: color-mix(in srgb, var(--brief-paper) 68%, transparent);
+  border-block-start: 1px solid var(--brief-rule);
+  padding: clamp(.75rem, 2cqi, 1.3rem);
+}
+.project-brief-intake .studio-intake-form { max-inline-size: none; margin: 0; }
+.project-brief-intake .studio-intake-form textarea { min-block-size: 7rem; }
+.project-brief-intake .studio-intake-form > label { font-size: 1rem; }
+.project-brief-intake .studio-intake-form > p:empty { display: none; }
+.project-brief-intake .atlas-review-grid { margin-block: 0; }
+.project-brief-intake .atlas-source-paper { min-inline-size: 0; }
+.project-brief-intake .atlas-candidate { min-inline-size: 0; }
+.project-brief .atlas-home-map {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  margin-block-start: .85rem;
+}
+.project-brief .atlas-home-map-path > button {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 22px 4px 8px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.project-brief .atlas-home-map-path > button::before,
+.project-brief .atlas-home-map-path > button::after { pointer-events: none; }
+.project-brief .atlas-home-map-path > button:focus-visible { outline-offset: 2px; }
+
+@container home-map (width < 430px) {
+  .project-brief .atlas-home-map-path[data-chain] > button {
+    padding: 6px 4px 6px 27px;
+    text-align: start;
+  }
+}
+
+@container project-brief (min-width: 880px) {
+  .studio-shell .project-brief .project-brief-title h1 { font-size: 2rem; }
+  .project-brief-review-list li { grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr) minmax(13rem, 1.3fr); }
+}
+
+@container project-brief (max-width: 720px) {
+  .project-brief-intake .atlas-review-grid.has-source { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@container project-brief (max-width: 410px) {
+  .project-brief-layout { --brief-gap: 1rem; }
+  .studio-shell .project-brief .project-brief-title h1 { font-size: 1.4rem; line-height: 1.3; }
+  .studio-shell .project-brief .project-brief-current h2.project-brief-work-title { font-size: 1.125rem; }
+  .project-brief-version-pair { display: grid; gap: .2rem; }
+  .project-brief-work-primary { gap: .3rem .5rem; }
+}

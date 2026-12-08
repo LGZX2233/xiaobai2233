@@ -1,0 +1,6 @@
+# Architecture Overview
+
+1. **Two-Layer Ledger (`L0 / L1`)**: Project-wide goals, requirements, module boundaries, and external contracts (`L0`) live in a shared 33-table SQLite WAL store alongside per-module work/attempt/verification state (`L1`), keeping long-lived truth out of chat prompts.
+2. **Versioned Revisions & Digest-Bound Approvals**: Delivery approvals bind to RFC 8785 canonical snapshot digests (`SNAPSHOT_CHANGED` prevents approving stale evidence; revoking marks prior pending approvals `superseded`).
+3. **Stateless Reconciliation Bridge & Zero-Config MCP**: Unknown external outcomes remain `unknown` and reconcile read-only by original idempotency key; [`xiaobai-mcp`](../project-package/kernel/src/project_kernel/interfaces/headless/mcp_quickstart.py) exposes lightweight `handoff_read` / `handoff_write` tools backed by SHA-256 drift checks and a `.xiaobai/HANDOFF.md` mirror.
+4. **Contracts & Extensions**: Frozen JSON contracts live in [`project-package/kernel/contracts/`](../project-package/kernel/contracts/v1/bundle-manifest.json), Node NDJSON bridge in [`project-package/kernel/bridge/`](../project-package/kernel/bridge/protocol/client.mjs), and DSH/Hannes workbench adapters in [`project-package/extensions/`](../project-package/extensions/dsh-kernel-frontend/README.md).

@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0.0",
+  "document_version": "1.70.44",
+  "updated_at": "2026-12-03",
+  "timezone": "America/New_York",
+  "timestamp_precision": "date",
+  "source_version": "1.0.0",
+  "source_revision": "dbc084ee360f7453ea03ac6bd4ad12cf90f92ec5",
+  "relation_definition": "relationships.md",
+  "projection_freshness": {
+    "state": "unknown",
+    "captured_on": "2026-12-04",
+    "source_updated_at": "2026-12-03",
+    "source_path": "project-package/docs/modules/registry.json",
+    "source_utf8_lf_sha256": "651d02ecd902ef33d49b4b37f280f4cb1254f5b3fabce29e0b7fa25929175d14",
+    "reason": "Packaged snapshot. The installed host has no live registry freshness reader."
+  },
+  "capabilities": {
+    "schema": "phase0/1",
+    "note": "能力状态唯一来源，UI 门禁由此渲染（执行包 20261026-phase0-trust-guardrails 建立；20261027-phase1-evidence-review 将 evidence.bytes 与 delivery.human_review 升级为 preview——内核 Lane B 修复落地）。state=available 正常可用；preview 仅预览演练、永不写入内核；unavailable 不可用。preview/unavailable 必须携带 reason 与 remediation（为什么 + 去哪里）。宿主注入的 catalog 未携带本段时，UI 将相关能力按 unavailable 呈现并注明能力清单缺失，不伪装可用。",
+    "items": {
+      "delivery.human_review": {
+        "state": "preview",
+        "reason_code": "not_authorized",
+        "reason": "内核人工命令面已修复（D2：离线决定登记与导出通道）；预览可演练完整的批准/驳回决定",
+        "remediation": "真实决定经可信宿主人工通道提交（审阅包导出 + 离线决定登记）；面板演练仅记录到本地，不写入内核"
+      },
+      "evidence.bytes": {
+        "state": "preview",
+        "reason_code": "experimental",
+        "reason": "内核 evidence.read 查询已按 v1.1 增量登记（B4 修复落地）；预览可演练正文读取与下载路径",
+        "remediation": "真实项目需宿主投影提供证据文件的 artifact 引用映射；映射接入后正文按需加载，单文件超过内联上限自动转下载"
+      },
+      "recovery.isolation_copy": {
+        "state": "unavailable",
+        "reason_code": "not_configured",
+        "reason": "恢复提供方尚未接入，预览不读写数据库文件",
+        "remediation": "先查看备份摘要、序号与核验路径；隔离恢复接入后回到此处建立副本"
+      },
+      "dispatch.plan_select": {
+        "state": "preview",
+        "reason_code": "not_configured",
+        "reason": "方案写入通道未连接",
+        "remediation": "可演练：保存预览选择用于比较，不修改内核"
+      },
+      "delivery.candidate_select": {
+        "state": "preview",
+        "reason_code": "not_configured",
+        "reason": "可信候选选择命令未连接",
+        "remediation": "可演练：保存预览选择，不产生批准记录"
+      },
+      "version.restore_draft": {
+        "state": "preview",
+        "reason_code": "not_configured",
+        "reason": "恢复写入未连接可信宿主",
+        "remediation": "可演练：创建恢复预览草稿，当前版本保持不变"
+      },
+      "project.create": {
+        "state": "preview",
+        "reason_code": "not_configured",
+        "reason": "预览不创建目录、数据库或真实项目",
+        "remediation": "可演练：示例项目可走完三步登记，仅存于本次界面"
+      },
+      "lifecycle.history_watermark": {
+        "state": "preview",
+        "reason_code": "not_configured",
+        "reason": "历史水位预览固定在示例水位 #48",
+        "remediation": "回到当前水位查看最新事实；连接真实项目后可读取任意历史水位"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "K-ROOT",
+      "document": "nodes/root.md",
+      "node_kind": "aggregate",
+      "navigation_parent": null,
+      "depends_on": [],
+      "related_to": [
+        "K-RECORDS"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.35.8",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "node_id": "K-CORE",
+      "document": "nodes/core.md",
+      "node_kind": "aggregate",
+      "navigation_parent": "K-ROOT",
+      "depends_on": [],
+      "related_to": [
+        "K-DATA",
+        "K-EVIDENCE",
+        "K-IDENTITY",
+        "K-QUERIES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.2.4",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-BOOTSTRAP",
+      "document": "nodes/bootstrap.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-RPC",
+        "K-DESIGN",
+        "K-ORCHESTRATION",
+        "K-EXECUTION",
+        "K-DELIVERY",
+        "K-ENVIRONMENT",
+        "K-EVIDENCE",
+        "K-QUERIES",
+        "K-IDENTITY",
+        "K-LEGACY",
+        "K-CORPUS",
+        "K-KNOWLEDGE"
+      ],
+      "related_to": [
+        "K-BRIDGE",
+        "K-CORPUS",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-EXECUTION",
+        "K-KNOWLEDGE",
+        "K-LEGACY",
+        "K-ORCHESTRATION",
+        "K-RECORDS",
+        "K-RPC",
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.18.4",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-CONTRACTS",
+      "document": "nodes/contracts.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [],
+      "related_to": [
+        "K-DATA",
+        "K-EVIDENCE",
+        "K-IDENTITY",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-RECORDS",
+        "K-RECOVERY",
+        "K-STORAGE"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.12.1",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-RPC",
+      "document": "nodes/rpc.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-IDENTITY",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-EXECUTION",
+        "K-EVIDENCE"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-BRIDGE",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-EXECUTION",
+        "K-ORCHESTRATION",
+        "K-QUERIES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.23.6",
+      "updated_at": "2026-12-01"
+    },
+    {
+      "node_id": "K-BRIDGE",
+      "document": "nodes/bridge.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-RPC"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-RPC"
+      ],
+      "conversation_refs": [],
+      "updated_at": "2026-11-27",
+      "document_version": "1.11.2"
+    },
+    {
+      "node_id": "K-ORCHESTRATION",
+      "document": "nodes/orchestration.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-IDENTITY",
+        "K-DESIGN",
+        "K-EXECUTION",
+        "K-DELIVERY"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-EXECUTION",
+        "K-QUERIES",
+        "K-RPC"
+      ],
+      "conversation_refs": [],
+      "document_version": "0.15.11",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "node_id": "K-DESIGN",
+      "document": "nodes/design.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-IDENTITY",
+        "K-RULES",
+        "K-EVIDENCE"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DELIVERY",
+        "K-ENVIRONMENT",
+        "K-EXECUTION",
+        "K-ORCHESTRATION",
+        "K-RECORDS",
+        "K-RPC",
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.16.12",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "node_id": "K-RULES",
+      "document": "nodes/rules.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-IDENTITY"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-EXECUTION",
+        "K-EXTENSIONS",
+        "K-RECORDS"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.1.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-ENVIRONMENT",
+      "document": "nodes/environment.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-IDENTITY"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-EXECUTION",
+        "K-QUERIES",
+        "K-RECORDS",
+        "K-RPC",
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.3.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-EXECUTION",
+      "document": "nodes/execution.md",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-IDENTITY",
+        "K-EVIDENCE"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-ORCHESTRATION",
+        "K-RECORDS",
+        "K-RPC",
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.24.5",
+      "updated_at": "2026-12-01"
+    },
+    {
+      "node_id": "K-DELIVERY",
+      "document": "nodes/delivery.md",
+      "document_version": "1.20.5",
+      "updated_at": "2026-11-27",
+      "node_kind": "module",
+      "navigation_parent": "K-CORE",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-IDENTITY",
+        "K-EVIDENCE"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-EXECUTION",
+        "K-ORCHESTRATION",
+        "K-RECORDS",
+        "K-RECOVERY",
+        "K-RPC",
+        "K-RULES"
+      ],
+      "conversation_refs": []
+    },
+    {
+      "node_id": "K-DATA",
+      "document": "nodes/data.md",
+      "node_kind": "aggregate",
+      "navigation_parent": "K-ROOT",
+      "depends_on": [
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-CORE",
+        "K-RECORDS"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.7.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-STORAGE",
+      "document": "nodes/storage.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-IDENTITY",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-RECOVERY"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.8.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-LEDGER",
+      "document": "nodes/records.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-STORAGE",
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-EVIDENCE",
+        "K-IDENTITY",
+        "K-QUERIES",
+        "K-RECORDS",
+        "K-RECOVERY",
+        "K-STORAGE"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.9.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-IDENTITY",
+      "document": "nodes/identity.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-CORE",
+        "K-LEDGER",
+        "K-RECORDS",
+        "K-RECOVERY",
+        "K-STORAGE"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.4.3",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "node_id": "K-EVIDENCE",
+      "document": "nodes/evidence.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-LEDGER",
+        "K-STORAGE",
+        "K-QUERIES",
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-CORE",
+        "K-CORPUS",
+        "K-LEDGER",
+        "K-LEGACY",
+        "K-QUERIES",
+        "K-RECORDS",
+        "K-RECOVERY"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.7.3",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-RECOVERY",
+      "document": "nodes/recovery.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-EVIDENCE",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-DELIVERY",
+        "K-EVIDENCE",
+        "K-IDENTITY",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-RECORDS",
+        "K-STORAGE"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.4.1",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-QUERIES",
+      "document": "nodes/queries.md",
+      "node_kind": "module",
+      "navigation_parent": "K-DATA",
+      "depends_on": [
+        "K-LEDGER",
+        "K-STORAGE",
+        "K-CONTRACTS"
+      ],
+      "related_to": [
+        "K-CONTRACTS",
+        "K-CORE",
+        "K-ENVIRONMENT",
+        "K-EVIDENCE",
+        "K-KNOWLEDGE",
+        "K-LEDGER",
+        "K-LEGACY",
+        "K-ORCHESTRATION",
+        "K-RECORDS",
+        "K-RECOVERY",
+        "K-RPC",
+        "K-STORAGE"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.36.5",
+      "updated_at": "2026-12-01"
+    },
+    {
+      "node_id": "K-EXTENSIONS",
+      "document": "nodes/extensions.md",
+      "node_kind": "aggregate",
+      "navigation_parent": "K-ROOT",
+      "depends_on": [],
+      "related_to": [
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.12.47",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "node_id": "K-LEGACY",
+      "document": "nodes/legacy.md",
+      "node_kind": "module",
+      "navigation_parent": "K-EXTENSIONS",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-IDENTITY"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-EVIDENCE",
+        "K-QUERIES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.1.1",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-KNOWLEDGE",
+      "document": "nodes/knowledge.md",
+      "node_kind": "module",
+      "navigation_parent": "K-EXTENSIONS",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-CORPUS",
+        "K-QUERIES",
+        "K-RECORDS"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.14.1",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-CORPUS",
+      "document": "nodes/corpus.md",
+      "node_kind": "module",
+      "navigation_parent": "K-EXTENSIONS",
+      "depends_on": [
+        "K-CONTRACTS",
+        "K-STORAGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-IDENTITY"
+      ],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-EVIDENCE",
+        "K-KNOWLEDGE",
+        "K-RECORDS"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.5.2",
+      "updated_at": "2026-11-27"
+    },
+    {
+      "node_id": "K-RECORDS",
+      "document": "nodes/continuous-records.md",
+      "node_kind": "workflow",
+      "navigation_parent": "K-EXTENSIONS",
+      "depends_on": [],
+      "related_to": [
+        "K-BOOTSTRAP",
+        "K-CONTRACTS",
+        "K-CORPUS",
+        "K-DATA",
+        "K-DELIVERY",
+        "K-DESIGN",
+        "K-ENVIRONMENT",
+        "K-EVIDENCE",
+        "K-EXECUTION",
+        "K-IDENTITY",
+        "K-KNOWLEDGE",
+        "K-LEDGER",
+        "K-QUERIES",
+        "K-RECOVERY",
+        "K-ROOT",
+        "K-RULES"
+      ],
+      "conversation_refs": [],
+      "document_version": "1.50.12",
+      "updated_at": "2026-12-02"
+    }
+  ]
+}

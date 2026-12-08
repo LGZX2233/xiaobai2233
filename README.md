@@ -1,81 +1,90 @@
-<a id="xiaobai--v0510"></a>
-
 # xiaobai
 
-中文 · [English](README.en.md)
+[![CI](https://github.com/LGZX2233/xiaobai2233/actions/workflows/ci.yml/badge.svg)](https://github.com/LGZX2233/xiaobai2233/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Python 3.12+](https://img.shields.io/badge/python-%3E%3D3.12-3776AB.svg) [![DSH Plugin](https://cdn.dsh.so/badge/dsh-xiaobai-ledger-lgzx2233.svg)](https://www.dsh.so/zh/artifact/dsh-xiaobai-ledger-lgzx2233/)
 
-<a id="项目简介"></a>
+中文 · [English](README.en.md) · [复现与测试指南](docs/reproducibility.md) · [DSH / MCP 接入说明](docs/integration.md) · [版本与验证范围](docs/release.md)
 
-xiaobai 是一套由人主导的开源 AI 工程协作框架与 Skill 体系，用来解决强模型在**多模块、多轮变更、跨会话接力**项目中的结构失真与过程不可控问题。
+xiaobai 是由人主导的开源 AI 工程协作框架、本地 SQLite 账本与 Skill 体系，用来解决**多模块、多轮修订、跨会话接力**项目中的约束丢失、职责不清与审批依据脱节问题。
 
-<a id="我们的差异与适用边界"></a>
+**适用边界**：单次脚本或孤立小改直接在宿主对话里完成即可；当需求跨模块落实、接口反复修订或交付前需要人审绑定不可变快照依据时，启用 xiaobai 才有明显收益。
 
-**适用边界与定位差异。** 一次性脚本、单文件改动或短平快问答，直接用宿主原生对话即可，不需要接入内核。当项目跨越多份契约与多个模块、需求经过多轮修订、需要跨会话交接或由人核对依据后再采用时，xiaobai 才真正发挥作用。与普通 Markdown 笔记或对话记忆插件不同，它不是把对话摘要塞回提示词，而是将需求、职责、方案版本、独立检查、人工批准与外部交付回执分别绑定到可追溯的精确摘要。
+---
 
-## 一、我们要解决的五个工程问题
+<a id="quick-start"></a>
 
-现代模型在单轮编码上已经很强，但在长程多模块工程里仍常出现五类失真：
+## 一、3 分钟亲自验证（两条最小路径）
 
-| 问题 | 长程工程里的典型表现 | xiaobai 的解决抓手 |
-| --- | --- | --- |
-| **约束与交接遗失** | 同一会话后段模型仍能看见早期要求，却在下游修改时静默漏用；换会话后接手者更是缺原依据，出现“局部测试全绿但集成违背早期约束”。 | 把适用规则、版本和未决项写入独立项目账本，新会话按精准作用域和文档漂移提示恢复上下文。 |
-| **项目架构权责不清** | 模型写出能跑的局部代码，接手时却说不清公共契约归谁、谁在消费、改一处会波及哪些模块。 | 显式划分全局公共层与模块自治层，登记模块职责、输入输出依赖与消费关系。 |
-| **操作过程与外效黑箱** | 模型一句“已完成”，人看不出改过什么、依据哪版规则、哪里失败、外部目标是否真落盘。 | 将提案、独立检查、人工决定与外部交付对账拆开记录，桌面工作台直接回溯原凭证。 |
-| **经验与反例难复用** | 踩坑修好后只留在当次对话；下次遇到表面相似但前提已变的问题，模型要么重犯、要么套错旧做法。 | Skill 与错误档案绑定适用前提、失效条件和反例，指导模型何时启用、何时停用。 |
-| **过程事实缺乏可核验来源** | 普通聊天日志混杂猜测与结果，既难复盘协作过程，也不足以作为可靠的语义学习材料。 | 项目整体记录与对话记录分别沉淀目标、尝试、纠正与核验结果，形成有来源的语义基础。 |
+### 路径 A：本地运行内核核心闭环与完整测试集（Python ≥ 3.12）
 
-<a id="把一个项目拆开做再合到同一版"></a>
+```bash
+git clone https://github.com/LGZX2233/xiaobai2233.git
+cd xiaobai2233
 
-## 二、核心设计思路
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate | Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install -e "project-package/kernel[mcp,test,dev]"
 
-**1. L0 / L1 双层同库与渐进读取。** 人定总体设计；项目层（L0）保存共同约束、模块职责与对外契约，模块层（L1）保存各组局部方案、测试状态与未决事项，二者在同一项目库中按逻辑边界隔离。新会话不再把全部历史硬塞进窗口，而是按「项目概览 → 模块目录 → 按需正文」展开，并根据记录摘要只提示真正发生漂移的文档（`drifted_docs`）。
+# 1) 10 秒看懂核心价值：需求升版触发旧审批失效 (superseded) + 跨会话 SHA-256 文件漂移检测
+python -B examples/repro_core_loop.py
 
-**2. 轻重分流，不拖慢日常小事。** 普通任务走轻路径，只记录模块局部修改与结果确认；只需定方案时可走仅设计轻收尾；真正涉及正式交付时，才进入「冻结派发 → 分支检查 → 候选比较 → 人审绑定快照 → 外部交付对账」的完整链路。在支持的宿主中，还会根据会话特征在轻执行与局部设计间动态分流（`designgate`）。
+# 2) 一键跑完自包含公开单测与协议测试
+python -B -m pytest -c project-package/kernel/pyproject.toml
 
-**3. 多方案并存、同模块融合与跨模块组合锁。** 同一模块允许同时保留多种候选方案，在确认同属当前修订并可核验的前提下，支持取一方案的主逻辑与另一方案的边界处理形成新候选（`A+B→C`）再单独检验。多模块联合交付时，需选定各自精确版本组成候选并做集成核验，人工采用后写入项目组合锁——日后替换任一模块，都能直接反查受影响的重验范围。
+# 3) 检查文档零死链
+python -B scripts/check_public_links.py
+```
 
-**4. 反例驱动的 Skill 成长。** 有效的排查与工程方法沉淀为带版本的 Skill，强制保留触发前提、失效反例和停用条件，避免“盲目总结”把局部巧合泛化成错误规律。
+或者直接以零配置 MCP 方式把当前工作区接进你的 AI 客户端（生成独立本地 SQLite 账本 `.xiaobai/handoff.sqlite`）：
 
-**5. 工程账本与语义学习研究边界。** 今天落地的工程账本与工作台负责可追溯协作；同时，项目整体记录与对话过程沉淀了有来源、可复核的语义基础资料，为远期探索外置或原生语义学习器提供条件。语料采集默认关闭，仅在明确授权、可复核 provenance 的前提下服务于开放研究。
+```bash
+xiaobai-mcp --workspace .
+```
 
-## 三、完整功能版图与工作台实拍
+### 路径 B：在 DeepSeek Harness (DSH) 中安装插件工作台
 
-- **五种后端接入形态**：① 零安装项目 Skill（`$records` / `$sync` / `$grow`）；② Python 受信工厂 API；③ 私有 JSONL stdio 宿主；④ 官方 MCP stdio 桥（提供 `ordinary-light` 2–3 工具轻量交接、`compact` 6 工具聚合网关与 `legacy` 全量模式）；⑤ 独立人审、组合采用、离线恢复 CLI 及无状态 Node 协议桥。
-- **桌面工作台与 DSH / Hannes 初步适配**：包含项目总览、模块与关系图、对话与分支泳道、版本与候选比较、Skill 四维评估、Error 反例库六大核心视图。已完成 DSH 与 Hannes 初步适配：支持从模块工作详情直接嵌入宿主原生对话组件（保留各自草稿与输入焦点）、顶栏低打扰跨工作后台提醒（新审批快照 / 回合报错短条，技能记录收于铃铛）、「大肥鱼」桌宠状态提示，以及 `Ctrl+K` / `⌘K` 快速全局跳转。
-- **交付对账与离线恢复**：外部操作超时或断连时绝不伪造成功，状态保留为 `unknown`，支持按原幂等键与目标端对账（含本地测试 Git 交付校验）及 SQLite 一致备份与离线恢复。
+轻量独立分发包已同步发布于 [`LGZX2233/dsh-xiaobai-ledger`](https://github.com/LGZX2233/dsh-xiaobai-ledger)（已录入 [`dsh.so`](https://www.dsh.so/zh/artifact/dsh-xiaobai-ledger-lgzx2233/)）：
 
-[![示例工作台中的模块视图，展示负责的工作、版本和关联会话](screenshots/02-module-light.png)](screenshots/02-module-light.png)
+```bash
+dsh plugin --profile web add github:LGZX2233/dsh-xiaobai-ledger
+```
 
-在支持的桌面宿主选中关联会话后，原生聊天记录与输入框会直接嵌入工作详情旁，边核对历史依据边回复；另一项工作出现待审批或执行报错时，顶栏下方会弹出克制的跳转短条，核对后可一键返回原草稿。[DSH 页内原版对话框实拍](screenshots/08-inline-conversation-dark.png) · [跨工作后台提醒实拍](screenshots/10-workbench-attention.png)
+若暂未从 PyPI 安装 `project-kernel[mcp]`，可从本仓库 [v0.52.0 Release](https://github.com/LGZX2233/xiaobai2233/releases/tag/v0.52.0) 下载 `project_kernel-0.52.0-py3-none-any.whl` 并指向本地解释器：`npx github:LGZX2233/dsh-xiaobai-ledger --wheel ./project_kernel-0.52.0-py3-none-any.whl`。
+
+---
+
+## 二、仓库目录结构（公开仓实有路径）
+
+| 路径 | 说明 |
+| :--- | :--- |
+| [`project-package/kernel/`](project-package/kernel/README.md) | `project-kernel` 核心 SQLite 账本（33 张表）、状态机、RPC 与 `xiaobai-mcp` CLI 源码 |
+| [`project-package/kernel/contracts/`](project-package/kernel/contracts/v1/bundle-manifest.json) | 冻结 v1（`1.0.0`）与增量 v1.1 / v2 / execution_flow 契约与摘要清单 |
+| [`project-package/kernel/bridge/`](project-package/kernel/bridge/protocol/client.mjs) | Node 无状态 NDJSON 协议桥（超时记 `unknown` 并按幂等键对账） |
+| [`project-package/extensions/`](project-package/extensions/dsh-kernel-frontend/README.md) | DSH 插件适配层与 Hannes 模块工作台前端/服务端实现 |
+| [`project-package/showcase/`](project-package/showcase/README.md) | 零依赖静态可交互展示页（自导入 24 模块、红绿 Diff 与审批指纹演示） |
+| [`tests/`](tests/README.md) | 从研发主仓导出的自包含公开测试集（`p00`–`p13`、`g2_acceptance`、`bridge/`、`mcp/`） |
+| [`examples/repro_core_loop.py`](examples/repro_core_loop.py) | 10 秒可运行的端到端最小闭环示例脚本 |
+| [`skills/`](skills/README.md) | 三条可独立使用的工程协作技能：[`$records`](skills/kernel-maintain-records/SKILL.md) / [`$sync`](skills/kernel-sync-module-design/SKILL.md) / [`$grow`](skills/kernel-grow-skills/SKILL.md) |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Ubuntu + Windows 自动化 CI（Ruff + Pytest + 复现脚本 + Node 协议桥 + 分发包构建探针） |
+
+---
+
+## 三、工作台实机预览
+
+[![工作台模块视图：负责工作、版本与关联会话](screenshots/02-module-light.png)](screenshots/02-module-light.png)
+
+在支持的桌面宿主内，原生对话组件直接嵌在工作详情旁并保持各自草稿焦点；其他工作产生待审批快照或异常时，顶栏以克制短条提示。[DSH 页内对话框实拍](screenshots/08-inline-conversation-dark.png) · [跨工作后台提醒实拍](screenshots/10-workbench-attention.png)
 
 <details>
-<summary>更多工作台实拍</summary>
+<summary>展开更多实拍截图（总览 / 对话泳道 / 版本差异 / 技能与错误库 / 桌宠）</summary>
 
-[项目总览](screenshots/01-overview-light.png) · [并排比较对话与尝试](screenshots/03-conversation-swimlane-light.png) · [核对版本差异](screenshots/04-versions-light.png) · [查看技能适用条件](screenshots/05-skills-light.png) · [回到错误现场](screenshots/06-errors-light.png) · [大肥鱼桌宠提示状态](screenshots/07-whale-workbench-light.png) · [Hannes 页内回复实拍](screenshots/09-hannes-inline-conversation.png)
+[项目总览](screenshots/01-overview-light.png) · [对话与尝试泳道](screenshots/03-conversation-swimlane-light.png) · [需求版本红绿对照](screenshots/04-versions-light.png) · [技能适用条件与反例](screenshots/05-skills-light.png) · [错误回归档案](screenshots/06-errors-light.png) · [桌宠工作台提示](screenshots/07-whale-workbench-light.png) · [Hannes 页内回复](screenshots/09-hannes-inline-conversation.png)
 
 </details>
 
-## 四、快速上手
+---
 
-### 方式 A：零安装先用项目 Skill
+## 四、开源许可与已验证边界
 
-已配置项目技能的 Codex 工作区可直接用表中的短名，也可以直接请助手读取对应 `SKILL.md`：
-
-| 你遇到的工程场景 | 可以直接这样说 |
-| --- | --- |
-| 需要把当前工作交给下一段会话 | [`$records`](skills/kernel-maintain-records/SKILL.md) 记下本次公共契约调整的原要求、已通过的检查边界，以及下游模块尚未完成的部分和未决事项。 |
-| 一条公共接口或约束改了 | [`$sync`](skills/kernel-sync-module-design/SKILL.md) 查出哪些模块依赖这条契约、哪些设计依据已过期，以及应当把哪些模块放进同一轮集成核验。 |
-| 想把一次排错沉淀成可复用方法 | [`$grow`](skills/kernel-grow-skills/SKILL.md) 把这次定位多模块回归的方法整理成 Skill，写清适用前提、失效反例以及何时应当停用。 |
-
-### 方式 B：标准 MIT 发行包（v0.51.0）与 DSH 一键接入
-
-需要跨会话共享本地 SQLite 账本、使用 MCP 或桌面工作台时，可安装标准 MIT 发行包 `v0.51.0`（要求 Python ≥3.12）：
-
-- **安装内核与 MCP 桥**：解压 `xiaobai-v0.51.0-win-x64.zip` 后，在 Python 3.12+ 虚拟环境执行 `./install.ps1`（或 `pip install "project_kernel-0.51.0-py3-none-any.whl[mcp]"`），再配置支持 stdio 的 MCP 客户端。[安装说明](docs/release.md) · [客户端与工作台接入](docs/integration.md)
-- **DSH Desktop 一键导入**：退出 DSH Desktop 后在解压根目录或完整源码目录执行 `.\project-package\extensions\dsh-kernel-frontend\install-dsh-plugin.ps1`（或在 DSH 运行时加 `-PrepareOnly` 后在插件管理器粘贴 `link:` 路径）即可完成环境准备与工作台注册。
-
-## 五、后续方向、已验证范围与许可
-
-- **高层演进方向**：持续推进① 多宿主真实协作场景的稳定性与交接体验、② 桌面工作台与外部交付/恢复能力完善、③ 在明确授权与来源可复核的前提下探索语义基础资料与学习器机制。
-- **已验证范围与诚实边界**：当前已在本机隔离环境完成内核、协议桥、MCP `ordinary-light` / `compact`、工作台页内对话与跨工作提醒，以及 `v0.51.0` 标准发行包净装验收；`2026-11-20` 基线工程快照另有 2,636 项检查通过。真实生产环境托管部署、多人正式签发及跨任务长期净收益仍待独立验收，当前发布状态保持 `release_approved=false`。[公开基准数据（2026-11-20 快照）](public-benchmark.json)
-- **开源许可与学术署名**：本仓库源码与 `v0.51.0` 标准发行包均采用标准 [MIT 许可](LICENSE)（历史 `v0.50.0` 编译包沿用其随包许可）。同时，xiaobai 所提出的问题定义框架、双层协同与组合验证机制以及语义过程基础思路由项目作者保留独立学术发表与署名权；若在学术论文、技术报告或衍生研究中使用本项目的思想、架构设计或公开资料，请按 [CITATION.cff](CITATION.cff) 规范引用。
+- **已验证状态**：代码、冻结契约、MCP stdio 探针、`xiaobai-mcp`、`repro_core_loop.py` 与桌面工作台均在本仓 `tests/` 与 GitHub Actions CI 中持续验证；历史 `2026-11-20` 基线基准快照见 [`public-benchmark.json`](public-benchmark.json)。
+- **尚待验证边界**：整体发布状态仍标记为 **`release_approved=false`**，内置协作 Skill 处于 **`trial / not_validated`**；真实生产多租户托管部署、多人正式签发及长期任务净收益仍在持续实测中。
+- **开源许可**：采用标准 [MIT License](LICENSE)（`Copyright (c) 2026 LGZX2233 / xiaobai contributors`）。

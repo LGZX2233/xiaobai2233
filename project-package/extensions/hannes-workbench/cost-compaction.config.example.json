@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "retainTailNodes": 2,
+  "policy": {
+    "remainingRequests": 15,
+    "minSavingsRatio": 0.1,
+    "minSavings": 0,
+    "maxSummaryBytes": 131072,
+    "maxRecords": 1000
+  }
+}

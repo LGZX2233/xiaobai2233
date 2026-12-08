@@ -1,0 +1,47 @@
+# Optional test-only approval bridge. Enable only with an isolated test store.
+- insert:
+    - id: kernel-frontend-approval
+      name: 'file:///D:/deepseekhannes/kernel_next/project-package/extensions/dsh-kernel-frontend/index.mjs'
+      disabled: true
+      config:
+        enabled: false
+        verificationEnabled: false
+        toolNames: short
+        # Copy this overlay and fill absolute paths to the test deployment.
+        # pythonExecutable: 'D:/deepseekhannes/kernel_next/.venv/Scripts/python.exe'
+        # helperPath: 'D:/deepseekhannes/kernel_next/project-package/extensions/dsh-kernel-frontend/frontend_helper.py'
+        # trustedConfigPath: 'D:/deepseekhannes/kernel_next/<trusted-host-config>.json'
+        # repoRoot: 'D:/deepseekhannes/kernel_next'
+        requestTimeoutMs: 30000
+        approvalTimeoutMs: 120000
+        maxResponseBytes: 2097152
+
+# Optional DSH web project registration. Both entries use the same host-owned data root.
+- insert:
+    - id: kernel
+      name: 'file:///D:/deepseekhannes/kernel_next/project-package/extensions/dsh-kernel-frontend/native-tools.mjs'
+      disabled: true
+      config:
+        enabled: false
+        pythonExecutable: 'D:/deepseekhannes/kernel_next/.venv/Scripts/python.exe'
+        repoRoot: 'D:/deepseekhannes/kernel_next'
+        projectDataRoot: 'D:/absolute/path/to/kernel-project-data'
+        outlineName: short
+    - id: workbench
+      name: 'file:///D:/deepseekhannes/kernel_next/project-package/extensions/dsh-kernel-frontend/workbench/index.mjs'
+      disabled: true
+      config:
+        enabled: false
+        pythonExecutable: 'D:/deepseekhannes/kernel_next/.venv/Scripts/python.exe'
+        repoRoot: 'D:/deepseekhannes/kernel_next'
+        projectDataRoot: 'D:/absolute/path/to/kernel-project-data'
+        # Optional formal Skill observations. Must match the trusted importer.
+        # skillObservationSources:
+        #   - projectId: 'registered-project-id'
+        #     storeId: 'registered-store-id'
+        #     journalPath: 'D:/absolute/path/to/lifecycle.sqlite'
+        #     sourceId: 'trusted-lifecycle-source'
+        #     projectKey: 'journal-project-key'
+        #     importerPrincipal: 'configured-importer'
+        #     sessionKeys:
+        #       'dsh-session-id': 'original-lifecycle-session-key'

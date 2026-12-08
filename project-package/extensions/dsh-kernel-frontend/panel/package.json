@@ -1,0 +1,15 @@
+{
+  "name": "@project-kernel/dsh-panel",
+  "version": "0.52.0",
+  "private": true,
+  "type": "module",
+  "description": "xiaobai review and delivery panel for DSH",
+  "exports": { ".": "./index.mjs", "./client": "./client.js" },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

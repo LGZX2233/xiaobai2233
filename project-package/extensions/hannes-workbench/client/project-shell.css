@@ -1,0 +1,139 @@
+/* The native pane owns the outside frame. Its project, open objects and editor form one workspace. */
+.studio-shell .kw-workspace.kw-shell-v2 {
+  --studio-base-gutter:clamp(14px,3cqi,46px);
+  display:grid; grid-template-rows:auto auto minmax(0,1fr); align-items:stretch; overflow:hidden;
+}
+.studio-shell .kw-workspace.kw-shell-v2 > .studio-chrome {
+  display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between;
+  min-height:44px; gap:8px; margin:0; padding:2px var(--studio-base-gutter); color:var(--kw-fg);
+}
+.kw-workspace .studio-identity,.kw-workspace .studio-chrome-controls {display:flex; align-items:center; flex-wrap:nowrap; min-width:0; gap:7px}
+.kw-workspace .studio-identity {flex:1}
+.kw-workspace .kw-product-name {flex:none; color:var(--studio-accent); font:650 13px/1.3 var(--atlas-sans); letter-spacing:.015em}
+.kw-workspace .studio-identity .mark {flex:none; height:25px; width:25px; border-radius:2px; background:var(--studio-accent); color:var(--studio-onaccent); font:700 17px/25px Georgia,serif; text-align:center}
+.kw-workspace .studio-chrome-controls {flex:none}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-chrome :is(.studio-search,.studio-menu-button,.host-fullscreen,.studio-refresh) {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:32px; min-height:34px;
+  padding:4px 7px; border:0; border-radius:2px; color:var(--kw-fg); background:transparent; box-shadow:none;
+}
+.studio-shell .kw-workspace.kw-shell-v2 button:hover {color:var(--studio-selected)}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-chrome button:hover {background:var(--studio-hover)}
+.kw-workspace .kw-workspace-switcher {min-width:0; background:var(--studio-raised); z-index:1}
+.kw-workspace .kw-facets {display:flex; align-items:stretch; gap:clamp(6px,2cqi,30px); padding:0 var(--studio-base-gutter); border-bottom:1px solid var(--studio-border)}
+.kw-workspace .kw-facet {min-width:0; min-height:39px; padding:5px 9px; display:inline-flex; align-items:center; gap:8px; justify-content:center; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--studio-secondary); font:600 14px/1.25 var(--atlas-sans)}
+.kw-workspace .kw-facet[aria-current] {color:var(--studio-selected); border-bottom-color:var(--studio-accent)}
+.kw-workspace .kw-facet svg,.kw-workspace .kw-object svg,.kw-workspace .kw-work-note svg {width:17px; height:17px; flex:none}
+.kw-workspace .kw-open-objects {display:flex; align-items:stretch; padding:0 var(--studio-base-gutter); overflow-x:auto; scrollbar-width:thin; border-bottom:1px solid var(--studio-border); background:var(--studio-page)}
+.kw-workspace .kw-object {display:flex; align-items:center; max-width:300px; flex:none; border-inline-end:1px solid var(--studio-border); border-block-start:2px solid transparent}
+.kw-workspace .kw-object.is-current {border-block-start-color:var(--studio-accent); background:var(--studio-surface)}
+.kw-workspace .kw-order {margin:12px 0; padding:8px 0; color:var(--studio-nav-ink)}
+.kw-workspace .kw-order summary {cursor:pointer}
+.kw-workspace .kw-order ol {list-style:none; padding:0}
+.kw-workspace .kw-order li {display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:4px; padding:4px 0}
+.kw-workspace .kw-order li span {overflow-wrap:anywhere}
+.kw-workspace .kw-order button {border:1px solid #ffffff66; border-radius:2px; min-width:32px; min-height:32px; background:transparent; color:inherit}
+.kw-workspace .kw-order button:disabled {opacity:.4}
+.kw-workspace .kw-object:has(:focus-visible),.kw-workspace .kw-object:has(:hover) {background:var(--studio-hover)}
+.kw-workspace .kw-object button,.kw-workspace .kw-work-note > button {display:inline-flex; align-items:center; gap:7px; min-height:34px; color:var(--kw-fg); background:transparent; border:0; border-radius:0}
+.kw-workspace .kw-object button:first-child {min-width:0; padding:3px 5px 3px 10px; text-align:left}
+.kw-workspace .kw-object span {display:grid; min-width:0}
+.kw-workspace .kw-object b,.kw-workspace .kw-object small {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:18ch}
+.kw-workspace .kw-object b {font-weight:550; font-size:12px}
+.kw-workspace .kw-object small {font:11px/1.35 var(--atlas-sans); color:var(--studio-secondary)}
+.kw-workspace .kw-object i {color:var(--studio-accent)}
+.kw-workspace .kw-object .kw-object-close {min-width:27px; padding:0 7px; font-size:16px}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-body {--studio-grid:[main] minmax(0,1fr) [auxiliary]; position:relative; min-height:0; grid-template-columns:var(--studio-grid)}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main {min-width:0; min-height:0; padding:clamp(14px,2cqi,32px) var(--studio-base-gutter) 40px; grid-row:1; background:var(--studio-surface); overflow:auto}
+.kw-workspace .studio-main > :is(.page-enter,.studio-location,.kw-work-note,.studio-readout){max-width:1440px; margin-inline:auto}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-nav-region[aria-modal=true]{display:block; position:absolute; inset:0 0 0 auto; width:min(340px,100%); z-index:6; min-height:0}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-nav-region .studio-navigation {position:static; display:block; width:100%; height:100%; overflow:auto; border:0; background:var(--studio-nav); color:var(--studio-nav-ink); box-shadow:var(--studio-shadow)}
+.kw-workspace .kw-utilities {display:grid; border-top:1px solid #ffffff40; padding-block-start:12px; gap:4px}
+.kw-workspace .kw-utilities button {text-align:left; background:transparent; color:var(--studio-nav-ink); border:0; padding:8px}
+.kw-workspace .kw-work-note {margin:0 0 8px; border-block-end:1px solid var(--studio-border)}
+.kw-workspace .kw-work-note > button {color:var(--studio-selected); padding-inline:0}
+.kw-workspace .kw-work-note > div {display:grid; gap:6px; padding-bottom:12px; max-width:74ch}
+.kw-workspace .kw-work-note textarea {width:100%; box-sizing:border-box; resize:vertical; font:inherit; color:var(--kw-fg); background:var(--studio-raised); border:1px solid var(--studio-control); border-radius:1px; padding:8px}
+.kw-workspace .kw-work-note small,.kw-workspace .kw-find-result small {color:var(--studio-secondary)}
+.kw-workspace .kw-operation-loading {margin:0 0 6px; color:var(--studio-secondary); font:13px/1.5 var(--atlas-sans)}
+.kw-workspace .kw-find-form {display:flex; gap:8px; flex-wrap:wrap}
+.kw-workspace .kw-find-form input {flex:1; min-width:120px}
+.kw-workspace .kw-find-results h3 {border-bottom:1px solid var(--studio-border); padding-bottom:5px}
+.kw-workspace .kw-find-result {display:flex; flex-direction:column; width:100%; text-align:left; padding:7px 0; border:0; border-bottom:1px solid var(--studio-border); border-radius:0; background:transparent; color:var(--kw-fg)}
+@container workbench-pane (max-width:680px) {
+ .studio-shell .kw-workspace.kw-shell-v2 .studio-chrome :is(.studio-refresh,.studio-search span){display:none}
+ .kw-workspace .kw-facets {gap:0; padding:0 6px}
+ .kw-workspace .kw-facet {flex:1; min-height:36px; gap:5px; padding-inline:2px}
+ .kw-workspace .kw-open-objects {padding:0}
+ .kw-workspace .kw-object {max-width:170px}
+ .kw-workspace .kw-object b,.kw-workspace .kw-object small {max-width:11ch}
+}
+@container workbench-pane (max-width:460px) {
+ .kw-workspace .kw-product-name {font-size:11px; padding-inline-end:3px}
+ .studio-shell .kw-workspace.kw-shell-v2 > .studio-chrome {padding:2px 5px; gap:3px}
+ .kw-workspace .studio-chrome-controls,.kw-workspace .studio-identity {gap:1px}
+ .kw-workspace .studio-identity .mark {display:none}
+ .studio-shell .kw-workspace.kw-shell-v2 .studio-chrome button {font-size:12px; min-width:28px; padding:3px 5px}
+ .kw-workspace .kw-facet .icon{width:15px}
+}
+
+/* Shared reading hierarchy and action grammar for the four project facets. */
+.studio-shell .kw-workspace.kw-shell-v2 {
+  --kw-title-size:clamp(25px,2.5cqi,34px);
+  --kw-section-size:clamp(19px,1.7cqi,23px);
+  --kw-object-size:17px;
+  --kw-meta-size:13px;
+  --kw-review-ink:#80501a;
+  --kw-blocked-ink:#a72e25;
+  --kw-quiet-ink:#485952;
+}
+:host([data-theme=dark]) .studio-shell .kw-workspace.kw-shell-v2 {
+  --kw-review-ink:#edc28b; --kw-blocked-ink:#ffaaa0; --kw-quiet-ink:#bccbc2;
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main h1 {
+  font:650 var(--kw-title-size)/1.27 var(--atlas-sans); color:var(--kw-fg); text-wrap:pretty;
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main h2 {
+  font:630 var(--kw-section-size)/1.35 var(--atlas-sans); color:var(--kw-fg);
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main h3 {
+  font:600 var(--kw-object-size)/1.42 var(--atlas-sans); color:var(--kw-fg);
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; max-width:100%;
+  min-height:34px; padding:6px 12px; border:1px solid var(--studio-border); border-radius:3px;
+  background:var(--studio-raised); color:var(--kw-fg); box-shadow:none; text-align:center;
+  font:550 14px/1.42 var(--atlas-sans);
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn.primary {
+  border-color:var(--studio-accent); background:var(--studio-accent); color:var(--studio-onaccent);
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn.studio-document-compare-action {
+  color:var(--studio-selected); border-color:color-mix(in srgb,var(--studio-accent) 52%,var(--studio-border));
+  background:transparent; font-weight:600;
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .text-button {
+  color:var(--kw-quiet-ink); min-height:30px; border-radius:2px; font-family:var(--atlas-sans);
+}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .text-button:not(:disabled):hover {color:var(--studio-accent); text-decoration:underline; text-underline-offset:3px}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn:not(.primary,:disabled):hover {background:var(--studio-hover); color:var(--studio-selected)}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn.primary:not(:disabled):hover {background:color-mix(in srgb,var(--studio-accent) 86%,var(--kw-fg)); color:var(--studio-onaccent)}
+.studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn:disabled {opacity:.56; cursor:default}
+.kw-workspace .kw-inline-state {display:inline-flex; align-items:baseline; gap:6px; font:550 var(--kw-meta-size)/1.5 var(--atlas-sans); color:var(--studio-secondary)}
+.kw-workspace .kw-inline-state[data-tone=review] {color:var(--kw-review-ink)}
+.kw-workspace .kw-inline-state[data-tone=blocked] {color:var(--kw-blocked-ink)}
+.kw-workspace .kw-inline-state[data-tone]::before {content:""; align-self:center; width:6px; height:6px; transform:rotate(45deg); background:currentColor; flex:none}
+.kw-workspace .kw-object-band {display:flex; align-items:stretch; min-width:0; background:var(--studio-page)}
+.kw-workspace .kw-object-band .kw-open-objects {flex:1; min-width:0}
+.kw-workspace .kw-note-tool {display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 12px; flex:none; color:var(--kw-quiet-ink); background:transparent; border:0; border-bottom:1px solid var(--studio-border); border-radius:0; font:13px/1.5 var(--atlas-sans)}
+.kw-workspace .kw-note-tool .icon {width:15px; height:15px}
+.kw-workspace .kw-note-tool[aria-expanded=true] {color:var(--studio-selected); text-decoration:underline; text-underline-offset:4px}
+.kw-workspace .kw-work-note {margin:0 0 12px; padding:10px 0 0; border:0}
+.kw-workspace .studio-identity summary,.kw-workspace .studio-identity > strong {color:var(--kw-quiet-ink); font-size:13px}
+.kw-workspace .kw-object b {font-weight:500}
+.kw-workspace .kw-object.is-current b {font-weight:650}
+@container workbench-pane (max-width:480px) {
+ .kw-workspace .kw-note-tool {width:34px; padding:0 6px}
+ .kw-workspace .kw-note-tool span {display:none}
+ .studio-shell .kw-workspace.kw-shell-v2 .studio-main .btn {min-height:36px; padding:5px 9px}
+}
+

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="xiaobai 是由人主导的开源 skill 工程，支持多模块项目协作、知识留存与交接。此处预览项目工作台。"><title>xiaobai · 项目工作台预览</title><link rel="icon" href="data:,"><style>html,body{margin:0;background:#eeeae3}body{font-family:system-ui,sans-serif}</style></head>
+<body><main id="extension"></main><script type="module">
+const params=new URLSearchParams(location.search);
+const emptyProject=params.get('empty')==='1';
+const {mountWorkbench}=await import('./workbench.js');
+mountWorkbench(document.getElementById('extension'),{
+  preview:true,
+  whale:true,
+  whalePreviewState:params.get('whale'),
+  emptyProject,
+  initialTheme:params.get('theme'),
+  initialDensity:params.get('density'),
+  initialView:params.get('view'),
+  library:()=>fetch('./library-snapshot.json').then(r=>r.json()),
+});
+</script></body></html>

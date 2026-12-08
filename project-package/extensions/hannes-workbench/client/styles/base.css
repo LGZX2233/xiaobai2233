@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 7px 11px;
+  border-radius: 5px;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.16s;
+}
+input,
+select,
+textarea {
+  background: var(--kw-paper);
+  border: 1px solid var(--kw-line);
+  border-radius: 5px;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+small {
+  font-size: 11px;
+}
+code,
+.mono {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+}
+a {
+  color: var(--kw-accent);
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 760px) {
+  h1 {
+    font-size: 23px;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  border-radius: var(--kw-radius-sm);
+}
+
+button {
+  transition:
+    background 0.18s var(--kw-ease),
+    color 0.18s var(--kw-ease),
+    border-color 0.18s var(--kw-ease),
+    box-shadow 0.18s var(--kw-ease),
+    transform 0.18s var(--kw-ease);
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  border-color: var(--kw-line);
+  background: color-mix(in srgb, var(--kw-paper) 92%, var(--kw-soft));
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+}

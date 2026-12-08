@@ -1,0 +1,27 @@
+{
+  "client": {
+    "entry": "./index.js",
+    "styles": [],
+    "slots": [
+      "workbench.panel"
+    ],
+    "publicConfig": {
+      "title": "xiaobai"
+    },
+    "services": [
+      "kernel.workbench.query",
+      "kernel.workbench.catalog",
+      "kernel.workbench.workspace",
+      "kernel.workbench.project.import",
+      "kernel.workbench.project.import.write",
+      "kernel.workbench.project.details",
+      "kernel.workbench.project.handoff.write",
+      "kernel.workbench.library",
+      "kernel.workbench.lifecycle",
+      "kernel.workbench.records",
+      "kernel.workbench.inbox",
+      "kernel.workbench.workflow"
+    ],
+    "projections": []
+  }
+}

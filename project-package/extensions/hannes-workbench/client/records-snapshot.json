@@ -1,0 +1,188 @@
+{
+  "projectId": "preview-project",
+  "generated_at": "2026-10-29T08:00:00.000Z",
+  "coverage": {
+    "state": "partial",
+    "roots": [
+      {
+        "kind": "project_architecture",
+        "scope": "project",
+        "label": "架构",
+        "state": "partial",
+        "count": 1,
+        "enumeration": "top_level_markdown",
+        "reason": "预览快照仅包含示例记录"
+      },
+      {
+        "kind": "project_requirement",
+        "scope": "project",
+        "label": "需求",
+        "state": "partial",
+        "count": 1,
+        "enumeration": "top_level_markdown",
+        "reason": "预览快照仅包含示例记录"
+      },
+      {
+        "kind": "plan",
+        "scope": "project",
+        "label": "计划",
+        "state": "available",
+        "count": 0,
+        "enumeration": "top_level_markdown",
+        "reason": null
+      },
+      {
+        "kind": "module_contract",
+        "scope": "module",
+        "label": "模块",
+        "state": "partial",
+        "count": 1,
+        "enumeration": "top_level_markdown",
+        "reason": "预览快照仅包含示例记录"
+      },
+      {
+        "kind": "execution",
+        "scope": "execution",
+        "label": "执行",
+        "state": "partial",
+        "count": 1,
+        "enumeration": "entry_readme",
+        "reason": "预览快照仅包含示例记录"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "project-package/docs/architecture/kernel-architecture.md",
+      "source": "project-package/docs/architecture/kernel-architecture.md",
+      "title": "内核架构（示例）",
+      "kind": "project_architecture",
+      "scope": "project",
+      "summary": "内核按认知、架构、流程、能力、可见五层组织；冻结 v1 与 additive v1.1 的边界。",
+      "lifecycle_state": "current",
+      "projection_state": "current",
+      "digest": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "bytes": 18420,
+      "updated_at": "2026-10-28T09:00:00.000Z",
+      "read_at": "2026-10-29T08:00:00.000Z",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "分层",
+          "line": 12
+        },
+        {
+          "id": "section-2",
+          "title": "冻结边界",
+          "line": 40
+        }
+      ],
+      "body": "# 内核架构（示例）\n\n这是预览合成记录，不代表真实文档字节。\n\n## 分层\n\n- 认知层：目标与约束\n- 架构层：范围与输出\n- 流程层：阶段与等待方\n\n## 冻结边界\n\n冻结 v1 不改写；新增能力走 additive v1.1。\n",
+      "revisions": [
+        {
+          "id": "r1",
+          "updated_at": "2026-10-24T09:00:00.000Z",
+          "summary": "初版：分层与边界",
+          "body": "# 内核架构（示例）\n\n这是预览合成记录，不代表真实文档字节。\n\n## 分层\n\n- 认知层：目标与约束\n- 架构层：范围与输出\n- 流程层：阶段与等待方\n"
+        },
+        {
+          "id": "r2",
+          "updated_at": "2026-10-28T09:00:00.000Z",
+          "summary": "补充冻结 v1 与 additive v1.1 边界",
+          "body": "# 内核架构（示例）\n\n这是预览合成记录，不代表真实文档字节。\n\n## 分层\n\n- 认知层：目标与约束\n- 架构层：范围与输出\n- 流程层：阶段与等待方\n\n## 冻结边界\n\n冻结 v1 不改写；新增能力走 additive v1.1。\n"
+        }
+      ]
+    },
+    {
+      "id": "project-package/docs/requirements/2026-10-28-user-workflow-and-execution-continuity.md",
+      "source": "project-package/docs/requirements/2026-10-28-user-workflow-and-execution-continuity.md",
+      "title": "用户工作流与执行连续性（示例）",
+      "kind": "project_requirement",
+      "scope": "project",
+      "summary": "用户要回答：在做什么、依据哪版、谁在跑、要我决定什么、结果是否真的生效。",
+      "lifecycle_state": "current",
+      "projection_state": "current",
+      "digest": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "bytes": 12300,
+      "updated_at": "2026-10-28T11:00:00.000Z",
+      "read_at": "2026-10-29T08:00:00.000Z",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "场景",
+          "line": 8
+        }
+      ],
+      "body": "# 用户工作流与执行连续性（示例）\n\n## 场景\n\n1. 在对话里工作\n2. 回来看进展\n3. 处理失败或 unknown\n"
+    },
+    {
+      "id": "project-package/docs/modules/nodes/design.md",
+      "source": "project-package/docs/modules/nodes/design.md",
+      "title": "K-DESIGN · 需求与派发（示例）",
+      "kind": "module_contract",
+      "scope": "module",
+      "module_id": "K-DESIGN",
+      "summary": "草稿与确认分离，冻结执行依据；派发前重新核验规则与环境。",
+      "lifecycle_state": "current",
+      "projection_state": "current",
+      "digest": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "bytes": 9800,
+      "updated_at": "2026-10-28T10:30:00.000Z",
+      "read_at": "2026-10-29T08:00:00.000Z",
+      "baseline": {
+        "state": "undeclared",
+        "based_on": null,
+        "current": null
+      },
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "职责",
+          "line": 6
+        },
+        {
+          "id": "section-2",
+          "title": "接受条件",
+          "line": 22
+        }
+      ],
+      "body": "# K-DESIGN · 需求与派发（示例）\n\n## 范围\n\n草稿与确认分离，冻结执行依据。\n\n## 验收\n\n- 需求可追溯\n- 基线可核对\n- 来源只读\n",
+      "revisions": [
+        {
+          "id": "r1",
+          "updated_at": "2026-10-26T10:30:00.000Z",
+          "summary": "初版：需求与派发",
+          "body": "# K-DESIGN · 需求与派发（示例）\n\n## 范围\n\n草稿与确认分离，冻结执行依据。\n\n## 验收\n\n- 需求可追溯\n"
+        },
+        {
+          "id": "r2",
+          "updated_at": "2026-10-28T10:30:00.000Z",
+          "summary": "补充项目基线与只读来源",
+          "body": "# K-DESIGN · 需求与派发（示例）\n\n## 范围\n\n草稿与确认分离，冻结执行依据。\n\n## 验收\n\n- 需求可追溯\n- 基线可核对\n- 来源只读\n"
+        }
+      ]
+    },
+    {
+      "id": "kernel-management/executions/20261028-user-workflow-optimization/README.md",
+      "source": "kernel-management/executions/20261028-user-workflow-optimization/README.md",
+      "title": "用户工作流优化执行包（示例）",
+      "kind": "execution",
+      "scope": "execution",
+      "summary": "三段工作面、可信表单与 unknown 原键观察的实施记录。",
+      "lifecycle_state": "current",
+      "projection_state": "current",
+      "digest": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+      "bytes": 7600,
+      "updated_at": "2026-10-28T17:30:00.000Z",
+      "read_at": "2026-10-29T08:00:00.000Z",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "结果",
+          "line": 10
+        }
+      ],
+      "body": "# 用户工作流优化执行包（示例）\n\n## 结果\n\n本地 Node 与合成预览通过；真实宿主未验收。\n"
+    }
+  ]
+}

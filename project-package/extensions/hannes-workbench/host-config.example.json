@@ -1,0 +1,14 @@
+{
+  "store_path": "D:/your-data/project.db",
+  "project_id": "your-project",
+  "store_id": "your-store",
+  "principal": "workbench-trusted-owner",
+  "capabilities": [
+    "project.read",
+    "knowledge.write",
+    "module.register",
+    "execution_flow.contract.write"
+  ],
+  "mode": "production",
+  "enable_context_render_v2": false
+}

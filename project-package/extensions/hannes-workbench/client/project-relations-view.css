@@ -1,0 +1,456 @@
+.project-relations-view {
+  --relation-ink: var(--kw-fg);
+  --relation-muted: var(--studio-secondary);
+  --relation-line: var(--studio-border);
+  --relation-panel: var(--studio-surface);
+  --relation-hierarchy: var(--atlas-copper);
+  --relation-dependency: var(--studio-accent);
+  container: project-relations / inline-size;
+  max-inline-size: 1200px;
+  color: var(--relation-ink);
+}
+
+.project-relations-locator {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-block: 0 18px;
+}
+
+.project-relations-locator form {
+  display: flex;
+  flex: 1 1 290px;
+  align-items: flex-end;
+  gap: 8px;
+  max-inline-size: 420px;
+  min-inline-size: 0;
+}
+
+.project-relations-locator label {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-inline-size: 0;
+  color: var(--relation-muted);
+  font-size: 13px;
+}
+
+.project-relations-locator :is(input, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 40px;
+  padding: 7px 10px;
+  font: inherit;
+  border-radius: 5px;
+  border: 1px solid var(--studio-control);
+  background: var(--studio-raised);
+  color: var(--relation-ink);
+}
+
+.project-relations-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding-block: 0 12px;
+}
+
+.project-relations-directions,
+.project-relations-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.project-relations-modes { display: none; }
+.project-relations-option {
+  min-block-size: 34px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--relation-muted);
+  font: inherit;
+  font-size: 13px;
+}
+
+.project-relations-option[aria-pressed="true"] {
+  background: var(--studio-select);
+  border-color: var(--studio-control);
+  color: var(--studio-selected);
+  font-weight: 650;
+}
+
+.project-relations-option:hover { background: var(--studio-hover); }
+
+.project-relations-content,
+.project-relations-unavailable {
+  border-block-start: 1px solid var(--studio-control);
+}
+
+.project-relations-unavailable {
+  padding-block: 14px;
+  overflow-wrap: anywhere;
+}
+
+.project-relations-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-relations-subject { padding: 16px 0; }
+.project-relations-subject h2 {
+  margin: 4px 0 3px;
+  font: 600 clamp(19px, 3cqi, 25px)/1.3 var(--atlas-serif);
+  overflow-wrap: anywhere;
+}
+.project-relations-subject :is(p,div) { overflow-wrap: anywhere; }
+.project-relations-subject .text-button { padding-inline-start: 0; }
+.project-relations-responsibility { margin-block: 7px 2px; font-size: 14px; }
+
+.project-relations-group {
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--relation-line);
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+
+.project-relations-group h3 {
+  margin: 0 0 6px;
+  color: var(--relation-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.project-relations-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-relations-group summary {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 34px;
+  padding-block-start: 6px;
+  color: var(--relation-dependency);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.project-relations-edge {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 8px;
+  min-inline-size: 0;
+  padding: 7px 8px;
+  border-inline-start: 2px solid var(--relation-line);
+}
+
+.project-relations-edge + .project-relations-edge { margin-block-start: 5px; }
+.project-relations-edge[data-endpoint-gap] { border-inline-start-style: dashed; }
+.project-relations-edge[data-selected] {
+  border-color: var(--studio-focus);
+  background: var(--studio-select);
+}
+
+.project-relations-peer { min-inline-size: 0; }
+.project-relations-peer-title {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 30px;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--relation-ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+button.project-relations-peer-title { color: var(--relation-dependency); cursor: pointer; }
+button.project-relations-peer-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.project-relations-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  min-inline-size: 0;
+  color: var(--relation-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.project-relations-edge-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  column-gap: 6px;
+  flex: 0 0 auto;
+  max-inline-size: 50%;
+}
+
+.project-relations-edge-kind {
+  color: var(--relation-muted);
+  font-size: 12px;
+}
+
+.project-relations-edge-action {
+  color: var(--relation-dependency);
+  border: 0;
+  padding: 4px 5px;
+  min-block-size: 30px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-relations-edge-action[aria-expanded="true"] { color: var(--studio-selected); font-weight: 700; }
+
+.project-relations-caption {
+  margin: 0;
+  color: var(--relation-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.project-relations-group .project-relations-caption { margin-block: 6px; }
+.project-relations-chart-overflow,
+.project-relations-chart-tail { display: none; }
+
+.project-relations-inspector {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-block-start: 14px;
+  border: 1px solid var(--studio-control);
+  border-inline-start: 3px solid var(--relation-dependency);
+  border-radius: 5px;
+  background: var(--relation-panel);
+}
+
+.project-relations-inspector h3 { margin: 0 0 4px; overflow-wrap: anywhere; font-size: 16px; }
+
+.project-relations-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.project-relations-view :is(button, select, input, summary, [tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 2px;
+}
+
+@container project-relations (min-width: 740px) {
+  .project-relations-modes { display: flex; }
+
+  .project-relations-view:is([data-presentation="auto"], [data-presentation="graph"]) .project-relations-content {
+    border: 1px solid var(--studio-control);
+    border-radius: 8px;
+    background: var(--relation-panel);
+  }
+
+  .project-relations-view:is([data-presentation="auto"], [data-presentation="graph"]) .project-relations-canvas {
+    --relation-gap: 42px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      ". parents ."
+      "incoming center outgoing"
+      ". children .";
+    gap: var(--relation-gap);
+    align-items: center;
+    padding: 22px;
+    background-image: radial-gradient(var(--relation-line) 0.65px, transparent 0.65px);
+    background-size: 16px 16px;
+    border-radius: 8px;
+  }
+
+  .project-relations-view[data-direction="parent"]:not([data-presentation="list"]) .project-relations-canvas {
+    grid-template-areas: ". parents ." ". center .";
+  }
+  .project-relations-view[data-direction="children"]:not([data-presentation="list"]) .project-relations-canvas {
+    grid-template-areas: ". center ." ". children .";
+  }
+  .project-relations-view[data-direction="dependencies"]:not([data-presentation="list"]) .project-relations-canvas {
+    grid-template-areas: ". center outgoing";
+  }
+  .project-relations-view[data-direction="dependents"]:not([data-presentation="list"]) .project-relations-canvas {
+    grid-template-areas: "incoming center .";
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject {
+    grid-area: center;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    align-self: stretch;
+    padding: 0;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject-body {
+    grid-row: 2;
+    min-inline-size: 0;
+    position: relative;
+    padding: 12px 15px;
+    border: 1px solid var(--relation-dependency);
+    border-inline-start-width: 3px;
+    border-radius: 6px;
+    background: var(--studio-raised);
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject[data-from-parent]::before,
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject[data-to-children]::after {
+    content: "";
+    justify-self: center;
+    border-inline-start: 1px solid var(--relation-hierarchy);
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject[data-from-parent]::before { grid-row: 1; }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-subject[data-to-children]::after { grid-row: 3; }
+  .project-relations-view:not([data-presentation="list"]) [data-from-parent] > .project-relations-subject-body::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline-start: calc(50% - 4px);
+    border-inline: 4px solid transparent;
+    border-block-start: 6px solid var(--relation-hierarchy);
+    pointer-events: none;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group {
+    position: relative;
+    padding: 8px;
+    border: 1px solid var(--relation-line);
+    border-radius: 6px;
+    background: var(--relation-panel);
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-relation="parent"] {
+    grid-area: parents;
+    align-self: end;
+    --relation-wire: var(--relation-hierarchy);
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-relation="children"] {
+    grid-area: children;
+    align-self: start;
+    --relation-wire: var(--relation-hierarchy);
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-relation="dependents"] {
+    grid-area: incoming;
+    --relation-wire: var(--relation-dependency);
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-relation="dependencies"] {
+    grid-area: outgoing;
+    --relation-wire: var(--relation-dependency);
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group > h3 { color: var(--relation-wire); }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-edge {
+    align-items: start;
+    background: var(--studio-raised);
+    border: 1px solid var(--relation-line);
+    border-inline-start: 2px solid var(--relation-wire);
+    border-radius: 4px;
+    padding-block: 5px;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-edge[data-selected] {
+    border-color: var(--studio-focus);
+    background: var(--studio-select);
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-edge[data-endpoint-gap] {
+    border-inline-start-style: dashed;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected] ul {
+    --relation-branch: 9px;
+    margin-inline-start: 4px;
+    padding-inline-start: var(--relation-branch);
+    border-inline-start: 1px solid var(--relation-wire);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected] .project-relations-edge::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 100%;
+    inline-size: var(--relation-branch);
+    border-block-start: 1px solid var(--relation-wire);
+    pointer-events: none;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-chart-connected]::before,
+  .project-relations-view:not([data-presentation="list"]) .project-relations-group[data-chart-connected]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected]:is([data-relation="parent"], [data-relation="children"])::before {
+    inset-inline-start: 50%;
+    block-size: var(--relation-gap);
+    border-inline-start: 1px solid var(--relation-wire);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected]:is([data-relation="parent"], [data-relation="children"])::after {
+    inset-inline-start: calc(50% - 3px);
+    border-inline: 4px solid transparent;
+    border-block-start: 6px solid var(--relation-wire);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="parent"]::before { inset-block-start: 100%; }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="parent"]::after { display: none; }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="children"]::before { inset-block-end: 100%; }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="children"]::after { inset-block-end: 100%; }
+
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected]:is([data-relation="dependencies"], [data-relation="dependents"])::before {
+    inset-block-start: 50%;
+    inline-size: var(--relation-gap);
+    border-block-start: 1px solid var(--relation-wire);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected]:is([data-relation="dependencies"], [data-relation="dependents"])::after {
+    inset-block-start: calc(50% - 3px);
+    border-block: 4px solid transparent;
+    border-inline-start: 6px solid var(--relation-wire);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="dependents"]::before { inset-inline-start: 100%; }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="dependents"]::after {
+    inset-inline-start: calc(100% + var(--relation-gap) - 7px);
+  }
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="dependencies"]::before,
+  .project-relations-view:not([data-presentation="list"]) [data-chart-connected][data-relation="dependencies"]::after { inset-inline-end: 100%; }
+
+  .project-relations-view:not([data-presentation="list"]) :is([data-chart-extra], [data-chart-empty], .project-relations-list-tail) { display: none; }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-chart-tail { display: inline; }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-chart-overflow {
+    display: flex;
+    padding: 5px 16px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .project-relations-view:not([data-presentation="list"]) .project-relations-inspector { margin: 0 12px 12px; }
+}
+
+@container project-relations (max-width: 380px) {
+  .project-relations-locator form { max-inline-size: 100%; }
+  .project-relations-edge-tools { display: grid; text-align: end; }
+  .project-relations-edge-action { padding-inline: 0; }
+}
+
+@media (forced-colors: active) {
+  .project-relations-option[aria-pressed="true"],
+  .project-relations-edge[data-selected] { border-color: Highlight; }
+}

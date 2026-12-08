@@ -1,0 +1,147 @@
+{
+  "source": "repository-snapshot",
+  "projectId": "project-kernel",
+  "generatedAt": "2026-10-17",
+  "items": [
+    {
+      "id": "kernel-maintain-records",
+      "kind": "skill",
+      "title": "项目记录与模块维护",
+      "version": "2.0.0",
+      "category": "项目方法",
+      "scope": "Project Kernel；按正文的适用条件选择",
+      "tags": [
+        "项目记录",
+        "显式使用"
+      ],
+      "status": "试用中",
+      "source": "kernel-management/skills/project/kernel-maintain-records/SKILL.md",
+      "digest": "bebfedc2e1eec71cff00bc18e70fbd0c92f3d9966b860ed2f3f9cd643356aa4f",
+      "body": "---\nname: kernel-maintain-records\ndescription: Update Project Kernel module links and current task/project or learning records when project facts change, and select the relevant owning records. Use for record maintenance in this repository, not as a default template for every user-facing document.\nmetadata:\n  skill-version: \"2.0.0\"\n---\n\n# Kernel Maintain Records\n\nResolve repository paths from this skill's location, four directories up. Use [the module tree](../../../../project-package/docs/modules/README.md) to select the affected node before loading broad project history. [Relationship rules](../../../../project-package/docs/modules/relationships.md) define stable IDs, metadata and relation direction.\n\n## When To Use\n\nUse this skill when a task changes project facts, module responsibility or links, or when the user requests task/project or learning-record maintenance. Read the owning facts and the current task authorization before editing. A one-off explanation, isolated copy edit or unrelated repository task does not require a new record or a full maintenance pass. User-facing documents follow the reader's goal; a handoff checklist is useful only when the reader needs to continue work.\n\nVersion 2.0.0 is a trial revision. Its scope, the prior user feedback and pending observations are indexed in [the skill registry](../assessments/registry.json). For each actual reuse, apply the evidence and review procedure in [skill growth](../../../../project-package/docs/architecture/skill-growth.md); assess the method, never the user's ability. Changed source facts, broken links, a different repository or a different audience can invalidate this method's assumptions.\n\n## Select Context\n\nRead the target node, relevant source symbols, original requirements and specific acceptance conditions. Select direct dependencies needed for the task; expand only with a stated reason. Record selected paths/versions and material gaps in the task record using [the context guide](../../../../project-package/docs/modules/context-selection.md). Conversation associations are empty in the current tree; do not invent IDs or fetch other chats merely because a node could be associated with one.\n\n## Maintain Records\n\nAt meaningful checkpoints and task completion, update affected node responsibility/links, document version, date and source revision when those facts change. Keep `registry.json` consistent with node `navigation_parent`, `depends_on` and `related_to`. A new source commit does not grant acceptance to a new feature; historical AC decisions stay linked to their original files.\n\nRecord the task's goal, requirement IDs, affected nodes, choices, actual result, errors with causes/fixes, remaining work and checks actually performed in the owning execution package under `kernel-management/executions/`. Update [the project summary](../../../project-index/项目总结.md) with links to owning facts rather than duplicating evidence. Use [the records architecture](../../../../project-package/docs/architecture/continuous-records.md) for correction, withdrawal and deletion.\n\nFor reusable terms or errors, update [terms and errors](../../../knowledge/术语与错误资料.md). Add targeted learning material only when requested or supported by an actual learning need; clearly distinguish a static code finding from a reproduced failure. Use [kernel-grow-skills](../../../../kernel-management/skills/project/kernel-grow-skills/SKILL.md) when extracting or revising a reusable method; task facts and personal profile content stay in records.\n\n## Learning Profile\n\nUse [the learning profile](../../../knowledge/用户学习画像.md) only for relevant conversation or technical-route decisions. User statements and model hypotheses remain separate, dated and source-linked. Prefer descriptive states such as familiar concepts, independently used tools, needs examples or currently learning. Unknown topics stay unknown. A question or single error does not establish the user's knowledge level. Do not assign numerical scores, ranks or fixed ability labels.\n\nCorrect or remove a record when the user corrects it. Avoid personal information unrelated to the work, keep profile content project-local and do not feed it into corpus exports or training. User-authorized deletion removes current readable records; existing Git history is a separate concern and must not be claimed erased by editing Markdown.\n\n## Rules And Limits\n\nUse [the existing rule workflow](../../../../project-package/docs/architecture/pluggable-rules.md) for configuration changes. Declarative rules can add restrictions and warnings but cannot override project scope, trusted human authorization, immutable references or evidence requirements. A skill guides an agent; it is not a Kernel enforcement mechanism or permission to push, release or run external operations.\n\nRoutine record updates within the user's authorized task do not require repeated confirmation. Before an important action such as publication, pushing or deletion of important data, check whether the user's existing explicit approval covers that action and its conditions. When approval is missing, prepare the reviewable result first and obtain user approval before executing the action. The skill cannot grant that approval or widen existing authorization.\n\nHonor the user's current verification scope. For documentation work, inspect links, metadata, relation consistency and Git diff. Do not describe planned tests or old accepted evidence as checks performed during the present task. No automatic event listener, frontend or new database is implied by maintaining these records.\n"
+    },
+    {
+      "id": "kernel-grow-skills",
+      "kind": "skill",
+      "title": "技能成长与方法修订",
+      "version": "1.1.0",
+      "category": "项目方法",
+      "scope": "Project Kernel；按正文的适用条件选择",
+      "tags": [
+        "方法成长",
+        "显式使用"
+      ],
+      "status": "见版本记录",
+      "source": "kernel-management/skills/project/kernel-grow-skills/SKILL.md",
+      "digest": "5f662db5ff5ed08375c9e697a176ed3423778a61f6b84aceda8eb748e74df521",
+      "body": "---\nname: kernel-grow-skills\ndescription: Extract, assess or revise a reusable Project Kernel agent method from actual task evidence or user feedback, including technical workflows and user-facing document methods. Use when reuse or a demonstrated failure warrants maintained guidance, not for every completed task.\nmetadata:\n  skill-version: \"1.1.0\"\n---\n\n# Kernel Grow Skills\n\nThis skill maintains project-local agent guidance. Resolve the repository root four directories above this file. Read [skill growth](../../../../project-package/docs/architecture/skill-growth.md) and the relevant entry in [the registry](../assessments/registry.json) when using it. Version 1.1.0 is trial and not behaviorally validated; the files do not enable Kernel runtime skill loading, scoring or knowledge promotion.\n\n## Decide Whether A Skill Helps\n\nExtract a method when actual repeated work shows a reusable decision or resource that reduces work, or when the user explicitly requests a reusable method and a concrete use case establishes its intended scope. A successful task alone does not establish that its steps caused success. Keep task facts in their owning records; avoid a skill for one-off findings, generic advice, uncertain personal traits or a method whose maintenance costs outweigh its expected reuse. A draft can remain a candidate until its assumptions are clear.\n\nState the intended task and reader, prerequisites, exclusions, known counterexamples and factors that make the method stale. Put a concise selection condition in the description. Keep essential decisions in `SKILL.md`; add supporting files only when a concrete task needs them. For document methods, organize the result around what the reader wants to understand or do. Evidence tables or handoff sections belong only where they serve that goal.\n\n## Reuse And Observe\n\nBefore each reuse, confirm that the task fits the recorded scope, prerequisites and version. Read only the necessary guidance and honor current user instructions. If the task falls outside the scope, use an appropriate method and record the mismatch only when it helps prevent repeated misapplication; do not force the task into this skill.\n\nAfter actual reuse, create a short [assessment record](../assessments/assessment-template.md) with the request, method version, source evidence, observed result and uncertainties. Rate the method's correctness, applicability, reuse benefit and maintainability separately using the definitions in the growth guide; maintainability includes reading and maintenance costs. Missing evidence is `null`; no invented scores, universal average or user ranking. Record successful observations critically: note plausible alternative causes and what the observation cannot establish.\n\n## Assessment Scope And Failure Analysis\n\nAssess one actual use of one skill version under its recorded request, prerequisites, source versions and observation limits. Do not combine scores across versions or scenarios by default. An environment or provider error does not by itself justify correctness=0; assess the method's handling of the observed failure. This documentation interface belongs to data processing: its output cannot route execution, retry a provider, approve delivery, assign user scores, supply training rewards or trigger knowledge promotion. Knowledge ScoreEngine feedback is separate.\n\nAfter a failed use or an associated tool failure, distinguish method failure from tool/provider failure and static findings. Record expected/actual results, versions and scope fit, the failed stage and actual timeline, source errors and receipt/operation evidence, candidate causes with supporting and contrary evidence, confirmed causes or missing evidence, impact and external-effect uncertainty, corrections and verification status. Link the owning task record instead of duplicating logs. Summarize the symptom/stage, confirmed and unresolved causes, impact, correction and actual recheck result. Complete analysis covers those questions; it does not invent a definite cause. For unresolved causes, state the next observation that could distinguish them. Check existing authorization and effect state before any retry; an assessment does not authorize replaying an unknown external write.\n\n## Review And Revise\n\nA material counterexample or a low dimension rating opens `review_required` with a concrete question and review reference. Distinguish a method defect, excessive scope, stale assumptions and caller misuse before choosing a correction. If following the version can produce a harmful or materially incorrect result, suspend that version pending review. One successful reuse cannot cancel an unresolved correctness failure.\n\nMake the smallest supported correction: change the method, narrow its scope, update stale references, improve selection guidance or retire it if upkeep is not justified. Record the old version, evidence, reason, changes and remaining uncertainty. Set the new local version to `trial` / `not_validated`, and observe it again in the relevant authorized scenario; editing the instructions is not evidence of improvement. Link later observations and make a scoped review decision before marking it active. Corrections and withdrawals remain possible.\n\n## Authorization\n\nAssessment and ordinary local record maintenance proceed within existing task authorization. A skill never authorizes external writes, publication, pushing, important data deletion or extra behavioral verification. Check the current user's approval and conditions; if the action is already explicitly covered, do not ask again. Otherwise prepare the concrete result for review and request approval at the final execution step. Do not bypass a user's no-test instruction to validate a skill.\n"
+    },
+    {
+      "id": "ERR-RPC-DEPTH",
+      "kind": "error",
+      "summary": "修复前基准中，JSON 字节数低于 frame 限制但嵌套过深时，`RecursionError` 没有转换为协议失败，可能逃出读取循环",
+      "title": "嵌套请求超过递归处理范围",
+      "version": "记录版本 2",
+      "category": "RPC 边界",
+      "scope": "按原发现的源码基准与触发条件核对",
+      "tags": [
+        "历史发现",
+        "修复记录",
+        "分离接受范围"
+      ],
+      "status": "修复已记录 · 历史发现保留",
+      "source": "kernel-management/knowledge/术语与错误资料.md",
+      "digest": "87f8099f41890e82693fae33506cc984b3a07084f904663559d23753bd4d5da8",
+      "body": "## 触发条件与影响\n修复前基准中，JSON 字节数低于 frame 限制但嵌套过深时，`RecursionError` 没有转换为协议失败，可能逃出读取循环\n\n## 当前依据和状态\n[原发现](../../uncertain/repository-docs/docs/reviews/2026-10-10-design-review.md#核心-rpc-问题)；当前已转换为 `FrameError`，见[REQ-RPC-01](../../project-package/docs/requirements/2026-10-10-rpc-resilience.md)；仅静态审查、未行为验证\n\n## 后续记录\n实际源码提交见修复任务；后续如获授权，另记连接处理结果与验证证据",
+      "currentUpdate": {
+        "date": "2026-10-17",
+        "status": "修复已记录 · 见复验边界",
+        "summary": "解析递归、不可编码字符串与错误回显路径已修复；独立行为验证记录为 39 项通过。该结果不授予生产宿主接受。",
+        "source": "project-package/docs/architecture/current-state.md",
+        "digest": "8b5d823a7031f8cb7d691c9e60ce4b40f10892ed7c5936873a5fe257c0c56ea7"
+      }
+    },
+    {
+      "id": "ERR-RPC-UNICODE",
+      "kind": "error",
+      "summary": "修复前基准中，非法请求含未配对代理码 id 时，提前返回的错误响应回显它，UTF-8 编码可能失败并逃出 `feed`",
+      "title": "非法代理码影响错误回显",
+      "version": "记录版本 2",
+      "category": "RPC 边界",
+      "scope": "按原发现的源码基准与触发条件核对",
+      "tags": [
+        "历史发现",
+        "修复记录",
+        "分离接受范围"
+      ],
+      "status": "修复已记录 · 历史发现保留",
+      "source": "kernel-management/knowledge/术语与错误资料.md",
+      "digest": "87f8099f41890e82693fae33506cc984b3a07084f904663559d23753bd4d5da8",
+      "body": "## 触发条件与影响\n修复前基准中，非法请求含未配对代理码 id 时，提前返回的错误响应回显它，UTF-8 编码可能失败并逃出 `feed`\n\n## 当前依据和状态\n当前迭代检查全部字符串和字典键，只回显匹配冻结 id 正则的 id；编码失败有 `-32603` 兜底，见[REQ-RPC-02/03](../../project-package/docs/requirements/2026-10-10-rpc-resilience.md)及[修复记录](../../uncertain/repository-docs/docs/records/tasks/2026-10-10-rpc-resilience.md)；仅静态审查、未行为验证\n\n## 后续记录\n保留冻结正则 match 锚点语义；后续验证和源码提交另记",
+      "currentUpdate": {
+        "date": "2026-10-17",
+        "status": "修复已记录 · 见复验边界",
+        "summary": "解析递归、不可编码字符串与错误回显路径已修复；独立行为验证记录为 39 项通过。该结果不授予生产宿主接受。",
+        "source": "project-package/docs/architecture/current-state.md",
+        "digest": "8b5d823a7031f8cb7d691c9e60ce4b40f10892ed7c5936873a5fe257c0c56ea7"
+      }
+    },
+    {
+      "id": "ERR-KNOWLEDGE-PROMOTE",
+      "kind": "error",
+      "summary": "引用人类决定但未读取核验决定；共享 sink 写入发生在持久 promotion 记录之前；scope 校验缺 store_id",
+      "title": "知识提升缺少可信决定核验",
+      "version": "记录版本 2",
+      "category": "知识提升",
+      "scope": "按原发现的源码基准与触发条件核对",
+      "tags": [
+        "历史发现",
+        "修复记录",
+        "分离接受范围"
+      ],
+      "status": "修复已记录 · 历史发现保留",
+      "source": "kernel-management/knowledge/术语与错误资料.md",
+      "digest": "87f8099f41890e82693fae33506cc984b3a07084f904663559d23753bd4d5da8",
+      "body": "## 触发条件与影响\n引用人类决定但未读取核验决定；共享 sink 写入发生在持久 promotion 记录之前；scope 校验缺 store_id\n\n## 当前依据和状态\n[知识提升问题](../../uncertain/repository-docs/docs/reviews/2026-10-10-design-review.md#可选知识能力的问题)；可选库 API 静态发现，未接入核心 RPC、未修复\n\n## 后续记录\n可信决定和 subject/target 核验、完整 scope、持久意图与效果观察、开放前独立验证",
+      "currentUpdate": {
+        "date": "2026-10-17",
+        "status": "修复已记录 · 见复验边界",
+        "summary": "已补齐项目与 Store 范围、可信决定、持久 claim、效果状态与 unknown 观察；对应受影响阶段记录为 294 项通过，真实 shared provider 与 G2-K 仍未接受。",
+        "source": "project-package/docs/modules/nodes/knowledge.md",
+        "digest": "b93ea9f770f154c6634d27d9f94ffc7984529605a4db6fb14ad0b79f008495d0"
+      }
+    },
+    {
+      "id": "kernel-terms",
+      "kind": "knowledge",
+      "title": "内核术语与状态区别",
+      "version": "2",
+      "category": "项目术语",
+      "scope": "内核、宿主与前端共同状态语义",
+      "tags": [
+        "unknown",
+        "accepted",
+        "精确版本"
+      ],
+      "status": "来源文档快照",
+      "source": "kernel-management/knowledge/术语与错误资料.md",
+      "digest": "87f8099f41890e82693fae33506cc984b3a07084f904663559d23753bd4d5da8",
+      "body": "---\nrecord_id: CCR-TERMS\nrecord_version: 4\nupdated_at: 2026-10-17\ntimezone: Asia/Shanghai\nsource_revision: 0a619766162682606ad57a9aa4c1926d54c1b891\nsource_worktree: RPC resilience facts remain owned by their original task; Windows AppContainer diagnosis and close-race correction use baseline 66bff5ffe01612360bc19659fc84e4c22e800ef8 plus the windows-sandbox attempt snapshot\nstatus: active\nrequirement_ids: [REQ-CCR-06, REQ-CCR-10, REQ-RPC-01, REQ-RPC-02, REQ-RPC-03, REQ-RPC-04]\nmodule_ids: [K-RECORDS, K-RPC]\nacceptance_status: not_behaviorally_validated\n---\n\n# 项目术语与错误资料\n\n本页解释当前项目中的术语和已定位问题，供任务学习与维护上下文读取。RPC 修复已在当前工作树实施，仅静态审查、未行为验证。错误条目保留静态发现的条件；原分析由[设计审查](../../uncertain/repository-docs/docs/reviews/2026-10-10-design-review.md)拥有，当前修复状态由[RPC 修复记录](../../uncertain/repository-docs/docs/records/tasks/2026-10-10-rpc-resilience.md)拥有。\n\n## 项目术语\n\n本次实测新增[错误登记](../executions/20261017-deepseek-flash-benchmark/designs/cross-module-projects/flows/real-model-evaluation/attempts/initial/docs/errors.md)：跨模块函数名遮蔽会把导入调用错误地绑定到本模块函数；逐角色allow短路会破坏全角色deny优先；页面的query元数据必须与当前视图来源匹配。这些已有真实复现，生成项目/现有前端归属分开，均未修复。1000层RecursionError仅为本次容量观察，无既定SLA。\n\n| 术语 | 当前项目含义 | 使用时要保留的区别 |\n| --- | --- | --- |\n| 模块节点 | 文档中稳定命名的一项职责，指向源码、需求、验收和变更记录 | 不等于单个文件；一个文件可以服务多个节点 |\n| 模块树与关系图 | 树给出主要导航父子关系；图记录依赖、需求、证据等额外关联 | 多对多关系不能只靠文件夹位置表达；见[学习资料](learning-materials/2026-10-10-modules-and-rules.md) |\n| accepted_g2 | 独立核心冻结 G2 条件获得历史接受 | 不表示 `release_approved=true`，不覆盖新增功能或生产部署 |\n| command receipt 的 accepted | 持久命令被接受及其回执可追溯 | 不等于 provider 外部效果已经成功 |\n| unknown | 现有证据不能确认效果或结果 | 不能当作成功、失败或零费用，也不能因此自动重写效果 |\n| 精确来源版本 | 结论所依赖的 Git 提交、业务 revision 或证据版本 | 文档更新时间不是源代码版本；不同来源须分别注明 |\n| claim / apply-start / observe | 外部效果前的持久意图、效果开始记录及随后观察 | 把写入放到持久 claim 前会破坏重复调用及崩溃恢复判断 |\n| 可插拔规则 | 项目配置的额外限制与解释 | 不能撤销核心项目隔离、审批和证据真实性要求 |\n| skill | 可复用的工作方法和维护步骤 | 不是项目事实本身，不自动授予运行或测试权限 |\n\n## 静态问题索引\n\n| ID | 触发条件与影响 | 当前依据和状态 | 后续维护所需记录 |\n| --- | --- | --- | --- |\n| ERR-RPC-DEPTH | 修复前基准中，JSON 字节数低于 frame 限制但嵌套过深时，`RecursionError` 没有转换为协议失败，可能逃出读取循环 | [原发现](../../uncertain/repository-docs/docs/reviews/2026-10-10-design-review.md#核心-rpc-问题)；当前已转换为 `FrameError`，见[REQ-RPC-01](../../project-package/docs/requirements/2026-10-10-rpc-resilience.md)；仅静态审查、未行为验证 | 实际源码提交见修复任务；后续如获授权，另记连接处理结果与验证证据 |\n| ERR-RPC-UNICODE | 修复前基准中，非法请求含未配对代理码 id 时，提前返回的错误响应回显它，UTF-8 编码可能失败并逃出 `feed` | 当前迭代检查全部字符串和字典键，只回显匹配冻结 id 正则的 id；编码失败有 `-32603` 兜底，见[REQ-RPC-02/03](../../project-package/docs/requirements/2026-10-10-rpc-resilience.md)及[修复记录](../../uncertain/repository-docs/docs/records/tasks/2026-10-10-rpc-resilience.md)；仅静态审查、未行为验证 | 保留冻结正则 match 锚点语义；后续验证和源码提交另记 |\n| ERR-KNOWLEDGE-PROMOTE | 引用人类决定但未读取核验决定；共享 sink 写入发生在持久 promotion 记录之前；scope 校验缺 store_id | [知识提升问题](../../uncertain/repository-docs/docs/reviews/2026-10-10-design-review.md#可选知识能力的问题)；可选库 API 静态发现，未接入核心 RPC、未修复 | 可信决定和 subject/target 核验、完整 scope、持久意图与效果观察、开放前独立验证 |\n\n原发现引用源码基准为顶部 `source_revision`；当前修复依据包含 `source_worktree` 中基准后的两个 RPC 文件，不是该基准已有行为。没有相关 attempt、实际失败输出或运行验证证据时，不生成虚构引用。实际源码提交、Git 交付与验证状态由修复主记录拥有，旧发现的来源版本继续保留。\n\n## 解释要点\n\n字节限制控制请求体大小，递归限制控制嵌套处理深度，两者保护的资源不同。原始请求可正确 UTF-8 解码，并不说明 JSON 转义展开后的每个字符串都能再次 UTF-8 编码；错误响应也必须能安全处理无效输入。\n\n授权引用和实际授权是不同事实。引用需要指向可信、有效且与当前 subject 和目标匹配的决定；外部写入发生后才记录意图，无法用后来的事务回滚撤销先前效果。理解这些区别有助于阅读核心交付设计，但不能据此声称可选 knowledge 已满足相同保证。\n\n## 修订记录\n\n| 记录版本 | 更新时间 | 内容 |\n| --- | --- | --- |\n| 1 | 2026-10-10 | 建立项目术语和三项静态问题的学习索引；未新增运行结果或接受结论 |\n| 2 | 2026-10-10 | 更新 RPC 修复及未验证状态，保留原发现阶段和未修复 knowledge 问题 |\n| 4 | 2026-10-17 | 增补本机 AppContainer/Job 术语、已复现受限令牌初始化和 close 竞态；前轮并发条目保持原意 |\n\n## Windows 隔离的真实观察\n\n来源统一归 [windows-sandbox 尝试](../executions/20261016-roadmap-followthrough/designs/kernel-internal-roadmap/flows/deliverable-slices/attempts/windows-sandbox/README.md)，不把以下运行观察并入先前 RPC 静态评审的验证状态。\n\n| 术语或问题 ID | 本次观察及区别 | 状态 |\n| --- | --- | --- |\n| AppContainer test/partial | 本轮实际核验零 capabilities token、输出允许和外部/链接写入拒绝；平台 profile 存储及公共资源仍存在 | 完整 OS/生产未接受，不能等同 os_enforced |\n| Job 进程树与账本 | 父进程退出不等于后代全部退出；终止 Job 不自动 source.settle 内核账本 | 真实取消与来源结算分别核验；provider 重建 unknown，不重放 |\n| ERR-WIN-RESTRICTED-LOADER-0142 | write-restricted token 子进程在 KERNELBASE DLL_PROCESS_ATTACH 失败，之前观察到设备 IOCTL ACCESS_DENIED；错误码只界定症状 | 未修复；具体设备及因果原因未知，不能因 AppContainer 可运行而宣告此缺陷解决 |\n| ERR-WIN-JOB-CLOSE-RACE | 真实全量回归中父进程已结束而 Job 计数滞后，close 误标 cancelled | 新 provider 加入有界记账观察，保留失败 JUnit；修正后 10 项原生及全量 752 项通过，限本机条件 |\n"
+    },
+    {
+      "id": "workbench-skill-observation",
+      "kind": "knowledge",
+      "title": "工作台设计中的方法使用观察",
+      "version": "本次记录",
+      "category": "使用观察",
+      "scope": "本工作台执行包",
+      "tags": [
+        "方法评价",
+        "来源证据"
+      ],
+      "status": "观察记录",
+      "source": "kernel-management/skills/project/assessments/2026-10-17-hannes-workbench-use.md",
+      "digest": "88f1e448cdc8175a6cab7ee8465068add8385c74ca4408a3dc231f4bf8a3dbba",
+      "body": "# 工作台任务中的记录维护方法观察\n\nrecord_id: SKILL-USE-HANNES-WORKBENCH-20261017\nrecord_version: 1\nupdated_at: 2026-10-17\ntimezone: Asia/Shanghai\nsource_revision: 1169a6c94bb039f433a37be35daee48a12c815af\nsource_worktree: current source snapshot and targeted navigation; concurrent runtime edits excluded from ownership\nskill_id: kernel-maintain-records\nskill_version: 2.0.0\nstatus: observed\nvalidation_status: limited_evidence\n\n本次实际应用该 skill 选择项目/任务 owner、保存当前检查和未接线状态，并维护节点及导航。用户要求详细内核分析和插件化前端/对话控制，新增设计、插件和任务事实符合适用范围。详细来源和实际结果归[执行包](../../../executions/20261017-hannes-kernel-workbench/README.md)，不复制为历史接受。\n\n| 维度 | 分数 | 依据及限制 |\n| --- | --- | --- |\n| correctness | null | 可静态核对记录分工，真实用户审阅尚无观察 |\n| applicability | 2 | 本次新增项目事实、模块链接、执行记录，明确覆盖所声明前提 |\n| reuse_benefit | null | 没有可信对照，不能量化收益 |\n| maintainability | null | 长期维护与读者反馈未知 |\n\n工具失败包括沙箱 spawn EPERM、来源格式和浏览器断言选错表；原因与修正归执行记录，不自动归责方法。没有提炼/改写新skill，版本继续trial/not_validated，未因一次静态维护升级；不评价用户能力。\n"
+    }
+  ]
+}
