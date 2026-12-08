@@ -34,7 +34,7 @@ def main() -> int:
                 if not target_path:
                     continue
                 resolved = (md.parent / target_path).resolve()
-                if not resolved.exists():
+                if not resolved.is_relative_to(ROOT) or not resolved.exists():
                     broken.append(f"{md.relative_to(ROOT).as_posix()}:{line_no} -> {raw_target}")
 
     for path in sorted(ROOT.rglob("*")):
@@ -64,7 +64,7 @@ def main() -> int:
                 leaks.append(f"{label}:{rel}")
 
     if broken or leaks:
-        print(json.dumps({"ok": False, "broken_links": broken, "leaks": leaks}, ensure_ascii=False, indent=2))
+        print(json.dumps({"ok": False, "broken_links": broken, "leaks": leaks}, ensure_ascii=True, indent=2))
         return 1
 
     print(
@@ -74,7 +74,8 @@ def main() -> int:
                 "checked_markdown_files": sum(1 for p in ROOT.rglob("*.md") if ".git" not in p.parts),
                 "broken_links": 0,
                 "leaks": 0,
-            }
+            },
+            ensure_ascii=True,
         )
     )
     return 0
